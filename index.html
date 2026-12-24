@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfólio Matheus Mandelli</title>
+<meta name="claude:search" content="Portfólio de Matheus Mandelli, especialista em IA aplicada a e-commerce e marketplaces. A página é escura, animada e tem um agente de IA que responde perguntas sobre a carreira dele, além de um laboratório que compara dois prompts. Mostra também método de trabalho, ferramentas, trajetória, cursos e contato. Site pessoal no formato de landing page.">
+<meta name="description" content="Matheus Mandelli, especialista em IA aplicada a e-commerce e marketplaces. Veja método, ferramentas, trajetória, formação e contato, e pergunte ao agente do portfólio.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080b">
+<!-- endereço do site hospedado, ícone da aba e prévia que aparece ao colar o link (WhatsApp, LinkedIn) -->
+<link rel="canonical" href="https://mandelli05.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Matheus Mandelli">
+<meta property="og:title" content="Matheus Mandelli · IA aplicada a e-commerce e marketplaces">
+<meta property="og:description" content="Especialista em IA aplicada a e-commerce e marketplaces. Veja método, ferramentas, trajetória, formação e contato.">
+<meta property="og:url" content="https://mandelli05.github.io/">
+<meta property="og:image" content="https://mandelli05.github.io/img/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matheus Mandelli ao lado da frase: Onde tem rotina, eu coloco IA.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/secoes.css">
+<script>
+document.documentElement.className = 'js carregando';
+/* se os scripts do site não chegarem, a página aparece inteira e parada */
+setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.documentElement.classList.remove('js', 'carregando'); }, 7000);
+</script>
+</head>
+<body>
+
+<svg class="so-leitor" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-direita" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-baixo" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-parar" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-tocar" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+</svg>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<div class="abertura" id="abertura" aria-hidden="true">
+  <div class="abertura__pano"></div>
+  <div class="abertura__brasa"></div>
+  <div class="abertura__dentro">
+    <p class="abertura__marca">Matheus Mandelli <span>portfólio</span></p>
+    <ul class="abertura__log" id="abertura-log">
+      <li>carregando currículo</li>
+      <li>montando contexto do agente</li>
+      <li>ligando animações</li>
+    </ul>
+    <p class="abertura__num"><span id="abertura-num">0</span><i>%</i></p>
+    <i class="abertura__fio"><i id="abertura-fio"></i></i>
+  </div>
+</div>
+
+<canvas class="aura" id="aura" aria-hidden="true"></canvas>
+<div class="guias" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="grao" id="grao" aria-hidden="true"></div>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="Matheus Mandelli, voltar ao início">
+    <span class="marca__mm" aria-hidden="true">MM</span>
+    <span class="marca__nome">Matheus Mandelli</span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Seções">
+    <a href="#agente">Agente</a>
+    <a href="#laboratorio">Prompts</a>
+    <a href="#metodo">Método</a>
+    <a href="#stack">Stack</a>
+    <a href="#trajetoria">Trajetória</a>
+    <a href="#formacao">Formação</a>
+    <i class="menu__marca" id="menu-marca" aria-hidden="true"></i>
+  </nav>
+  <button class="topo__pausa" type="button" data-pausar aria-label="Pausar animações" title="Pausar animações"><svg class="ic" aria-hidden="true"><use href="#i-pausa"/></svg></button>
+  <a class="botao botao--ouro botao--p topo__cta" href="#contato"><span>Falar comigo</span><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+  <button class="hamb" id="abrir-gaveta" type="button" aria-haspopup="dialog" aria-controls="gaveta" aria-label="Abrir menu"><i></i><i></i></button>
+  <i class="topo__progresso" aria-hidden="true"><i id="progresso"></i></i>
+</header>
+
+<dialog class="gaveta" id="gaveta" aria-label="Menu">
+  <div class="gaveta__topo">
+    <span class="marca__mm" aria-hidden="true">MM</span>
+    <button class="gaveta__fechar" id="fechar-gaveta" type="button" aria-label="Fechar menu"><i></i><i></i></button>
+  </div>
+  <nav class="gaveta__nav" aria-label="Seções">
+    <a href="#inicio">Início</a>
+    <a href="#agente" data-dentro="Agente de IA">Agente</a>
+    <a href="#laboratorio">Prompts</a>
+    <a href="#metodo">Método</a>
+    <a href="#stack">Stack</a>
+    <a href="#trajetoria">Trajetória</a>
+    <a href="#formacao">Formação</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <div class="gaveta__pe">
+    <button class="pausar" type="button" data-pausar><svg class="ic" aria-hidden="true"><use href="#i-pausa"/></svg><span>Pausar animações</span></button>
+    <p>Espírito Santo, Brasil</p>
+  </div>
+</dialog>
+
+<main id="conteudo">
+
+<!-- ============ INÍCIO ============ -->
+<section class="heroi sec--escura" id="inicio" data-aura="0.86,0.40,0.92">
+  <div class="conteudo heroi__grade">
+    <div class="heroi__texto">
+      <p class="selo" data-entra style="--i:0"><i class="selo__ponto" aria-hidden="true"></i>IA aplicada a e-commerce e marketplaces</p>
+      <h1 class="heroi__titulo" id="heroi-titulo">
+        <span class="lin"><span>Onde tem rotina<span class="virg">,</span></span></span>
+        <span class="lin"><span>eu coloco <em>IA.</em></span></span>
+      </h1>
+      <p class="heroi__sub" data-entra style="--i:3">Sou <strong>Matheus Mandelli</strong>, especialista em IA aplicada a e-commerce e marketplaces. Lidero a operação de e-commerce da Central de Aviamentos e automatizo rotinas com IA, inclusive para otimizar campanhas no Google Ads.</p>
+
+      <!-- data-dentro: texto que vale quando a página roda dentro do Claude, com IA ao vivo (js/agente.js) -->
+      <label class="pergunta__rotulo" for="heroi-entrada" data-entra style="--i:4" data-dentro="Pergunte ao meu agente de IA">Pergunte ao meu agente</label>
+      <form class="pergunta" id="heroi-form" data-entra style="--i:4" autocomplete="off">
+        <span class="pergunta__orbe" aria-hidden="true"></span>
+        <input class="pergunta__campo" id="heroi-entrada" name="pergunta" type="text" maxlength="240" placeholder="Escreva sua pergunta" enterkeyhint="send">
+        <button class="pergunta__enviar" type="submit" aria-label="Enviar pergunta ao agente"><svg class="ic" aria-hidden="true"><use href="#i-direita"/></svg></button>
+      </form>
+      <ul class="fichas" data-entra style="--i:5" aria-label="Perguntas sugeridas">
+        <li><button class="ficha" type="button" data-pergunta="Quais ferramentas de IA o Matheus usa?">Quais IAs ele usa?</button></li>
+        <li><button class="ficha" type="button" data-pergunta="O que o Matheus já automatizou com IA?">O que ele já automatizou?</button></li>
+        <li><button class="ficha" type="button" data-pergunta="Como foi a trajetória do Matheus?">Como foi a trajetória?</button></li>
+      </ul>
+
+      <div class="heroi__acoes" data-entra style="--i:6">
+        <a class="botao botao--ouro" href="#contato" data-magnetico><span>Falar comigo</span><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <a class="elo" href="#trajetoria">Ver trajetória<svg class="ic" aria-hidden="true"><use href="#i-baixo"/></svg></a>
+      </div>
+    </div>
+
+    <figure class="retrato" id="retrato">
+      <svg class="retrato__anel" viewBox="0 0 600 600" aria-hidden="true">
+        <circle class="a1" cx="300" cy="300" r="297"/>
+        <circle class="a2" cx="300" cy="300" r="232"/>
+        <circle class="a3" cx="300" cy="300" r="297"/>
+      </svg>
+      <div class="retrato__moldura">
+        <img class="retrato__img" id="retrato-img" src="img/matheus-recorte.webp" width="594" height="921" alt="Matheus Mandelli sorrindo, de camiseta escura." decoding="async" fetchpriority="high">
+        <canvas class="retrato__fx" id="retrato-fx" aria-hidden="true"></canvas>
+      </div>
+      <ul class="orbitas" aria-hidden="true">
+        <li style="--x:-4%;--y:20%;--d:0s">Claude Code</li>
+        <li style="--x:76%;--y:13%;--d:-2.1s">ChatGPT</li>
+        <li style="--x:-12%;--y:55%;--d:-4.2s">Agentes</li>
+        <li style="--x:82%;--y:47%;--d:-1.2s">Codex</li>
+        <li style="--x:84%;--y:62%;--d:-3.3s">Prompts</li>
+      </ul>
+      <figcaption class="placa">
+        <p class="placa__nome">Matheus <em>Mandelli</em></p>
+        <p class="placa__cargo">Analista de E-commerce Pleno · Líder da Operação</p>
+        <p class="placa__passo"><i aria-hidden="true"></i><span id="retrato-passo">Espírito Santo, Brasil</span></p>
+      </figcaption>
+    </figure>
+  </div>
+  <a class="descer" href="#tese" aria-label="Role para a próxima seção"><span>role</span><i></i></a>
+</section>
+
+<!-- ============ FAIXA ============ -->
+<div class="faixa sec--escura" aria-hidden="true">
+  <div class="faixa__trilho" data-marquee="1">
+    <span>IA aplicada</span><i>✦</i><span class="oco">Automação</span><i>✦</i><span>Marketplaces</span><i>✦</i><span class="oco">Mídia paga</span><i>✦</i><span>Agentes</span><i>✦</i><span class="oco">Prompts</span><i>✦</i><span>Dados</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ============ 01 TESE ============ -->
+<section class="tese sec--clara" id="tese">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">01</span>a tese</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <div class="tese__topo">
+      <h2 class="titulo" data-dividir>E-commerce tem rotina demais para ser feita <em>à mão.</em></h2>
+      <p class="lede" data-revelar>Produto, anúncio, pedido, campanha, relatório. Todo dia, em uma operação multicanal. Eu desenvolvo automações com IA para aumentar a eficiência da operação e reduzir o custo operacional.</p>
+    </div>
+    <ol class="quadro" data-revelar="grupo">
+      <li class="quadro__item" style="--i:0"><span class="quadro__n">01</span><h3>Produtos e anúncios</h3><p>Rotinas de cadastro e manutenção de anúncios em vários canais ao mesmo tempo.</p></li>
+      <li class="quadro__item" style="--i:1"><span class="quadro__n">02</span><h3>Pedidos</h3><p>Do pedido aprovado à expedição, sem perder o fluxo logístico de vista.</p></li>
+      <li class="quadro__item" style="--i:2"><span class="quadro__n">03</span><h3>Mídia paga</h3><p>Orçamento de mídia e campanhas de Google Ads otimizadas com apoio de automações.</p></li>
+      <li class="quadro__item" style="--i:3"><span class="quadro__n">04</span><h3>Indicadores</h3><p>Conversão, ticket médio e ROAS acompanhados de perto para decidir rápido.</p></li>
+    </ol>
+    <p class="frase" data-dividir>A IA não substitui a operação. Ela tira a rotina do caminho de quem <em>decide.</em></p>
+  </div>
+</section>
+
+<!-- ============ 02 AGENTE ============ -->
+<section class="agente sec--escura" id="agente" data-aura="0.08,0.22,0.60">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">02</span><bdi data-dentro="agente de IA">agente</bdi></p><i class="cab__fio" aria-hidden="true"></i></header>
+    <div class="agente__topo">
+      <h2 class="titulo" data-dividir>Não acredite <span class="junto">em mim.</span> <em>Pergunte</em> ao meu agente.</h2>
+      <p class="lede" data-revelar data-dentro="Um agente de IA responde sobre a minha carreira usando só o que está no meu currículo. Quando não sabe, ele diz que não sabe.">Este agente foi feito para rodar com um modelo de IA, usando só o que está no meu currículo. Nesta página ele funciona em modo demonstração: responde com trechos prontos do currículo, sem modelo de IA.</p>
+    </div>
+
+    <div class="agente__grade">
+      <div class="console" id="console" data-revelar>
+        <header class="console__topo">
+          <canvas class="orbe" id="orbe" width="120" height="120" aria-hidden="true"></canvas>
+          <div class="console__quem">
+            <p class="console__nome">Agente MM</p>
+            <p class="console__estado" id="ag-estado">Demonstração · sem&nbsp;IA</p>
+          </div>
+          <button class="console__limpar" id="ag-limpar" type="button" aria-label="Limpar conversa" title="Limpar conversa">Limpar</button>
+        </header>
+        <div class="console__msgs" id="ag-msgs" role="log" aria-live="off" aria-label="Conversa com o agente" tabindex="0">
+          <div class="msg msg--agente"><p class="msg__quem">agente</p><p class="msg__txt">Olá. Sou o agente deste portfólio. Pergunte sobre a carreira, as ferramentas ou a formação do Matheus.</p></div>
+        </div>
+        <ol class="rastro" id="ag-rastro" aria-hidden="true"></ol>
+        <ul class="fichas fichas--console" id="ag-sugestoes" aria-label="Perguntas sugeridas">
+          <li><button class="ficha" type="button" data-pergunta="Qual é o cargo atual do Matheus e o que ele faz?">O que ele faz hoje?</button></li>
+          <li><button class="ficha" type="button" data-pergunta="Quais cursos de IA o Matheus fez?">Cursos de IA</button></li>
+          <li><button class="ficha" type="button" data-pergunta="Com quais marketplaces e plataformas o Matheus trabalha?">Marketplaces e plataformas</button></li>
+          <li><button class="ficha" type="button" data-pergunta="Como entro em contato com o Matheus?">Como falar com ele?</button></li>
+        </ul>
+        <form class="console__form" id="ag-form" autocomplete="off">
+          <label class="so-leitor" for="ag-entrada">Sua pergunta para o agente</label>
+          <input class="console__campo" id="ag-entrada" name="pergunta" type="text" maxlength="240" placeholder="Escreva sua pergunta" enterkeyhint="send">
+          <button class="console__parar" id="ag-parar" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-parar"/></svg>Parar</button>
+          <button class="console__enviar" id="ag-enviar" type="submit"><span>Perguntar</span><svg class="ic" aria-hidden="true"><use href="#i-direita"/></svg></button>
+        </form>
+        <p class="console__nota" id="ag-nota">O agente só conhece o currículo do Matheus.</p>
+        <p class="so-leitor" id="ag-voz" role="status"></p>
+      </div>
+
+      <aside class="dentro" data-revelar aria-labelledby="dentro-titulo">
+        <h3 class="dentro__titulo" id="dentro-titulo">Por dentro do agente</h3>
+        <p class="dentro__sub" data-dentro="Sem caixa-preta. Com a IA ao vivo, este é o material que o modelo recebe a cada pergunta.">Sem caixa-preta. Quando o agente roda com um modelo de IA, este é o material que o modelo recebe a cada pergunta.</p>
+        <details class="gomo" open>
+          <summary><span aria-hidden="true">01</span>Instruções <small>prompt de sistema</small><i aria-hidden="true"></i></summary>
+          <pre class="gomo__codigo" id="ag-regras" tabindex="0" role="group" aria-label="Instruções do agente"></pre>
+        </details>
+        <details class="gomo">
+          <summary><span aria-hidden="true">02</span>Base de fatos <small>contexto</small><i aria-hidden="true"></i></summary>
+          <pre class="gomo__codigo" id="ag-fatos" tabindex="0" role="group" aria-label="Base de fatos do agente"></pre>
+        </details>
+        <details class="gomo">
+          <summary><span aria-hidden="true">03</span>Limites <small>guardrails</small><i aria-hidden="true"></i></summary>
+          <ul class="gomo__lista">
+            <li>Responde só com o que está no currículo.</li>
+            <li>Não inventa números, clientes nem resultados.</li>
+            <li>Recusa assuntos fora da carreira do Matheus.</li>
+            <li>Quando não sabe, indica o contato direto.</li>
+          </ul>
+        </details>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 LABORATÓRIO ============ -->
+<section class="lab sec--escura" id="laboratorio" data-aura="0.94,0.72,0.52">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">03</span>engenharia de prompts</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <div class="lab__topo">
+      <h2 class="titulo" data-dividir>Mesmo modelo. <em>Outro</em> resultado.</h2>
+      <p class="lede" data-revelar>O que separa um texto genérico de um anúncio pronto para publicar é o prompt. Rode os dois e veja a avaliação automática de cada resposta.</p>
+    </div>
+
+    <div class="lab__acoes" data-revelar>
+      <button class="botao botao--ouro" id="lab-rodar" type="button" data-magnetico><span>Rodar os dois prompts</span><svg class="ic" aria-hidden="true"><use href="#i-direita"/></svg></button>
+      <button class="botao botao--fio" id="lab-parar" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-parar"/></svg><span>Parar</span></button>
+      <p class="lab__nota" id="lab-nota">Produto e dados de exemplo.</p>
+      <p class="lab__resumo" id="lab-resumo" hidden></p>
+    </div>
+
+    <div class="lab__grade" data-revelar="grupo">
+      <article class="cartao-p" id="lab-a" style="--i:0">
+        <header class="cartao-p__topo"><span class="etq">A</span><h3>Prompt genérico</h3></header>
+        <pre class="cartao-p__prompt">Crie um anúncio para uma garrafa térmica.</pre>
+        <div class="cartao-p__saida">
+          <p class="cartao-p__rot">Resposta <span id="lab-a-origem"></span></p>
+          <p class="cartao-p__txt" id="lab-a-saida">Rode os prompts para ver a resposta.</p>
+        </div>
+        <ul class="testes" id="lab-a-testes" aria-label="Avaliação da resposta A"></ul>
+        <p class="placar" id="lab-a-placar"></p>
+      </article>
+
+      <article class="cartao-p cartao-p--b" id="lab-b" style="--i:1">
+        <header class="cartao-p__topo"><span class="etq">B</span><h3>Prompt estruturado</h3></header>
+        <pre class="cartao-p__prompt"><b>Papel</b> Você é redator de anúncios para marketplaces brasileiros.
+<b>Contexto</b> Produto: garrafa térmica de aço inox, 1 litro, parede dupla. Mantém bebidas quentes por 12 h e frias por 24 h. Tampa com trava.
+<b>Tarefa</b> Escreva um título e três bullets para o anúncio.
+<b>Regras</b> Título com até 60 caracteres, começando por "Garrafa térmica". Cada bullet com até 80 caracteres. Use só as informações do contexto. Sem emojis, sem exclamação, sem superlativos.
+<b>Formato</b> Título: ...
+- ...
+- ...
+- ...</pre>
+        <div class="cartao-p__saida">
+          <p class="cartao-p__rot">Resposta <span id="lab-b-origem"></span></p>
+          <p class="cartao-p__txt" id="lab-b-saida">Rode os prompts para ver a resposta.</p>
+        </div>
+        <ul class="testes" id="lab-b-testes" aria-label="Avaliação da resposta B"></ul>
+        <p class="placar" id="lab-b-placar"></p>
+      </article>
+    </div>
+    <div class="so-leitor" id="lab-voz" aria-live="polite"></div>
+    <p class="lab__regua" data-revelar><b>Como a avaliação funciona</b>Seis testes automáticos conferem o que o anúncio precisa cumprir: formato, limites de tamanho e fidelidade aos dados do produto. O prompt A não informa nada disso ao modelo.</p>
+  </div>
+</section>
+
+<!-- ============ 04 MÉTODO ============ -->
+<section class="metodo sec--clara" id="metodo">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">04</span>método</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <div class="metodo__topo">
+      <h2 class="titulo" data-dividir>Como eu coloco IA em uma <em>rotina.</em></h2>
+      <p class="lede" data-revelar>Quatro passos que resumem o meu jeito de trabalhar. É um resumo escrito para este site, não um trecho do currículo.</p>
+    </div>
+    <ol class="passos" data-revelar="grupo">
+      <li class="passo" style="--i:0"><span class="passo__n" data-n="01" aria-hidden="true">01</span><h3>Mapear</h3><p>Entendo a rotina como ela é feita hoje: entradas, regras e exceções.</p></li>
+      <li class="passo" style="--i:1"><span class="passo__n" data-n="02" aria-hidden="true">02</span><h3>Desenhar</h3><p>Escrevo o prompt, defino o formato da saída e o que a IA não pode fazer.</p></li>
+      <li class="passo" style="--i:2"><span class="passo__n" data-n="03" aria-hidden="true">03</span><h3>Testar</h3><p>Rodo com casos reais e reviso o resultado antes de confiar.</p></li>
+      <li class="passo" style="--i:3"><span class="passo__n" data-n="04" aria-hidden="true">04</span><h3>Operar</h3><p>Coloco na rotina da equipe e acompanho pelos indicadores.</p></li>
+    </ol>
+    <p class="metodo__volta" data-revelar><i aria-hidden="true"></i>O ciclo recomeça: o que a equipe aprende vira ajuste no prompt.</p>
+  </div>
+</section>
+
+<!-- ============ 05 STACK ============ -->
+<section class="stack sec--escura" id="stack" data-aura="0.96,0.30,0.56">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">05</span>stack</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <h2 class="titulo" data-dividir>A caixa de <em>ferramentas.</em></h2>
+    <ul class="linhas" data-revelar="grupo">
+      <li class="linha linha--ia" style="--i:0">
+        <span class="linha__n">.01 /</span><h3 class="linha__t">Inteligência artificial</h3>
+        <ul class="linha__itens"><li>ChatGPT</li><li>Codex</li><li>Claude</li><li>Claude Code</li><li>Engenharia de prompts</li></ul>
+        <button class="linha__perguntar" type="button" data-pergunta="Como o Matheus usa IA no trabalho?" aria-label="Perguntar ao agente sobre inteligência artificial"><span>Perguntar</span><svg class="ic" aria-hidden="true"><use href="#i-direita"/></svg></button>
+      </li>
+      <li class="linha" style="--i:1">
+        <span class="linha__n">.02 /</span><h3 class="linha__t">Marketplaces</h3>
+        <ul class="linha__itens"><li>Mercado Livre</li><li>Shopee</li><li>TikTok Shop</li><li>Amazon</li><li>Magalu</li></ul>
+        <button class="linha__perguntar" type="button" data-pergunta="Com quais marketplaces o Matheus trabalha?" aria-label="Perguntar ao agente sobre marketplaces"><span>Perguntar</span><svg class="ic" aria-hidden="true"><use href="#i-direita"/></svg></button>
+      </li>
+      <li class="linha" style="--i:2">
+        <span class="linha__n">.03 /</span><h3 class="linha__t">Plataformas e ERP</h3>
+        <ul class="linha__itens"><li>VTEX</li><li>Shopify</li><li>Tray</li><li>Nuvemshop</li><li>Tiny ERP</li></ul>
+        <button class="linha__perguntar" type="button" data-pergunta="Quais plataformas e ERPs o Matheus conhece?" aria-label="Perguntar ao agente sobre plataformas e ERP"><span>Perguntar</span><svg class="ic" aria-hidden="true"><use href="#i-direita"/></svg></button>
+      </li>
+      <li class="linha" style="--i:3">
+        <span class="linha__n">.04 /</span><h3 class="linha__t">Mídia paga</h3>
+        <ul class="linha__itens"><li>Google Ads</li><li>Mercado Ads</li><li>Shopee Ads</li></ul>
+        <button class="linha__perguntar" type="button" data-pergunta="Como o Matheus trabalha com mídia paga?" aria-label="Perguntar ao agente sobre mídia paga"><span>Perguntar</span><svg class="ic" aria-hidden="true"><use href="#i-direita"/></svg></button>
+      </li>
+      <li class="linha" style="--i:4">
+        <span class="linha__n">.05 /</span><h3 class="linha__t">Dados</h3>
+        <ul class="linha__itens"><li>GA4</li><li>Excel avançado</li><li>Google Sheets avançado</li></ul>
+        <button class="linha__perguntar" type="button" data-pergunta="Quais ferramentas de dados o Matheus usa?" aria-label="Perguntar ao agente sobre dados"><span>Perguntar</span><svg class="ic" aria-hidden="true"><use href="#i-direita"/></svg></button>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 06 NÚMEROS ============ -->
+<section class="numeros sec--escura" id="numeros" data-aura="0.50,-0.05,0.55" aria-labelledby="numeros-titulo">
+  <div class="conteudo">
+    <header class="cab" data-revelar><h2 class="cab__rotulo" id="numeros-titulo"><span aria-hidden="true">06</span>em números</h2><i class="cab__fio" aria-hidden="true"></i></header>
+    <ul class="contas" data-revelar="grupo">
+      <li class="conta" style="--i:0"><p class="conta__n"><span class="so-leitor">5</span><span data-contar="5" aria-hidden="true">5</span></p><p class="conta__r">marketplaces</p><p class="conta__d">Mercado Livre, Shopee, TikTok Shop, Amazon e Magalu.</p></li>
+      <li class="conta" style="--i:1"><p class="conta__n"><span class="so-leitor">4</span><span data-contar="4" aria-hidden="true">4</span></p><p class="conta__r">ferramentas de IA</p><p class="conta__d">ChatGPT, Codex, Claude e Claude Code.</p></li>
+      <li class="conta" style="--i:2"><p class="conta__n"><span class="so-leitor">12</span><span data-contar="12" aria-hidden="true">12</span></p><p class="conta__r">cursos</p><p class="conta__d">Cinco deles em IA e programação.</p></li>
+      <li class="conta" style="--i:3"><p class="conta__n"><span class="so-leitor">9</span><span data-contar="9" aria-hidden="true">9</span></p><p class="conta__r">meses</p><p class="conta__d">Da expedição à liderança da operação.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 07 TRAJETÓRIA ============ -->
+<section class="trajetoria sec--clara" id="trajetoria">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">07</span>trajetória</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <div class="trajetoria__topo">
+      <h2 class="titulo" data-dividir>Da expedição à liderança em <em>nove meses.</em></h2>
+      <p class="lede" data-revelar>Três cargos na mesma empresa, a Central de Aviamentos. Comecei preparando pedidos e hoje lidero a operação.</p>
+    </div>
+    <ol class="marcos" id="marcos" data-revelar="grupo">
+      <li class="marco" style="--i:0">
+        <p class="marco__data">04/2024</p>
+        <h3 class="marco__t">Expedição<span aria-hidden="true">./</span></h3>
+        <p class="marco__cargo">Auxiliar de Expedição de E-commerce</p>
+        <p class="marco__d">Preparei e expedi pedidos e aprendi o fluxo logístico por dentro.</p>
+      </li>
+      <li class="marco" style="--i:1">
+        <p class="marco__data">08/2024</p>
+        <h3 class="marco__t">Assistente<span aria-hidden="true">./</span></h3>
+        <p class="marco__cargo">Assistente de E-commerce</p>
+        <p class="marco__d">Assumi as rotinas de produtos, anúncios e pedidos.</p>
+      </li>
+      <li class="marco marco--agora" style="--i:2">
+        <p class="marco__data">01/2025 <b>hoje</b></p>
+        <h3 class="marco__t">Liderança</h3>
+        <p class="marco__cargo">Analista de E-commerce Pleno · Líder da Operação</p>
+        <p class="marco__d">Lidero a operação, a equipe e as prioridades. Gerencio o orçamento de mídia paga, acompanho conversão, ticket médio e ROAS e automatizo rotinas com IA.</p>
+      </li>
+    </ol>
+    <p class="paralelo" data-revelar><span>em paralelo</span>De 02/2024 a 06/2025, Consultoria e Projetos Digitais como autônomo.</p>
+  </div>
+</section>
+
+<!-- ============ 08 FORMAÇÃO ============ -->
+<section class="formacao sec--escura" id="formacao" data-aura="0.04,0.62,0.56">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">08</span>formação</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <div class="formacao__topo">
+      <h2 class="titulo" data-dividir>Quem trabalha com IA não para de <em>estudar.</em></h2>
+      <div class="formacao__lado" data-revelar>
+        <p class="grau"><span>graduação em andamento</span><strong>Análise e Desenvolvimento de Sistemas</strong>FAESA</p>
+        <p class="idiomas"><span>idiomas</span>Português nativo · Inglês básico a intermediário</p>
+      </div>
+    </div>
+
+    <div class="filtros" data-revelar role="group" aria-label="Filtrar cursos por área">
+      <button class="filtro" type="button" data-area="todas" aria-pressed="true">Todos <span>12</span></button>
+      <button class="filtro" type="button" data-area="ia" aria-pressed="false">IA e programação <span>5</span></button>
+      <button class="filtro" type="button" data-area="midia" aria-pressed="false">Mídia e marketing <span>2</span></button>
+      <button class="filtro" type="button" data-area="gestao" aria-pressed="false">E-commerce e gestão <span>4</span></button>
+      <button class="filtro" type="button" data-area="dados" aria-pressed="false">Dados <span>1</span></button>
+      <p class="filtros__conta" id="cursos-conta" aria-live="polite">12 cursos</p>
+    </div>
+
+    <div class="carrossel" data-revelar>
+      <ul class="cursos" id="cursos" tabindex="0" aria-label="Cursos">
+        <li class="curso curso--ia" data-area="ia"><p class="curso__data">06/2026</p><h3>Claude Code 101</h3><p class="curso__inst">Anthropic Academy</p><span class="curso__area">IA</span></li>
+        <li class="curso curso--ia" data-area="ia"><p class="curso__data">05/2026</p><h3>Imersão Agentes IA</h3><p class="curso__inst">Hashtag Treinamentos</p><span class="curso__area">IA</span></li>
+        <li class="curso curso--ia" data-area="ia"><p class="curso__data">05/2026</p><h3>Fundamentos de IA Generativa</h3><p class="curso__inst">Rocketseat</p><span class="curso__area">IA</span></li>
+        <li class="curso curso--ia" data-area="ia"><p class="curso__data">05/2026</p><h3>Linguagem de Programação Python</h3><p class="curso__inst">Fundação Bradesco</p><span class="curso__area">Programação</span></li>
+        <li class="curso" data-area="midia"><p class="curso__data">2026</p><h3>Anúncios do Shopping no Google Ads</h3><p class="curso__inst">Google Skillshop</p><span class="curso__area">Mídia</span></li>
+        <li class="curso" data-area="midia"><p class="curso__data">2026</p><h3>Análise de Resultados em Marketing Digital</h3><p class="curso__inst">Sebrae ES</p><span class="curso__area">Marketing</span></li>
+        <li class="curso" data-area="gestao"><p class="curso__data">2026</p><h3>Como Melhorar a Gestão da Sua Loja Virtual em Marketplace</h3><p class="curso__inst">Sebrae ES</p><span class="curso__area">E-commerce</span></li>
+        <li class="curso" data-area="gestao"><p class="curso__data">2026</p><h3>Gestão Financeira</h3><p class="curso__inst">Sebrae ES</p><span class="curso__area">Gestão</span></li>
+        <li class="curso curso--ia" data-area="ia"><p class="curso__data">06/2025</p><h3>IA Aplicada a Negócios</h3><p class="curso__inst curso__inst--vazio">Instituição não informada</p><span class="curso__area">IA</span></li>
+        <li class="curso" data-area="gestao"><p class="curso__data">2025</p><h3>E-commerce e Modelos de Negócios Digitais</h3><p class="curso__inst curso__inst--vazio">Instituição não informada</p><span class="curso__area">E-commerce</span></li>
+        <li class="curso" data-area="dados"><p class="curso__data">2025</p><h3>Ciências de Dados</h3><p class="curso__inst curso__inst--vazio">Instituição não informada</p><span class="curso__area">Dados</span></li>
+        <li class="curso" data-area="gestao"><p class="curso__data">2024</p><h3>Administração Estratégica</h3><p class="curso__inst curso__inst--vazio">Instituição não informada</p><span class="curso__area">Gestão</span></li>
+      </ul>
+      <div class="carrossel__botoes">
+        <button class="redondo" id="cursos-antes" type="button" aria-label="Cursos anteriores"><svg class="ic" aria-hidden="true"><use href="#i-direita"/></svg></button>
+        <button class="redondo" id="cursos-depois" type="button" aria-label="Próximos cursos"><svg class="ic" aria-hidden="true"><use href="#i-direita"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 09 CONTATO ============ -->
+<section class="contato sec--escura" id="contato" data-aura="0.50,-0.16,0.92">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">09</span>contato</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <div class="contato__topo">
+      <h2 class="gigante" data-dividir>Vamos <em>conversar?</em></h2>
+      <a class="bolha" id="bolha" href="https://wa.me/5527997179437" target="_blank" rel="noopener" data-magnetico aria-label="Falar com o Matheus pelo WhatsApp">
+        <canvas class="bolha__orbe" id="orbe-contato" width="220" height="220" aria-hidden="true"></canvas>
+        <svg class="bolha__aro" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="aro-caminho" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
+          <text><textPath href="#aro-caminho" textLength="508" lengthAdjust="spacing">fale comigo agora · WhatsApp · fale comigo agora · WhatsApp · </textPath></text>
+        </svg>
+        <span class="bolha__txt">WhatsApp<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></span>
+      </a>
+    </div>
+    <p class="lede contato__lede" data-revelar>Para falar de e-commerce, de marketplaces ou de como colocar IA em uma rotina.</p>
+
+    <ul class="canais" data-revelar="grupo">
+      <li class="canal" style="--i:0">
+        <span class="canal__r">WhatsApp</span>
+        <a class="canal__v" id="link-whatsapp" href="https://wa.me/5527997179437" target="_blank" rel="noopener">(27) 99717-9437</a>
+        <button class="copiar" type="button" data-copiar="(27) 99717-9437" aria-label="Copiar o número de WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar</span></button>
+      </li>
+      <li class="canal" style="--i:1">
+        <span class="canal__r">E-mail</span>
+        <a class="canal__v" id="link-email" href="mailto:matheusmandelli05@gmail.com">matheusmandelli05@gmail.com</a>
+        <button class="copiar" type="button" data-copiar="matheusmandelli05@gmail.com" aria-label="Copiar o e-mail"><svg class="ic" aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar</span></button>
+      </li>
+      <li class="canal" style="--i:2">
+        <span class="canal__r">LinkedIn</span>
+        <a class="canal__v" id="link-linkedin" href="https://www.linkedin.com/in/matheusmandelli" target="_blank" rel="noopener">linkedin.com/in/matheusmandelli</a>
+        <button class="copiar" type="button" data-copiar="https://www.linkedin.com/in/matheusmandelli" aria-label="Copiar o endereço do LinkedIn"><svg class="ic" aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar</span></button>
+      </li>
+      <li class="canal" style="--i:3">
+        <span class="canal__r">GitHub</span>
+        <a class="canal__v" id="link-github" href="https://github.com/mandelli05" target="_blank" rel="noopener">github.com/mandelli05</a>
+        <button class="copiar" type="button" data-copiar="https://github.com/mandelli05" aria-label="Copiar o endereço do GitHub"><svg class="ic" aria-hidden="true"><use href="#i-copiar"/></svg><span>Copiar</span></button>
+      </li>
+    </ul>
+
+    <div class="qr" data-revelar hidden>
+      <canvas class="qr__img" id="qr" width="132" height="132" role="img" aria-label="Código QR que abre a conversa no WhatsApp"></canvas>
+      <p>Está no computador?<br>Aponte a câmera do celular para o código e abra a conversa no WhatsApp.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape sec--escura">
+  <div class="conteudo rodape__grade">
+    <p class="rodape__nome">Matheus <em>Mandelli</em></p>
+    <p class="rodape__txt">Espírito Santo, Brasil.<br>Site construído com Claude Code, sob a minha direção.</p>
+    <div class="rodape__acoes">
+      <button class="pausar" type="button" data-pausar><svg class="ic" aria-hidden="true"><use href="#i-pausa"/></svg><span>Pausar animações</span></button>
+      <a class="elo" href="#inicio">Voltar ao topo<svg class="ic ic--cima" aria-hidden="true"><use href="#i-baixo"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div class="barra" id="barra">
+  <p class="barra__txt">IA aplicada a e-commerce e <em>marketplaces.</em></p>
+  <div class="barra__acoes">
+    <a class="elo barra__agente" href="#agente">Perguntar ao agente</a>
+    <a class="botao botao--ouro botao--p" href="#contato"><span>Falar comigo</span><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+  </div>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"><i></i></div>
+<div class="avisos" id="avisos" role="status" aria-live="polite"></div>
+
+<noscript><style>.abertura{display:none!important}</style></noscript>
+
+<script src="js/dados.js" defer></script>
+<script src="js/aura.js" defer></script>
+<script src="js/movimento.js" defer></script>
+<script src="js/agente.js" defer></script>
+<!-- só desenha o código QR; carrega por último e sem segurar o resto da página -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" async></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
