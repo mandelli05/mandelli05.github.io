@@ -1,6 +1,7 @@
-/* Portfólio Matheus Mandelli · dados
-   Tudo o que o agente sabe vem daqui. Só entram fatos do currículo.
-   Para atualizar o site, edite este arquivo e os textos do index.html. */
+/* Portfólio Matheus Mandelli · respostas das perguntas rápidas
+   Para mudar uma resposta, edite o texto entre aspas. "chaves" são as palavras que levam a ela
+   (sem acento; com * no fim vale o começo da palavra; com espaço vale a expressão inteira).
+   No empate ganha quem vem primeiro na lista. */
 (function () {
   'use strict';
 
@@ -12,80 +13,36 @@
     (ouvintes[nome] || []).forEach(function (fn) { try { fn(dado); } catch (e) { console.error(e); } });
   };
 
-  MM.dados = {
-    nome: 'Matheus Mandelli',
-    posicionamento: 'Especialista em IA aplicada a e-commerce e marketplaces',
-    cargo: 'Analista de E-commerce Pleno e Líder da Operação',
-    empresa: 'Central de Aviamentos',
-    local: 'Espírito Santo, Brasil',
-    resumo: 'Atua em operações multicanal, gestão de marketplaces, mídia paga e liderança de equipes. Organiza e otimiza operações digitais, acompanha indicadores e desenvolve automações com IA para aumentar a eficiência e reduzir custos operacionais.',
-    contato: {
-      whatsapp: '(27) 99717-9437',
-      whatsappUrl: 'https://wa.me/5527997179437',
-      email: 'matheusmandelli05@gmail.com',
-      linkedin: 'linkedin.com/in/matheusmandelli',
-      github: 'github.com/mandelli05'
-    },
-    experiencia: [
-      { periodo: '01/2025 até hoje', cargo: 'Analista de E-commerce Pleno e Líder da Operação', onde: 'Central de Aviamentos',
-        feitos: 'Lidera a operação de e-commerce, a equipe e as prioridades. Gerencia o orçamento de mídia paga. Acompanha conversão, ticket médio e ROAS. Automatizou rotinas de e-commerce e marketplaces com IA e usou essas automações para otimizar campanhas no Google Ads.' },
-      { periodo: '08/2024 a 01/2025', cargo: 'Assistente de E-commerce', onde: 'Central de Aviamentos',
-        feitos: 'Cuidou das rotinas de produtos, anúncios e pedidos.' },
-      { periodo: '04/2024 a 08/2024', cargo: 'Auxiliar de Expedição de E-commerce', onde: 'Central de Aviamentos',
-        feitos: 'Preparou e expediu pedidos e acompanhou o fluxo logístico.' },
-      { periodo: '02/2024 a 06/2025', cargo: 'Consultoria e Projetos Digitais', onde: 'Autônomo', feitos: 'Atuação como autônomo, em paralelo.' }
-    ],
-    competencias: {
-      'Inteligência artificial': ['ChatGPT', 'Codex', 'Claude', 'Claude Code', 'Engenharia de prompts'],
-      'Marketplaces': ['Mercado Livre', 'Shopee', 'TikTok Shop', 'Amazon', 'Magalu'],
-      'Plataformas e ERP': ['VTEX', 'Shopify', 'Tray', 'Nuvemshop', 'Tiny ERP'],
-      'Mídia paga': ['Google Ads', 'Mercado Ads', 'Shopee Ads'],
-      'Dados': ['GA4', 'Excel avançado', 'Google Sheets avançado']
-    },
-    formacao: 'Análise e Desenvolvimento de Sistemas, FAESA (em andamento)',
-    idiomas: 'Português nativo; inglês básico a intermediário',
-    cursos: [
-      { nome: 'Claude Code 101', onde: 'Anthropic Academy', quando: '06/2026', area: 'ia' },
-      { nome: 'Imersão Agentes IA', onde: 'Hashtag Treinamentos', quando: '05/2026', area: 'ia' },
-      { nome: 'Fundamentos de IA Generativa', onde: 'Rocketseat', quando: '05/2026', area: 'ia' },
-      { nome: 'Linguagem de Programação Python', onde: 'Fundação Bradesco', quando: '05/2026', area: 'ia' },
-      { nome: 'Anúncios do Shopping no Google Ads', onde: 'Google Skillshop', quando: '2026', area: 'midia' },
-      { nome: 'Análise de Resultados em Marketing Digital', onde: 'Sebrae ES', quando: '2026', area: 'midia' },
-      { nome: 'Como Melhorar a Gestão da Sua Loja Virtual em Marketplace', onde: 'Sebrae ES', quando: '2026', area: 'gestao' },
-      { nome: 'Gestão Financeira', onde: 'Sebrae ES', quando: '2026', area: 'gestao' },
-      { nome: 'IA Aplicada a Negócios', onde: '', quando: '06/2025', area: 'ia' },
-      { nome: 'E-commerce e Modelos de Negócios Digitais', onde: '', quando: '2025', area: 'gestao' },
-      { nome: 'Ciências de Dados', onde: '', quando: '2025', area: 'dados' },
-      { nome: 'Administração Estratégica', onde: '', quando: '2024', area: 'gestao' }
-    ]
-  };
+  MM.respostas = [
+    { secao: 'contato', chaves: ['custa', 'preco', 'precos', 'valor', 'valores', 'orcamento', 'cobra', 'quanto custa', 'quanto fica'],
+      texto: 'Depende do que a sua loja precisa. Me chama no WhatsApp, conta o que está acontecendo e eu te passo um valor.' },
+    { secao: 'como', chaves: ['comeca', 'comecar', 'comecamos', 'funciona', 'como funciona', 'processo', 'etapas', 'passos', 'prazo', 'demora', 'a gente comeca'],
+      texto: 'Com uma conversa. Você me conta como a loja funciona e o que está dando trabalho. Aí eu olho de perto e te digo por onde começaria.' },
+    { secao: 'como', chaves: ['preciso', 'entender', 'dificil', 'preciso entender', 'preciso saber', 'nao entendo', 'nao sei'],
+      texto: 'Não precisa. Essa parte fica comigo. O que eu preciso de você é entender como a loja funciona hoje. Depois eu mostro pra equipe como usar.' },
+    { secao: 'projetos', chaves: ['projeto', 'projetos', 'portfolio', 'criou', 'automat*', 'automac*', 'agente', 'agentes', 'exemplo', 'exemplos', 'trabalhos', 'ja fez'],
+      texto: 'Já criei agente que cadastra anúncio, gerador de imagens de produto, atendimento com IA, painel de margem e mensagem pra carrinho abandonado. Estão todos na parte de projetos.' },
+    { secao: 'servicos', chaves: ['ads', 'anuncio', 'anuncios', 'campanha', 'campanhas', 'trafego', 'google ads', 'midia', 'roas'],
+      texto: 'Trabalho com Google Ads, Mercado Ads e Shopee Ads. Cuido do orçamento e acompanho de perto se a campanha está se pagando.' },
+    { secao: 'ferramentas', chaves: ['marketplace', 'marketplaces', 'mercado livre', 'shopee', 'tiktok', 'amazon', 'magalu'],
+      texto: 'Mercado Livre, Shopee, Amazon, Magalu e TikTok Shop.' },
+    { secao: 'ferramentas', chaves: ['site', 'loja virtual', 'plataforma', 'plataformas', 'tray', 'nuvemshop', 'shopify', 'vtex', 'erp', 'tiny'],
+      texto: 'Pra site, trabalho com Tray, Nuvemshop, Shopify e VTEX. Na gestão, uso o Tiny ERP.' },
+    { secao: 'ferramentas', chaves: ['ia', 'ias', 'ai', 'inteligencia', 'chatgpt', 'gpt', 'claude', 'codex', 'prompt', 'prompts'],
+      texto: 'Uso Claude, Claude Code, ChatGPT e Codex. Escolho conforme o trabalho.' },
+    { secao: 'ferramentas', chaves: ['excel', 'planilha', 'planilhas', 'dados', 'analytics', 'relatorio', 'relatorios', 'painel', 'numeros', 'ferramenta*'],
+      texto: 'Pros números eu uso Google Analytics, Excel e Google Sheets, e monto painéis quando a planilha não dá conta.' },
+    { secao: 'sobre', chaves: ['curso', 'cursos', 'faculdade', 'formacao', 'estud*', 'certific*'],
+      texto: 'Faço Análise e Desenvolvimento de Sistemas na FAESA e estou sempre estudando IA e e-commerce.' },
+    { secao: 'contato', chaves: ['mora', 'cidade', 'onde', 'remoto', 'presencial', 'onde voce mora'],
+      texto: 'Sou do Espírito Santo. Sobre atender de longe ou pessoalmente, me chama que a gente combina.' },
+    { secao: 'contato', chaves: ['contato', 'falar', 'whatsapp', 'zap', 'email', 'e-mail', 'telefone', 'numero', 'linkedin', 'contratar', 'atende'],
+      texto: 'O mais rápido é o WhatsApp: (27) 99717-9437. Se preferir e-mail, é matheusmandelli05@gmail.com.' },
+    { secao: 'servicos', chaves: ['servico', 'servicos', 'voce faz', 'ajuda', 'ajudar', 'oferece'],
+      texto: 'Cuido de loja em marketplace, anúncios, tráfego pago e site, e uso IA pra automatizar o que é repetitivo. Também monto painéis pra você acompanhar os números.' },
+    { secao: 'sobre', chaves: ['quem', 'historia', 'sobre', 'cargo', 'trabalha', 'empresa', 'central', 'carreira', 'experiencia', 'comecou', 'trajetoria'],
+      texto: 'Comecei como auxiliar de expedição na Central de Aviamentos e hoje sou analista de e-commerce e lidero a operação da loja.' }
+  ];
 
-  /* Texto dos fatos, do jeito que vai para o modelo e aparece em "Base de fatos". */
-  MM.fatos = function () {
-    var d = MM.dados, l = [];
-    l.push('Nome: ' + d.nome);
-    l.push('Posicionamento: ' + d.posicionamento);
-    l.push('Cargo atual: ' + d.cargo + ', na ' + d.empresa);
-    l.push('Local: ' + d.local);
-    l.push('Resumo: ' + d.resumo);
-    l.push('');
-    l.push('EXPERIÊNCIA');
-    d.experiencia.forEach(function (e) { l.push('- ' + e.periodo + ': ' + e.cargo + ' (' + e.onde + '). ' + e.feitos); });
-    l.push('');
-    l.push('COMPETÊNCIAS');
-    Object.keys(d.competencias).forEach(function (k) { l.push('- ' + k + ': ' + d.competencias[k].join(', ')); });
-    l.push('');
-    l.push('FORMAÇÃO: ' + d.formacao);
-    l.push('IDIOMAS: ' + d.idiomas);
-    l.push('');
-    l.push('CURSOS');
-    d.cursos.forEach(function (c) { l.push('- ' + c.nome + (c.onde ? ' (' + c.onde + ')' : ' (instituição não informada)') + ', ' + c.quando); });
-    l.push('');
-    l.push('CONTATO');
-    l.push('- WhatsApp: ' + d.contato.whatsapp);
-    l.push('- E-mail: ' + d.contato.email);
-    l.push('- LinkedIn: ' + d.contato.linkedin);
-    l.push('- GitHub: ' + d.contato.github);
-    return l.join('\n');
-  };
+  MM.semResposta = 'Essa eu não deixei pronta aqui. Me manda no WhatsApp, (27) 99717-9437, que eu te respondo.';
 })();
