@@ -410,6 +410,34 @@
     }, 70);
   }
 
+  /* ---------- plataformas e ferramentas em volta da foto ---------- */
+
+  /* uma etiqueta troca de nome por vez, em rodízio; pausado ou fora da tela, nada muda */
+  function etiquetas() {
+    var heroi = $('#inicio'), vez = 0;
+    var lista = $$('.orbitas li[data-nomes]').map(function (li) {
+      return { el: $('span', li), nomes: li.getAttribute('data-nomes').split('|'), n: 0 };
+    });
+    if (!lista.length) return;
+    setInterval(function () {
+      if (pausado() || document.hidden || (heroi && heroi.classList.contains('dormindo'))) return;
+      var e = lista[vez]; vez = (vez + 1) % lista.length;
+      var antes = e.el.getBoundingClientRect().width;
+      e.el.style.width = antes + 'px';
+      e.el.classList.add('trocando');
+      setTimeout(function () {
+        e.n = (e.n + 1) % e.nomes.length;
+        e.el.textContent = e.nomes[e.n];
+        e.el.style.width = 'auto';
+        var depois = Math.ceil(e.el.getBoundingClientRect().width);
+        e.el.style.width = antes + 'px';
+        void e.el.offsetWidth;
+        e.el.style.width = depois + 'px';
+        e.el.classList.remove('trocando');
+      }, 280);
+    }, 900);
+  }
+
   /* ---------- código QR do WhatsApp ---------- */
 
   /* a caixa do código nasce escondida e só aparece com o código desenhado;
@@ -442,6 +470,7 @@
     pausa();
     dormir();
     exemplos();
+    etiquetas();
     abertura();
     if (document.readyState === 'complete') qr(); else window.addEventListener('load', qr);
   }
