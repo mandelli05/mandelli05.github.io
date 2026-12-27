@@ -145,11 +145,12 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <canvas class="retrato__fx" id="retrato-fx" aria-hidden="true"></canvas>
       </div>
       <ul class="orbitas" aria-hidden="true">
-        <li style="--x:-4%;--y:20%;--d:0s">Claude Code</li>
-        <li style="--x:76%;--y:13%;--d:-2.1s">Shopee</li>
-        <li style="--x:-12%;--y:55%;--d:-4.2s">Automação</li>
-        <li style="--x:82%;--y:47%;--d:-1.2s">Amazon</li>
-        <li style="--x:84%;--y:62%;--d:-3.3s">Google Ads</li>
+        <!-- cada etiqueta vai trocando de nome; para mudar a lista, edite data-nomes (separado por |) -->
+        <li style="--y:20%;--d:0s" data-nomes="Claude Code|ChatGPT|Codex|Claude"><span>Claude Code</span></li>
+        <li class="dir" style="--y:13%;--d:-2.1s" data-nomes="Mercado Livre|Shopee|Amazon|Magalu|TikTok Shop"><span>Mercado Livre</span></li>
+        <li style="--y:55%;--d:-4.2s" data-nomes="Tray|Shopify|Nuvemshop|VTEX|Tiny ERP"><span>Tray</span></li>
+        <li class="dir" style="--y:44%;--d:-1.2s" data-nomes="Google Ads|Mercado Ads|Shopee Ads"><span>Google Ads</span></li>
+        <li class="dir" style="--y:64%;--d:-3.3s" data-nomes="Excel|Google Analytics|Google Sheets"><span>Excel</span></li>
       </ul>
       <figcaption class="placa">
         <p class="placa__nome">Matheus <em>Mandelli</em></p>
