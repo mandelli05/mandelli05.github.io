@@ -223,7 +223,7 @@
   function ponteiro() {
     if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
     var cursor = $('#cursor'), x = 0, y = 0, ax = 0, ay = 0, vivo = false;
-    var seletor = 'a, button, summary, input, .curso, .linha, .quadro__item';
+    var seletor = 'a, button, summary, input, .projeto, .linha, .quadro__item';
 
     window.addEventListener('pointermove', function (e) {
       ax = e.clientX; ay = e.clientY;
@@ -249,7 +249,7 @@
       el.addEventListener('pointerleave', function () { el.style.setProperty('--mx', '0px'); el.style.setProperty('--my', '0px'); });
     });
 
-    $$('.curso').forEach(function (el) {
+    $$('.projeto').forEach(function (el) {
       el.addEventListener('pointermove', function (e) {
         var r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
         el.style.setProperty('--ry', ((px - .5) * 12).toFixed(2) + 'deg');
@@ -269,7 +269,7 @@
   function cursos() {
     var lista = $('#cursos'), conta = $('#cursos-conta'), antes = $('#cursos-antes'), depois = $('#cursos-depois');
     if (!lista) return;
-    var itens = $$('.curso', lista), total = itens.length;
+    var itens = $$('.projeto', lista), total = itens.length;
 
     function botoes() {
       var max = lista.scrollWidth - lista.clientWidth - 6;
@@ -394,7 +394,7 @@
   function exemplos() {
     var campo = $('#heroi-entrada'), heroi = $('#inicio');
     if (!campo) return;
-    var frases = ['Quais IAs o Matheus usa?', 'O que ele já automatizou?', 'Com quais marketplaces ele trabalha?', 'Que cursos de IA ele fez?'];
+    var frases = ['O que você faz?', 'Você mexe com Shopee?', 'Quanto custa?', 'Como a gente começa?'];
     var base = 'Escreva sua pergunta', f = 0, c = 0, apagando = false, espera = 28;
     setInterval(function () {
       /* pausado, em uso ou fora da tela: fica o texto fixo e o laço não mexe em nada */
