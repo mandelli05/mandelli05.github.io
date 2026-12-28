@@ -1,0 +1,20 @@
+# Portfólio de Matheus Mandelli
+
+Site pessoal, no ar em [mandelli05.github.io](https://mandelli05.github.io/). HTML, CSS e JavaScript, sem framework e sem etapa de build.
+
+## O que tem aqui
+
+- **Agente ao vivo** (`js/simulador.js`): simulação do agente que cancela notas fiscais. A função `podeCancelar` faz cinco conferências e uma falha já barra o cancelamento. O código que aparece na página é lido da própria função, então o que se lê é o que roda. Os dados são inventados.
+- **Testes de resposta** (`js/agente.js`): dois prompts para o mesmo produto e seis testes em código para cada resposta. Dá para editar o texto e ver os testes rodarem de novo.
+- **Perguntas rápidas** (`js/dados.js`): respostas escritas por mim, encontradas por palavra-chave. Não há modelo de IA rodando na página.
+- **Fundo em WebGL** (`js/aura.js`): luz, retrato e orbes desenhados na placa de vídeo, com versão em CSS para quem não tem WebGL.
+
+## Rodar na sua máquina
+
+```bash
+git clone https://github.com/mandelli05/mandelli05.github.io.git
+cd mandelli05.github.io
+python -m http.server 8000
+```
+
+Depois é só abrir `http://localhost:8000`.
