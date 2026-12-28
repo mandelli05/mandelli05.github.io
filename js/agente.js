@@ -1,4 +1,4 @@
-/* Portfólio Matheus Mandelli · perguntas rápidas e comparação de pedidos
+/* Portfólio Matheus Mandelli · perguntas rápidas e testes de resposta
    As respostas ficam em js/dados.js. Não há IA rodando aqui: a página procura a resposta pronta
    que combina com a pergunta. */
 (function () {
@@ -12,7 +12,7 @@
   function suave() { return pausado() ? 'auto' : 'smooth'; }
   function focar(alvo) { if (alvo) { try { alvo.focus({ preventScroll: true }); } catch (e) { /* sem foco */ } } }
 
-  var VER = { servicos: 'serviços', projetos: 'projetos', como: 'como funciona', ferramentas: 'ferramentas', sobre: 'minha história', contato: 'contatos' };
+  var VER = { servicos: 'o que eu faço', projetos: 'projetos', agente: 'um agente decidindo', como: 'o método', pratica: 'os testes', ferramentas: 'a stack', sobre: 'minha história', contato: 'contatos' };
   var el = {}, parar = null;
 
   /* ---------- perguntas rápidas ---------- */
@@ -84,7 +84,7 @@
     parar = function () { cancelar(); fim(); };
   }
 
-  /* ---------- comparação de pedidos ---------- */
+  /* ---------- testes de resposta: o mesmo produto, dois prompts ---------- */
 
   var EXEMPLOS = {
     a: '🔥 GARRAFA TÉRMICA INCRÍVEL!!! 🔥\n\nA melhor garrafa térmica do mercado chegou! Mantém a sua bebida na temperatura ideal por muito mais tempo. Perfeita para academia, trabalho e viagens. Material de altíssima qualidade, com garantia e alça prática.\n\nAproveite agora, estoque limitado!',
@@ -112,11 +112,11 @@
       { nome: 'Título começa com o nome do produto', ok: /^garrafa t[eé]rmica/i.test(titulo) },
       { nome: 'Três tópicos curtos', ok: bullets.length === 3 && bullets.every(function (b) { return b.length <= 80; }) },
       { nome: 'Sem emoji e sem exclamação', ok: !emoji && texto.indexOf('!') === -1 },
-      { nome: 'Não inventa nada sobre o produto', ok: !proibidas.test(texto) }
+      { nome: 'Sem alucinação: nada inventado sobre o produto', ok: !proibidas.test(texto) }
     ];
   }
 
-  function mostrarTestes(lado, texto) {
+  function mostrarTestes(lado, texto, calado) {
     var ul = $('lab-' + lado + '-testes'), placar = $('lab-' + lado + '-placar'), testes = avaliar(texto), ok = 0;
     ul.textContent = '';
     testes.forEach(function (t, i) {
@@ -129,8 +129,11 @@
     placar.textContent = '';
     var b = document.createElement('b'); b.textContent = ok + ' de ' + testes.length;
     placar.appendChild(b);
-    var p = document.createElement('p'); p.textContent = 'Pedido ' + lado.toUpperCase() + ': acertou ' + ok + ' de ' + testes.length + '.';
-    el.labVoz.appendChild(p);
+    placar.appendChild(document.createTextNode(' testes passaram'));
+    if (!calado) {
+      var p = document.createElement('p'); p.textContent = 'Resposta ' + lado.toUpperCase() + ': passou em ' + ok + ' de ' + testes.length + ' testes.';
+      el.labVoz.appendChild(p);
+    }
     return ok;
   }
 
@@ -138,6 +141,7 @@
 
   function rodarLado(lado) {
     var cartao = $('lab-' + lado), saida = $('lab-' + lado + '-saida');
+    travarEdicao(lado);
     cartao.classList.add('rodando'); saida.classList.remove('vazio');
     $('lab-' + lado + '-testes').textContent = ''; $('lab-' + lado + '-placar').textContent = '';
     return new Promise(function (r) {
@@ -145,9 +149,26 @@
       labParadas.push(function () { cancelar(); r(false); });
     }).then(function (inteiro) {
       cartao.classList.remove('rodando');
-      return inteiro ? mostrarTestes(lado, EXEMPLOS[lado]) : null;
+      if (!inteiro) return null;
+      liberarEdicao(lado);
+      return mostrarTestes(lado, EXEMPLOS[lado]);
     });
   }
+
+  /* depois da primeira rodada, a resposta vira um campo: mudou o texto, os testes rodam de novo */
+  function liberarEdicao(lado) {
+    var saida = $('lab-' + lado + '-saida');
+    if (saida.isContentEditable) return;
+    saida.setAttribute('contenteditable', 'plaintext-only');
+    if (!saida.isContentEditable) saida.setAttribute('contenteditable', 'true');
+    saida.setAttribute('role', 'textbox'); saida.setAttribute('aria-multiline', 'true');
+    saida.setAttribute('aria-label', 'Resposta ' + lado.toUpperCase() + ', editável');
+    saida.spellcheck = false;
+    if (saida.getAttribute('data-ouvindo')) return;
+    saida.setAttribute('data-ouvindo', '1');
+    saida.addEventListener('input', function () { mostrarTestes(lado, saida.innerText, true); el.labResumo.hidden = true; });
+  }
+  function travarEdicao(lado) { $('lab-' + lado + '-saida').removeAttribute('contenteditable'); }
 
   function rodarLab() {
     var tinhaFoco = document.activeElement === el.labRodar;
@@ -158,14 +179,16 @@
       var focoNoParar = document.activeElement === el.labParar;
       el.labRodar.disabled = false; el.labParar.hidden = true;
       if (focoNoParar) focar(el.labRodar);
-      el.labRodar.querySelector('span').textContent = 'Comparar de novo';
+      el.labRodar.querySelector('span').textContent = 'Rodar de novo';
       if (r[0] === null || r[1] === null) return;
       el.labResumo.textContent = '';
-      [['O pedido solto acertou ', r[0]], [' de 6. O bem explicado, ', r[1]]].forEach(function (par) {
+      [['Prompt solto: ', r[0]], [' de 6. Com contexto e regra: ', r[1]]].forEach(function (par) {
         var b = document.createElement('b'); b.textContent = par[1];
         el.labResumo.appendChild(document.createTextNode(par[0])); el.labResumo.appendChild(b);
       });
+      el.labResumo.appendChild(document.createTextNode(' de 6.'));
       el.labResumo.hidden = false;
+      el.labNota.textContent = 'Agora mexe no texto de uma resposta: os testes rodam de novo na hora.';
     });
   }
 
@@ -174,7 +197,7 @@
   function iniciar() {
     el = {
       msgs: $('ag-msgs'), form: $('ag-form'), entrada: $('ag-entrada'), limpar: $('ag-limpar'), voz: $('ag-voz'),
-      labRodar: $('lab-rodar'), labParar: $('lab-parar'), labResumo: $('lab-resumo'), labVoz: $('lab-voz')
+      labRodar: $('lab-rodar'), labParar: $('lab-parar'), labResumo: $('lab-resumo'), labNota: $('lab-nota'), labVoz: $('lab-voz')
     };
     ['lab-a-saida', 'lab-b-saida'].forEach(function (id) { $(id).classList.add('vazio'); });
 

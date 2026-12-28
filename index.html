@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matheus Mandelli</title>
-<meta name="claude:search" content="Site pessoal e portfólio de Matheus Mandelli, que trabalha com e-commerce, marketplaces e IA. Página escura e animada, com serviços, projetos, uma comparação entre dois pedidos feitos à IA, jeito de trabalhar, ferramentas, um pouco da história dele, perguntas rápidas e contato.">
-<meta name="description" content="Oi, eu sou o Matheus Mandelli. Ajudo lojas a vender melhor no site e nos marketplaces e uso IA pra resolver o que é repetitivo. Veja meus serviços e projetos.">
+<meta name="claude:search" content="Portfólio de Matheus Mandelli, engenheiro de IA. Página escura e animada, com projetos de agentes de IA, um agente decidindo ao vivo, testes automáticos de prompt, jeito de trabalhar, stack, um pouco da história dele, perguntas rápidas e contato.">
+<meta name="description" content="Matheus Mandelli, engenheiro de IA (AI Engineer). Crio agentes que trabalham todo dia em uma operação real: cadastram em cinco marketplaces, respondem clientes e operam dois ERPs. Python, LLMs, MCP, FastAPI e Docker.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080b">
 <!-- endereço do site hospedado, ícone da aba e prévia que aparece ao colar o link (WhatsApp, LinkedIn) -->
@@ -15,13 +15,27 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Matheus Mandelli">
 <meta property="og:title" content="Matheus Mandelli">
-<meta property="og:description" content="Ajudo lojas a vender melhor no site e nos marketplaces. Veja meus serviços e projetos.">
+<meta property="og:description" content="Engenheiro de IA. Crio agentes que trabalham todo dia em uma operação real. Veja os projetos e um agente decidindo ao vivo.">
 <meta property="og:url" content="https://mandelli05.github.io/">
-<meta property="og:image" content="https://mandelli05.github.io/img/previa.jpg">
+<meta property="og:image" content="https://mandelli05.github.io/img/previa.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Matheus Mandelli ao lado da frase: Onde tem rotina, eu coloco IA.">
+<meta property="og:image:alt" content="Matheus Mandelli, engenheiro de IA, ao lado da frase: Onde tem rotina, eu coloco agentes.">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Matheus Mandelli",
+  "jobTitle": "Engenheiro de IA (AI Engineer)",
+  "description": "Cria agentes de IA que trabalham todo dia em uma operação real de e-commerce.",
+  "url": "https://mandelli05.github.io/",
+  "image": "https://mandelli05.github.io/img/previa.jpg",
+  "address": { "@type": "PostalAddress", "addressRegion": "ES", "addressCountry": "BR" },
+  "knowsAbout": ["Agentes de IA", "LLMs", "IA generativa", "Model Context Protocol (MCP)", "Engenharia de prompts", "Guardrails", "Python", "FastAPI", "Docker", "n8n", "Automação de processos"],
+  "sameAs": ["https://www.linkedin.com/in/matheusmandelli", "https://github.com/mandelli05"]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
@@ -54,7 +68,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
   <div class="abertura__dentro">
     <p class="abertura__marca">Matheus Mandelli <span>portfólio</span></p>
     <ul class="abertura__log" id="abertura-log">
-      <li>separando os projetos</li>
+      <li>acordando os agentes</li>
       <li>passando um café</li>
       <li>quase lá</li>
     </ul>
@@ -73,12 +87,12 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
     <span class="marca__nome">Matheus Mandelli</span>
   </a>
   <nav class="menu" id="menu" aria-label="Seções">
-    <a href="#servicos">Serviços</a>
     <a href="#projetos">Projetos</a>
-    <a href="#como">Como funciona</a>
-    <a href="#ferramentas">Ferramentas</a>
+    <a href="#agente">Agente ao vivo</a>
+    <a href="#como">Método</a>
+    <a href="#pratica">Testes</a>
+    <a href="#ferramentas">Stack</a>
     <a href="#sobre">Sobre</a>
-    <a href="#duvidas">Dúvidas</a>
     <i class="menu__marca" id="menu-marca" aria-hidden="true"></i>
   </nav>
   <a class="botao botao--ouro botao--p topo__cta" href="#contato"><span>Falar comigo</span><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
@@ -93,12 +107,12 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
   </div>
   <nav class="gaveta__nav" aria-label="Seções">
     <a href="#inicio">Início</a>
-    <a href="#servicos">Serviços</a>
     <a href="#projetos">Projetos</a>
-    <a href="#como">Como funciona</a>
-    <a href="#ferramentas">Ferramentas</a>
+    <a href="#agente">Agente ao vivo</a>
+    <a href="#como">Método</a>
+    <a href="#pratica">Testes</a>
+    <a href="#ferramentas">Stack</a>
     <a href="#sobre">Sobre</a>
-    <a href="#duvidas">Dúvidas</a>
     <a href="#contato">Contato</a>
   </nav>
 </dialog>
@@ -109,12 +123,12 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
 <section class="heroi sec--escura" id="inicio" data-aura="0.86,0.40,0.92">
   <div class="conteudo heroi__grade">
     <div class="heroi__texto">
-      <p class="selo" data-entra style="--i:0"><i class="selo__ponto" aria-hidden="true"></i>E-commerce, marketplaces e IA</p>
+      <p class="selo" data-entra style="--i:0"><i class="selo__ponto" aria-hidden="true"></i>Engenheiro de IA / AI Engineer</p>
       <h1 class="heroi__titulo" id="heroi-titulo">
         <span class="lin"><span>Onde tem rotina<span class="virg">,</span></span></span>
-        <span class="lin"><span>eu coloco <em>IA.</em></span></span>
+        <span class="lin"><span>eu coloco <em>agentes.</em></span></span>
       </h1>
-      <p class="heroi__sub" data-entra style="--i:3">Oi, eu sou o <strong>Matheus Mandelli</strong>. Lidero o <span class="junto">e-commerce</span> da Central de Aviamentos e ajudo lojas a vender melhor no site e nos marketplaces. O que é repetitivo, eu tento resolver com IA.</p>
+      <p class="heroi__sub" data-entra style="--i:3">Oi, eu sou o <strong>Matheus Mandelli</strong>, engenheiro de IA. Meus agentes trabalham todo dia na Central de Aviamentos: cadastram produto, respondem cliente e operam os ERPs. Cada um tem seu limite, e gente aprova o que importa.</p>
 
       <label class="pergunta__rotulo" for="heroi-entrada" data-entra style="--i:4">Quer saber alguma coisa?</label>
       <form class="pergunta" id="heroi-form" data-entra style="--i:4" autocomplete="off">
@@ -123,14 +137,14 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <button class="pergunta__enviar" type="submit" aria-label="Enviar pergunta"><svg class="ic" aria-hidden="true"><use href="#i-direita"/></svg></button>
       </form>
       <ul class="fichas" data-entra style="--i:5" aria-label="Perguntas sugeridas">
-        <li><button class="ficha" type="button" data-pergunta="O que você faz?">O que você faz?</button></li>
-        <li><button class="ficha" type="button" data-pergunta="Que projetos você já fez?">Que projetos já fez?</button></li>
-        <li><button class="ficha" type="button" data-pergunta="Como a gente começa?">Como a gente começa?</button></li>
+        <li><button class="ficha" type="button" data-pergunta="O que roda em produção?">O que roda em produção?</button></li>
+        <li><button class="ficha" type="button" data-pergunta="E quando a IA erra?">E quando a IA erra?</button></li>
+        <li><button class="ficha" type="button" data-pergunta="Qual é a sua stack?">Qual é a sua stack?</button></li>
       </ul>
 
       <div class="heroi__acoes" data-entra style="--i:6">
         <a class="botao botao--ouro" href="#contato" data-magnetico><span>Falar comigo</span><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
-        <a class="elo" href="#projetos">Ver projetos<svg class="ic" aria-hidden="true"><use href="#i-baixo"/></svg></a>
+        <a class="elo" href="#agente">Ver um agente decidindo<svg class="ic" aria-hidden="true"><use href="#i-baixo"/></svg></a>
       </div>
     </div>
 
@@ -146,15 +160,15 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
       </div>
       <ul class="orbitas" aria-hidden="true">
         <!-- cada etiqueta vai trocando de nome; para mudar a lista, edite data-nomes (separado por |) -->
-        <li style="--y:20%;--d:0s" data-nomes="Claude Code|ChatGPT|Codex|Claude"><span>Claude Code</span></li>
-        <li class="dir" style="--y:13%;--d:-2.1s" data-nomes="Mercado Livre|Shopee|Amazon|Magalu|TikTok Shop"><span>Mercado Livre</span></li>
-        <li style="--y:55%;--d:-4.2s" data-nomes="Tray|Shopify|Nuvemshop|VTEX|Tiny ERP"><span>Tray</span></li>
-        <li class="dir" style="--y:44%;--d:-1.2s" data-nomes="Google Ads|Mercado Ads|Shopee Ads"><span>Google Ads</span></li>
-        <li class="dir" style="--y:64%;--d:-3.3s" data-nomes="Excel|Google Analytics|Google Sheets"><span>Excel</span></li>
+        <li style="--y:20%;--d:0s" data-nomes="Claude Code|Claude|ChatGPT|Codex"><span>Claude Code</span></li>
+        <li class="dir" style="--y:13%;--d:-2.1s" data-nomes="Python|FastAPI|SQLAlchemy|Pydantic|JavaScript"><span>Python</span></li>
+        <li style="--y:55%;--d:-4.2s" data-nomes="n8n|Make|Zapier|Power Automate|Playwright"><span>n8n</span></li>
+        <li class="dir" style="--y:44%;--d:-1.2s" data-nomes="MCP|Computer use|Guardrails|Tool use"><span>MCP</span></li>
+        <li class="dir" style="--y:64%;--d:-3.3s" data-nomes="Docker|GitHub|Git|Swagger"><span>Docker</span></li>
       </ul>
       <figcaption class="placa">
         <p class="placa__nome">Matheus <em>Mandelli</em></p>
-        <p class="placa__cargo">Analista de E-commerce</p>
+        <p class="placa__cargo">Engenheiro de IA</p>
       </figcaption>
     </figure>
   </div>
@@ -164,113 +178,260 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
 <!-- ============ FAIXA ============ -->
 <div class="faixa sec--escura" aria-hidden="true">
   <div class="faixa__trilho" data-marquee="1">
-    <span>Marketplaces</span><i>✦</i><span class="oco">Loja virtual</span><i>✦</i><span>Anúncios</span><i>✦</i><span class="oco">Tráfego pago</span><i>✦</i><span>Automação</span><i>✦</i><span class="oco">IA</span><i>✦</i>
+    <span>Agentes de IA</span><i>✦</i><span class="oco">Python</span><i>✦</i><span>LLMs</span><i>✦</i><span class="oco">MCP</span><i>✦</i><span>Computer use</span><i>✦</i><span class="oco">Guardrails</span><i>✦</i>
   </div>
 </div>
 
-<!-- ============ 01 SERVIÇOS ============ -->
+<!-- ============ 01 O QUE EU FAÇO ============ -->
 <section class="tese sec--clara" id="servicos">
   <div class="conteudo">
-    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">01</span>serviços</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">01</span>o que eu faço</p><i class="cab__fio" aria-hidden="true"></i></header>
     <div class="tese__topo">
-      <h2 class="titulo" data-dividir>No que eu posso te <em>ajudar.</em></h2>
-      <p class="lede" data-revelar>Quem vende online sabe: todo dia tem produto pra cadastrar, pedido pra enviar, cliente perguntando e campanha rodando. É com isso que eu trabalho.</p>
+      <h2 class="titulo" data-dividir>Agentes que pegam no <em>batente.</em></h2>
+      <p class="lede" data-revelar>Escolho uma tarefa que se repete todo dia, entendo como a equipe faz e monto um agente pra fazer junto. Com limite, conferência e alguém pra chamar.</p>
     </div>
     <ul class="quadro quadro--seis" data-revelar="grupo">
-      <li class="quadro__item" style="--i:0"><h3>Marketplaces</h3><p>Cuido da sua loja no Mercado Livre, Shopee, Amazon, Magalu e TikTok Shop, do cadastro até o pedido sair.</p></li>
-      <li class="quadro__item" style="--i:1"><h3>Anúncios</h3><p>Título, descrição e foto pensados pra pessoa achar o produto e entender o que está comprando.</p></li>
-      <li class="quadro__item" style="--i:2"><h3>Tráfego pago</h3><p>Campanhas no Google Ads, Mercado Ads e Shopee Ads, com o orçamento na ponta do lápis.</p></li>
-      <li class="quadro__item" style="--i:3"><h3>Loja virtual</h3><p>Arrumo o que atrapalha a compra no seu site. Trabalho com Tray, Nuvemshop, Shopify e VTEX.</p></li>
-      <li class="quadro__item" style="--i:4"><h3>Automação com IA</h3><p>Sabe aquela tarefa repetida que toma o tempo da equipe todo dia? Eu vejo se dá pra automatizar e monto.</p></li>
-      <li class="quadro__item" style="--i:5"><h3>Números da loja</h3><p>Planilhas e painéis pra você bater o olho e saber quanto vendeu, quanto gastou e quanto sobrou.</p></li>
+      <li class="quadro__item" style="--i:0"><h3>Agentes de IA</h3><p>Recebem a tarefa, usam as ferramentas e entregam pronto: o anúncio cadastrado, a pergunta respondida, a nota conferida.</p></li>
+      <li class="quadro__item" style="--i:1"><h3>Orquestração</h3><p>Um agente chama o outro. O de cadastro pede as fotos, a skill de imagens devolve as dez e o trabalho segue.</p></li>
+      <li class="quadro__item" style="--i:2"><h3>MCP e integrações</h3><p>Ligo a IA no que a empresa já usa. O Gmail, por exemplo, entra por MCP nas rotinas que acompanham as entregas.</p></li>
+      <li class="quadro__item" style="--i:3"><h3>Computer use</h3><p>Sistema antigo também entra. O agente abre a tela, lê, confere e clica, como uma pessoa faria.</p></li>
+      <li class="quadro__item" style="--i:4"><h3>Guardrails</h3><p>Escrevo o que o agente pode fazer, o que ele precisa conferir e quando tem que parar e chamar alguém.</p></li>
+      <li class="quadro__item" style="--i:5"><h3>Back-end em Python</h3><p>API com FastAPI, dados validados com Pydantic, banco com SQLAlchemy e tudo dentro do Docker.</p></li>
     </ul>
-    <p class="frase" data-dividir>O que eu quero no fim do dia é loja vendendo e equipe com menos <em>dor de cabeça.</em></p>
+    <p class="frase" data-dividir>Agente bom faz o combinado e sabe a hora de <em>chamar alguém.</em></p>
   </div>
 </section>
 
 <!-- ============ 02 PROJETOS ============ -->
-<!-- para trocar um projeto, edite o título (h3) e o texto (p) do cartão -->
+<!-- para trocar um projeto, edite o título (h3), o texto (p) e as duas linhas técnicas (dl) do cartão -->
 <section class="projetos sec--escura" id="projetos" data-aura="0.08,0.22,0.60">
   <div class="conteudo">
     <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">02</span>projetos</p><i class="cab__fio" aria-hidden="true"></i></header>
     <div class="agente__topo">
       <h2 class="titulo" data-dividir>Coisas que eu <em>criei.</em></h2>
-      <p class="lede" data-revelar>Todos nasceram de um problema do dia a dia da Central de Aviamentos, a loja onde eu trabalho.</p>
+      <p class="lede" data-revelar>Quase tudo aqui nasceu de uma tarefa que alguém fazia na mão na Central de Aviamentos, a loja onde eu trabalho.</p>
     </div>
+
+    <article class="caso" data-revelar>
+      <div class="caso__texto">
+        <p class="projeto__estado">em produção</p>
+        <h3>Do link do produto ao anúncio em cinco marketplaces</h3>
+        <p>Eu passo o link. O agente lê até 20 anúncios concorrentes, escolhe as palavras-chave e chama a skill que monta as dez imagens. Depois que alguém aprova, ele cadastra nos cinco canais.</p>
+        <dl class="tecnica">
+          <div><dt>guardrail</dt><dd>Nada vai pro ar sem aprovação de uma pessoa.</dd></div>
+          <div><dt>stack</dt><dd><span>Claude</span><span>Python</span><span>Playwright</span><span>HTML e CSS</span></dd></div>
+        </dl>
+      </div>
+      <!-- o desenho repete o texto ao lado; por isso o leitor de tela pula -->
+      <div class="fluxo" aria-hidden="true">
+        <svg class="fluxo__largo" viewBox="0 0 684 400" focusable="false">
+          <g class="fios">
+            <path d="M138 200H196"/><path d="M262 146V82"/><path d="M298 82V146"/><path d="M262 254V318"/><path d="M298 318V254"/><path d="M364 200H418"/>
+            <path d="M530 200C556 200 546 38 572 38"/><path d="M530 200C554 200 548 119 572 119"/><path d="M530 200H572"/><path d="M530 200C554 200 548 281 572 281"/><path d="M530 200C556 200 546 362 572 362"/>
+          </g>
+          <g class="pulsos">
+            <path pathLength="100" style="--d:0s" d="M138 200H196"/>
+            <path pathLength="100" style="--d:.8s" d="M262 146V82"/><path pathLength="100" style="--d:1.5s" d="M298 82V146"/>
+            <path pathLength="100" style="--d:2.3s" d="M262 254V318"/><path pathLength="100" style="--d:3s" d="M298 318V254"/>
+            <path pathLength="100" style="--d:3.8s" d="M364 200H418"/>
+            <path pathLength="100" style="--d:4.7s" d="M530 200C556 200 546 38 572 38"/><path pathLength="100" style="--d:4.8s" d="M530 200C554 200 548 119 572 119"/><path pathLength="100" style="--d:4.9s" d="M530 200H572"/><path pathLength="100" style="--d:5s" d="M530 200C554 200 548 281 572 281"/><path pathLength="100" style="--d:5.1s" d="M530 200C556 200 546 362 572 362"/>
+          </g>
+          <g class="no"><rect x="4" y="168" width="134" height="64" rx="18"/><text x="71" y="205">link do produto</text></g>
+          <g class="no no--agente"><rect x="196" y="146" width="168" height="108" rx="26"/><text x="280" y="196">agente de</text><text x="280" y="219">cadastro</text></g>
+          <g class="no"><rect x="176" y="16" width="208" height="66" rx="18"/><text x="280" y="45">concorrentes</text><text class="peq" x="280" y="66">lê até 20 anúncios</text></g>
+          <g class="no"><rect x="176" y="318" width="208" height="66" rx="18"/><text x="280" y="347">skill de imagens</text><text class="peq" x="280" y="368">devolve 10 imagens</text></g>
+          <g class="no no--pessoa"><rect x="418" y="160" width="112" height="80" rx="20"/><text x="474" y="196">aprovação</text><text class="peq" x="474" y="217">uma pessoa</text></g>
+          <g class="no no--canal"><rect x="572" y="17" width="110" height="42" rx="21"/><text x="627" y="43">Mercado Livre</text><rect x="572" y="98" width="110" height="42" rx="21"/><text x="627" y="124">Shopee</text><rect x="572" y="179" width="110" height="42" rx="21"/><text x="627" y="205">Amazon</text><rect x="572" y="260" width="110" height="42" rx="21"/><text x="627" y="286">Magalu</text><rect x="572" y="341" width="110" height="42" rx="21"/><text x="627" y="367">TikTok Shop</text></g>
+        </svg>
+        <svg class="fluxo__alto" viewBox="0 0 330 502" focusable="false">
+          <g class="fios">
+            <path d="M165 52V84"/><path d="M118 150C118 172 81 168 81 190"/><path d="M212 150C212 172 249 168 249 190"/><path d="M165 150V294"/>
+            <path d="M165 356C165 386 62 374 62 404"/><path d="M165 356C165 380 170 380 170 404"/><path d="M165 356C165 386 273 374 273 404"/><path d="M165 356C165 384 124 376 124 404V430C124 446 108 442 108 458"/><path d="M165 356C165 384 216 376 216 404V430C216 446 222 442 222 458"/>
+          </g>
+          <g class="pulsos">
+            <path pathLength="100" style="--d:0s" d="M165 52V84"/><path pathLength="100" style="--d:.8s" d="M118 150C118 172 81 168 81 190"/><path pathLength="100" style="--d:1.8s" d="M212 150C212 172 249 168 249 190"/><path pathLength="100" style="--d:3.2s" d="M165 150V294"/>
+            <path pathLength="100" style="--d:4.6s" d="M165 356C165 386 62 374 62 404"/><path pathLength="100" style="--d:4.7s" d="M165 356C165 380 170 380 170 404"/><path pathLength="100" style="--d:4.8s" d="M165 356C165 386 273 374 273 404"/>
+          </g>
+          <g class="no"><rect x="85" y="4" width="160" height="48" rx="16"/><text x="165" y="33">link do produto</text></g>
+          <g class="no no--agente"><rect x="65" y="84" width="200" height="66" rx="22"/><text x="165" y="123">agente de cadastro</text></g>
+          <g class="no"><rect x="4" y="190" width="152" height="66" rx="16"/><text x="80" y="219">concorrentes</text><text class="peq" x="80" y="240">até 20 anúncios</text></g>
+          <g class="no"><rect x="174" y="190" width="152" height="66" rx="16"/><text x="250" y="219">skill de imagens</text><text class="peq" x="250" y="240">10 imagens</text></g>
+          <g class="no no--pessoa"><rect x="85" y="294" width="160" height="62" rx="18"/><text x="165" y="321">aprovação</text><text class="peq" x="165" y="342">uma pessoa</text></g>
+          <g class="no no--canal"><rect x="4" y="404" width="116" height="40" rx="20"/><text x="62" y="429">Mercado Livre</text><rect x="128" y="404" width="84" height="40" rx="20"/><text x="170" y="429">Shopee</text><rect x="220" y="404" width="106" height="40" rx="20"/><text x="273" y="429">Amazon</text><rect x="60" y="458" width="96" height="40" rx="20"/><text x="108" y="483">Magalu</text><rect x="166" y="458" width="112" height="40" rx="20"/><text x="222" y="483">TikTok Shop</text></g>
+        </svg>
+      </div>
+    </article>
+
     <ul class="obras" data-revelar="grupo">
       <li class="projeto" style="--i:0">
-        <div class="mini mini--canais" aria-hidden="true"><b>1 produto</b><i></i><span>Mercado Livre</span><span>Shopee</span><span>Amazon</span><span>Magalu</span><span>TikTok Shop</span></div>
-        <h3>Cadastro de anúncios</h3>
-        <p>Um agente de IA que olha a concorrência, escolhe as palavras-chave e cadastra o produto nos cinco marketplaces.</p>
+        <div class="mini mini--erp" aria-hidden="true"><span><b>Tiny</b><i></i><i></i><i></i></span><em></em><span><b>Consinco</b><i></i><i></i><i></i></span></div>
+        <p class="projeto__estado">em produção</p>
+        <h3>Notas fiscais em dois ERPs</h3>
+        <p>Duas vezes por dia, o agente procura as vendas canceladas no Tiny, abre o TOTVS Consinco e cancela a nota certa.</p>
+        <dl class="tecnica">
+          <div><dt>guardrail</dt><dd>Confere empresa, status, cliente, valor e prazo.</dd></div>
+          <div><dt>stack</dt><dd><span>Computer use</span><span>Rotina agendada</span></dd></div>
+        </dl>
       </li>
       <li class="projeto" style="--i:1">
-        <div class="mini mini--fotos" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <h3>Imagens de produto</h3>
-        <p>Eu passo o link do produto e ele devolve as dez imagens do anúncio, já no tamanho que os marketplaces pedem.</p>
+        <div class="mini mini--papo" aria-hidden="true"><span>Oi, serve pra crochê?</span><span>Serve sim! Quer ver as cores?</span></div>
+        <p class="projeto__estado">em produção</p>
+        <h3>Atendimento em três canais</h3>
+        <p>Lê as mensagens do WhatsApp, do Mercado Livre e da Shopee e responde dentro das regras de cada canal.</p>
+        <dl class="tecnica">
+          <div><dt>guardrail</dt><dd>No WhatsApp, reclamação e caso duvidoso vão pra equipe.</dd></div>
+          <div><dt>stack</dt><dd><span>Claude</span><span>Regras por canal</span></dd></div>
+        </dl>
       </li>
       <li class="projeto" style="--i:2">
-        <div class="mini mini--papo" aria-hidden="true"><span>Oi, serve pra crochê?</span><span>Serve sim! Quer ver as cores?</span></div>
-        <h3>Atendimento ao cliente</h3>
-        <p>Um agente que lê as perguntas do Mercado Livre e da Shopee e responde seguindo as regras de cada plataforma.</p>
+        <div class="mini mini--rota" aria-hidden="true"><span>Gmail</span><i></i><span>MCP</span><i></i><b>alerta de prazo</b></div>
+        <p class="projeto__estado">em produção</p>
+        <h3>Vigia de entregas</h3>
+        <p>Rotinas agendadas leem o Gmail, acompanham o prazo de cada entrega e mandam um alerta pra equipe agir.</p>
+        <dl class="tecnica">
+          <div><dt>guardrail</dt><dd>O agente avisa. Quem resolve é a equipe.</dd></div>
+          <div><dt>stack</dt><dd><span>MCP</span><span>Gmail</span><span>Rotina agendada</span></dd></div>
+        </dl>
       </li>
-      <li class="projeto" style="--i:3">
+      <li class="projeto" style="--i:0">
+        <div class="mini mini--api" aria-hidden="true"><span><b>POST</b>/tasks<i>201</i></span><span><b>GET</b>/tasks/7<i>200</i></span><span><b>PUT</b>/tasks/7<i>200</i></span><span><b>DELETE</b>/tasks/7<i>200</i></span></div>
+        <p class="projeto__estado projeto__estado--aberto">código aberto</p>
+        <h3>API de tarefas</h3>
+        <p>CRUD completo em camadas, com injeção de dependência, validação dos dados e documentação no Swagger.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>Pydantic</span><span>Docker</span></dd></div>
+        </dl>
+        <a class="elo projeto__elo" href="https://github.com/mandelli05/API-MANDELLI" target="_blank" rel="noopener">Ver o código<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </li>
+      <li class="projeto" style="--i:1">
+        <div class="mini mini--codigo" aria-hidden="true"><span><b>const</b> liberado = Object</span><span>  .values(conferencias)</span><span>  .every(Boolean);</span></div>
+        <p class="projeto__estado projeto__estado--aberto">código aberto</p>
+        <h3>Este site</h3>
+        <p>Tem um agente decidindo, testes de prompt que rodam no navegador e fundo desenhado em WebGL. Tudo sem framework.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>JavaScript</span><span>WebGL</span><span>HTML e CSS</span></dd></div>
+        </dl>
+        <a class="elo projeto__elo" href="https://github.com/mandelli05/mandelli05.github.io" target="_blank" rel="noopener">Ver o código<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </li>
+      <li class="projeto" style="--i:2">
         <div class="mini mini--barra" aria-hidden="true"><i>produto</i><i>taxas</i><i>imposto</i><i>sobra</i></div>
+        <p class="projeto__estado">em produção</p>
         <h3>Painel de margem</h3>
         <p>Vender muito e não saber quanto sobra é comum. O painel desconta custo, taxa e imposto de cada canal e mostra.</p>
-      </li>
-      <li class="projeto" style="--i:4">
-        <div class="mini mini--compra" aria-hidden="true"><span>Seus dados</span><span>Entrega</span><span>Pagamento</span><b>Finalizar compra</b></div>
-        <h3>Compra em uma tela só</h3>
-        <p>Muitos clientes da loja são mais velhos e se perdiam na hora de pagar. A ideia foi juntar tudo em uma página simples.</p>
-      </li>
-      <li class="projeto" style="--i:5">
-        <div class="mini mini--papo mini--cupom" aria-hidden="true"><span>Você esqueceu isso aqui no carrinho</span><b>cupom</b></div>
-        <h3>Carrinho abandonado</h3>
-        <p>Quem enche o carrinho e vai embora recebe uma mensagem no WhatsApp ou no e-mail, com um cupom pra voltar.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>Dashboard</span><span>Dados por canal</span></dd></div>
+        </dl>
       </li>
     </ul>
+    <p class="tambem" data-revelar><span>também fiz</span>Checkout em uma tela só pra clientes mais velhos, recuperação de carrinho por WhatsApp e e-mail e a rádio interna da loja.</p>
   </div>
 </section>
 
-<!-- ============ 03 NA PRÁTICA ============ -->
+<!-- ============ 03 AGENTE AO VIVO ============ -->
+<!-- simulação com dados inventados; os casos e a regra ficam em js/simulador.js -->
+<section class="sim sec--escura" id="agente" data-aura="0.92,0.66,0.56">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">03</span>agente ao vivo</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <div class="lab__topo">
+      <h2 class="titulo" data-dividir>Veja um agente <em>decidindo.</em></h2>
+      <p class="lede" data-revelar>Cancelar a nota errada dá dor de cabeça. Por isso, antes de clicar, o agente confere cinco coisas. Escolha um caso e acompanhe.</p>
+    </div>
+    <div class="sim__casos" role="group" aria-label="Escolha um caso" data-revelar>
+      <button class="filtro" type="button" data-caso="certo" aria-pressed="true">Tudo certo</button>
+      <button class="filtro" type="button" data-caso="prazo" aria-pressed="false">Fora do prazo</button>
+      <button class="filtro" type="button" data-caso="valor" aria-pressed="false">Valor diferente</button>
+      <button class="filtro" type="button" data-caso="ativa" aria-pressed="false">Venda ativa</button>
+      <button class="filtro" type="button" data-caso="loja" aria-pressed="false">Loja errada</button>
+    </div>
+    <div class="sim__grade" data-revelar="grupo">
+      <article class="painel" id="sim-painel" style="--i:0">
+        <header class="painel__topo">
+          <span class="painel__orbe" aria-hidden="true"></span>
+          <div><h3 class="painel__nome">Agente de notas</h3><p class="painel__estado" id="sim-estado">pronto</p></div>
+        </header>
+        <table class="confere">
+          <caption class="so-leitor">Dados da venda e da nota fiscal, com o resultado de cada conferência</caption>
+          <thead><tr><th scope="col"><span class="so-leitor">Campo</span></th><th scope="col">venda<span> no Tiny</span></th><th scope="col">nota<span> no Consinco</span></th><th scope="col"><span class="so-leitor">Resultado</span></th></tr></thead>
+          <tbody id="sim-linhas">
+            <tr data-campo="empresa"><th scope="row">empresa</th><td>Loja 1</td><td>Loja 1</td><td class="confere__r"></td></tr>
+            <tr data-campo="status"><th scope="row">status</th><td>cancelada</td><td>autorizada</td><td class="confere__r"></td></tr>
+            <tr data-campo="cliente"><th scope="row">cliente</th><td>Ana Souza</td><td>Ana Souza</td><td class="confere__r"></td></tr>
+            <tr data-campo="valor"><th scope="row">valor</th><td>R$ 89,90</td><td>R$ 89,90</td><td class="confere__r"></td></tr>
+            <tr data-campo="prazo"><th scope="row">prazo</th><td>até 24 h</td><td>emitida há 3 h</td><td class="confere__r"></td></tr>
+          </tbody>
+        </table>
+        <div class="veredito" id="sim-veredito"><p class="veredito__t">Escolha um caso.</p><p class="veredito__d">O agente lê os dois sistemas e compara linha por linha.</p></div>
+      </article>
+      <article class="painel painel--codigo" id="sim-regra" style="--i:1" hidden>
+        <header class="painel__topo">
+          <div><h3 class="painel__nome">A regra, em código</h3><p class="painel__estado">rodando nesta página</p></div>
+        </header>
+        <pre class="codigo" tabindex="0" aria-label="Código da função podeCancelar"><code id="sim-codigo"></code></pre>
+        <a class="elo painel__elo" href="https://github.com/mandelli05/mandelli05.github.io/blob/main/js/simulador.js" target="_blank" rel="noopener">Ver o arquivo no GitHub<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </article>
+    </div>
+    <p class="sim__nota" data-revelar>Os dados são inventados. As cinco conferências são as do agente da loja, aqui em uma versão simples.</p>
+    <p class="so-leitor" id="sim-voz" role="status"></p>
+  </div>
+</section>
+
+<!-- ============ 04 MÉTODO ============ -->
+<section class="metodo sec--clara" id="como">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">04</span>método</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <div class="metodo__topo">
+      <h2 class="titulo" data-dividir>Como um agente <em>nasce.</em></h2>
+      <p class="lede" data-revelar>Uma tarefa por vez, com caso real e com quem faz o trabalho por perto.</p>
+    </div>
+    <ol class="passos" data-revelar="grupo">
+      <li class="passo" style="--i:0"><span class="passo__n" data-n="1" aria-hidden="true">1</span><h3>Entender</h3><p>Acompanho a tarefa como ela é feita hoje e anoto cada decisão.</p></li>
+      <li class="passo" style="--i:1"><span class="passo__n" data-n="2" aria-hidden="true">2</span><h3>Montar</h3><p>Escrevo as regras, ligo as ferramentas e testo com caso real.</p></li>
+      <li class="passo" style="--i:2"><span class="passo__n" data-n="3" aria-hidden="true">3</span><h3>Limitar</h3><p>Defino o que ele pode, o que precisa conferir e quem aprova.</p></li>
+      <li class="passo" style="--i:3"><span class="passo__n" data-n="4" aria-hidden="true">4</span><h3>Acompanhar</h3><p>Coloco na rotina e fico de olho no que ele faz.</p></li>
+    </ol>
+    <p class="metodo__volta" data-revelar><i aria-hidden="true"></i>Errou? A correção vira regra escrita e ele roda de novo.</p>
+  </div>
+</section>
+
+<!-- ============ 05 TESTES ============ -->
 <section class="lab sec--escura" id="pratica" data-aura="0.94,0.72,0.52">
   <div class="conteudo">
-    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">03</span>na prática</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">05</span>testes</p><i class="cab__fio" aria-hidden="true"></i></header>
     <div class="lab__topo">
-      <h2 class="titulo" data-dividir>Saber pedir faz <em>diferença.</em></h2>
-      <p class="lede" data-revelar>Muita gente testa a IA, recebe um texto qualquer e desiste. Olha o que muda quando o pedido leva as informações do produto.</p>
+      <h2 class="titulo" data-dividir>Prompt bom passa no <em>teste.</em></h2>
+      <p class="lede" data-revelar>O mesmo produto, dois prompts. Seis testes em código conferem cada resposta, do tamanho do título ao que a IA inventou.</p>
     </div>
 
     <div class="lab__acoes" data-revelar>
-      <button class="botao botao--ouro" id="lab-rodar" type="button" data-magnetico><span>Comparar os dois</span><svg class="ic" aria-hidden="true"><use href="#i-direita"/></svg></button>
+      <button class="botao botao--ouro" id="lab-rodar" type="button" data-magnetico><span>Rodar os testes</span><svg class="ic" aria-hidden="true"><use href="#i-direita"/></svg></button>
       <button class="botao botao--fio" id="lab-parar" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-parar"/></svg><span>Parar</span></button>
-      <p class="lab__nota">Produto e respostas de exemplo.</p>
+      <p class="lab__nota" id="lab-nota">Produto e respostas de exemplo. Os testes rodam aqui, no seu navegador.</p>
       <p class="lab__resumo" id="lab-resumo" hidden></p>
     </div>
 
     <div class="lab__grade" data-revelar="grupo">
       <article class="cartao-p" id="lab-a" style="--i:0">
-        <header class="cartao-p__topo"><span class="etq">A</span><h3>Pedido solto</h3></header>
+        <header class="cartao-p__topo"><span class="etq">A</span><h3>Prompt solto</h3></header>
         <pre class="cartao-p__prompt">Crie um anúncio para uma garrafa térmica.</pre>
         <div class="cartao-p__saida">
-          <p class="cartao-p__rot">O que volta</p>
-          <p class="cartao-p__txt" id="lab-a-saida">Toque em comparar para ver.</p>
+          <p class="cartao-p__rot">resposta</p>
+          <p class="cartao-p__txt" id="lab-a-saida">Rode os testes para ver.</p>
         </div>
-        <ul class="testes" id="lab-a-testes" aria-label="Conferência da resposta A"></ul>
+        <ul class="testes" id="lab-a-testes" aria-label="Testes da resposta A"></ul>
         <p class="placar" id="lab-a-placar"></p>
       </article>
 
       <article class="cartao-p cartao-p--b" id="lab-b" style="--i:1">
-        <header class="cartao-p__topo"><span class="etq">B</span><h3>Pedido bem explicado</h3></header>
-        <pre class="cartao-p__prompt"><b>Quem</b> Você escreve anúncios para marketplaces brasileiros.
-<b>Produto</b> Garrafa térmica de aço inox, 1 litro, parede dupla. Mantém bebidas quentes por 12 h e frias por 24 h. Tampa com trava.
+        <header class="cartao-p__topo"><span class="etq">B</span><h3>Prompt com contexto e regra</h3></header>
+        <pre class="cartao-p__prompt"><b>Papel</b> Você escreve anúncios para marketplaces brasileiros.
+<b>Contexto</b> Garrafa térmica de aço inox, 1 litro, parede dupla. Mantém bebidas quentes por 12 h e frias por 24 h. Tampa com trava.
 <b>Tarefa</b> Escreva um título e três tópicos para o anúncio.
 <b>Regras</b> Título com até 60 letras, começando por "Garrafa térmica". Cada tópico com até 80 letras. Use só o que está aqui. Sem emoji, sem exclamação, sem exagero.</pre>
         <div class="cartao-p__saida">
-          <p class="cartao-p__rot">O que volta</p>
-          <p class="cartao-p__txt" id="lab-b-saida">Toque em comparar para ver.</p>
+          <p class="cartao-p__rot">resposta</p>
+          <p class="cartao-p__txt" id="lab-b-saida">Rode os testes para ver.</p>
         </div>
-        <ul class="testes" id="lab-b-testes" aria-label="Conferência da resposta B"></ul>
+        <ul class="testes" id="lab-b-testes" aria-label="Testes da resposta B"></ul>
         <p class="placar" id="lab-b-placar"></p>
       </article>
     </div>
@@ -278,46 +439,29 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
   </div>
 </section>
 
-<!-- ============ 04 COMO FUNCIONA ============ -->
-<section class="metodo sec--clara" id="como">
-  <div class="conteudo">
-    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">04</span>como funciona</p><i class="cab__fio" aria-hidden="true"></i></header>
-    <div class="metodo__topo">
-      <h2 class="titulo" data-dividir>Como a gente <em>trabalha</em> junto.</h2>
-      <p class="lede" data-revelar>Você não precisa entender de IA nem chegar com tudo pronto. Começa com uma conversa.</p>
-    </div>
-    <ol class="passos" data-revelar="grupo">
-      <li class="passo" style="--i:0"><span class="passo__n" data-n="1" aria-hidden="true">1</span><h3>Conversar</h3><p>Você me conta como a loja funciona e o que está dando trabalho.</p></li>
-      <li class="passo" style="--i:1"><span class="passo__n" data-n="2" aria-hidden="true">2</span><h3>Olhar de perto</h3><p>Vejo a rotina, acho onde trava e te digo por onde eu começaria.</p></li>
-      <li class="passo" style="--i:2"><span class="passo__n" data-n="3" aria-hidden="true">3</span><h3>Fazer</h3><p>Monto, testo com produto de verdade e ajusto até ficar bom.</p></li>
-      <li class="passo" style="--i:3"><span class="passo__n" data-n="4" aria-hidden="true">4</span><h3>Acompanhar</h3><p>Mostro pra equipe como usar e fico de olho nos números.</p></li>
-    </ol>
-    <p class="metodo__volta" data-revelar><i aria-hidden="true"></i>E quando a loja muda, a gente ajusta de novo.</p>
-  </div>
-</section>
-
-<!-- ============ 05 FERRAMENTAS ============ -->
+<!-- ============ 06 STACK ============ -->
 <section class="stack sec--escura" id="ferramentas" data-aura="0.96,0.30,0.56">
   <div class="conteudo">
-    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">05</span>ferramentas</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">06</span>stack</p><i class="cab__fio" aria-hidden="true"></i></header>
     <h2 class="titulo" data-dividir>O que eu uso no <em>dia a dia.</em></h2>
     <ul class="linhas" data-revelar="grupo">
-      <li class="linha linha--ia" style="--i:0"><h3 class="linha__t">Inteligência artificial</h3><ul class="linha__itens"><li>Claude</li><li>Claude Code</li><li>ChatGPT</li><li>Codex</li></ul></li>
-      <li class="linha" style="--i:1"><h3 class="linha__t">Marketplaces</h3><ul class="linha__itens"><li>Mercado Livre</li><li>Shopee</li><li>TikTok Shop</li><li>Amazon</li><li>Magalu</li></ul></li>
-      <li class="linha" style="--i:2"><h3 class="linha__t">Loja virtual e gestão</h3><ul class="linha__itens"><li>Tray</li><li>Nuvemshop</li><li>Shopify</li><li>VTEX</li><li>Tiny ERP</li></ul></li>
-      <li class="linha" style="--i:3"><h3 class="linha__t">Anúncios pagos</h3><ul class="linha__itens"><li>Google Ads</li><li>Mercado Ads</li><li>Shopee Ads</li></ul></li>
-      <li class="linha" style="--i:4"><h3 class="linha__t">Números</h3><ul class="linha__itens"><li>Google Analytics</li><li>Excel</li><li>Google Sheets</li></ul></li>
+      <li class="linha linha--ia" style="--i:0"><h3 class="linha__t">IA e agentes</h3><ul class="linha__itens"><li>Claude</li><li>Claude Code</li><li>ChatGPT</li><li>Codex</li><li>MCP</li><li>Computer use</li></ul></li>
+      <li class="linha" style="--i:1"><h3 class="linha__t">Código</h3><ul class="linha__itens"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>Pydantic</li><li>JavaScript</li><li>HTML e CSS</li></ul></li>
+      <li class="linha" style="--i:2"><h3 class="linha__t">Automação</h3><ul class="linha__itens"><li>n8n</li><li>Make</li><li>Zapier</li><li>Power Automate</li><li>Playwright</li></ul></li>
+      <li class="linha" style="--i:3"><h3 class="linha__t">Infra</h3><ul class="linha__itens"><li>Docker</li><li>Docker Compose</li><li>Git</li><li>GitHub</li><li>Swagger</li></ul></li>
+      <li class="linha" style="--i:4"><h3 class="linha__t">Onde os agentes trabalham</h3><ul class="linha__itens"><li>Mercado Livre</li><li>Shopee</li><li>Amazon</li><li>Magalu</li><li>TikTok Shop</li><li>WhatsApp</li><li>Gmail</li><li>Tiny ERP</li><li>TOTVS Consinco</li></ul></li>
+      <li class="linha" style="--i:5"><h3 class="linha__t">Loja e dados</h3><ul class="linha__itens"><li>Tray</li><li>Shopify</li><li>VTEX</li><li>Nuvemshop</li><li>Google Ads</li><li>Google Analytics</li><li>Google Sheets</li><li>Excel</li></ul></li>
     </ul>
   </div>
 </section>
 
-<!-- ============ 06 SOBRE ============ -->
+<!-- ============ 07 SOBRE ============ -->
 <section class="trajetoria sec--clara" id="sobre">
   <div class="conteudo">
-    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">06</span>sobre mim</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">07</span>sobre mim</p><i class="cab__fio" aria-hidden="true"></i></header>
     <div class="trajetoria__topo">
       <h2 class="titulo" data-dividir>Comecei separando <em>pedido.</em></h2>
-      <p class="lede" data-revelar>Entrei na Central de Aviamentos como auxiliar de expedição. Depois passei a cuidar dos produtos e dos anúncios, e hoje lidero o <span class="junto">e-commerce</span> da loja.</p>
+      <p class="lede" data-revelar>Entrei na Central de Aviamentos como auxiliar de expedição. Conheço a rotina porque já fiz a rotina. Hoje lidero o <span class="junto">e-commerce</span> da loja e crio os agentes que trabalham com a equipe.</p>
     </div>
     <ol class="marcos marcos--dois" id="marcos" data-revelar="grupo">
       <li class="marco" style="--i:0">
@@ -328,23 +472,23 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
       </li>
       <li class="marco marco--agora" style="--i:1">
         <p class="marco__data"><b>hoje</b></p>
-        <h3 class="marco__t">E-commerce</h3>
+        <h3 class="marco__t">Agentes de IA</h3>
         <p class="marco__cargo">Analista de E-commerce e líder da operação</p>
-        <p class="marco__d">Cuido dos marketplaces, do site e das campanhas junto com a equipe, e uso IA pra resolver o que é repetitivo.</p>
+        <p class="marco__d">Cuido da operação junto com a equipe e construo os agentes que tiram o trabalho repetido da frente.</p>
       </li>
     </ol>
-    <p class="paralelo" data-revelar><span>por fora</span>Também já fiz projetos de loja virtual e marketplace por conta própria.</p>
+    <p class="paralelo" data-revelar><span>por fora</span>Estudo Análise e Desenvolvimento de Sistemas na FAESA e já fiz projetos de loja virtual por conta própria.</p>
   </div>
 </section>
 
-<!-- ============ 07 DÚVIDAS ============ -->
+<!-- ============ 08 DÚVIDAS ============ -->
 <section class="agente sec--escura" id="duvidas" data-aura="0.04,0.62,0.56">
   <div class="conteudo">
-    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">07</span>dúvidas</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">08</span>dúvidas</p><i class="cab__fio" aria-hidden="true"></i></header>
     <div class="duvidas__grade">
       <div class="duvidas__texto">
         <h2 class="titulo" data-dividir>Ficou com alguma <em>dúvida?</em></h2>
-        <p class="lede" data-revelar>Escolhe uma pergunta ou escreve a sua. As respostas daqui já ficam prontas. Se faltar alguma coisa, me chama no WhatsApp que eu respondo.</p>
+        <p class="lede" data-revelar>Escolhe uma pergunta ou escreve a sua. Aqui não tem modelo rodando: as respostas fui eu que deixei prontas. Se faltar alguma, me chama no WhatsApp.</p>
       </div>
       <div class="console" id="console" data-revelar data-modo="local">
         <header class="console__topo">
@@ -359,10 +503,10 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
           <div class="msg msg--agente"><p class="msg__txt">Oi! O que você quer saber?</p></div>
         </div>
         <ul class="fichas fichas--console" aria-label="Perguntas sugeridas">
+          <li><button class="ficha" type="button" data-pergunta="E quando a IA erra?">E quando a IA erra?</button></li>
+          <li><button class="ficha" type="button" data-pergunta="Você programa?">Você programa?</button></li>
+          <li><button class="ficha" type="button" data-pergunta="Pra que você usa MCP?">Pra que você usa MCP?</button></li>
           <li><button class="ficha" type="button" data-pergunta="Como a gente começa?">Como a gente começa?</button></li>
-          <li><button class="ficha" type="button" data-pergunta="Quanto custa?">Quanto custa?</button></li>
-          <li><button class="ficha" type="button" data-pergunta="Preciso entender de IA?">Preciso entender de IA?</button></li>
-          <li><button class="ficha" type="button" data-pergunta="Com quais marketplaces você trabalha?">Quais marketplaces?</button></li>
         </ul>
         <form class="console__form" id="ag-form" autocomplete="off">
           <label class="so-leitor" for="ag-entrada">Sua pergunta</label>
@@ -375,10 +519,10 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
   </div>
 </section>
 
-<!-- ============ 08 CONTATO ============ -->
+<!-- ============ 09 CONTATO ============ -->
 <section class="contato sec--escura" id="contato" data-aura="0.50,-0.16,0.92">
   <div class="conteudo">
-    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">08</span>contato</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">09</span>contato</p><i class="cab__fio" aria-hidden="true"></i></header>
     <div class="contato__topo">
       <h2 class="gigante" data-dividir>Vamos <em>conversar?</em></h2>
       <a class="bolha" id="bolha" href="https://wa.me/5527997179437" target="_blank" rel="noopener" data-magnetico aria-label="Falar com o Matheus pelo WhatsApp">
@@ -390,7 +534,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <span class="bolha__txt">WhatsApp<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></span>
       </a>
     </div>
-    <p class="lede contato__lede" data-revelar>Me conta o que está acontecendo na sua loja, ou só manda um oi. Pode ser por onde for mais fácil pra você.</p>
+    <p class="lede contato__lede" data-revelar>Quer falar de agentes, de automação ou de um projeto? Me chama por onde for mais fácil pra você.</p>
 
     <ul class="canais" data-revelar="grupo">
       <li class="canal" style="--i:0">
@@ -435,9 +579,9 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
 </footer>
 
 <div class="barra" id="barra">
-  <p class="barra__txt">Quer uma mão com a sua <em>loja?</em></p>
+  <p class="barra__txt">Já viu um agente <em>decidindo?</em></p>
   <div class="barra__acoes">
-    <a class="elo barra__agente" href="#projetos">Ver projetos</a>
+    <a class="elo barra__agente" href="#agente">Agente ao vivo</a>
     <a class="botao botao--ouro botao--p" href="#contato"><span>Falar comigo</span><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
   </div>
 </div>
@@ -451,6 +595,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
 <script src="js/aura.js" defer></script>
 <script src="js/movimento.js" defer></script>
 <script src="js/agente.js" defer></script>
+<script src="js/simulador.js" defer></script>
 <!-- só desenha o código QR; carrega por último e sem segurar o resto da página -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" async></script>
 </body>

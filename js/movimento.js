@@ -174,7 +174,7 @@
       var consoleEl = $('#console');
       if (consoleEl) new IntersectionObserver(function (it) { consoleVisivel = it[0].isIntersecting; sujo = true; }, { threshold: .3 }).observe(consoleEl);
     }
-    document.addEventListener('focusin', function (e) { digitando = !!(e.target.matches && e.target.matches('input, textarea')); sujo = true; });
+    document.addEventListener('focusin', function (e) { digitando = !!(e.target.matches && e.target.matches('input, textarea, [contenteditable]')); sujo = true; });
     document.addEventListener('focusout', function () { digitando = false; sujo = true; });
 
     function atualizar() {
@@ -394,7 +394,7 @@
   function exemplos() {
     var campo = $('#heroi-entrada'), heroi = $('#inicio');
     if (!campo) return;
-    var frases = ['O que você faz?', 'Você mexe com Shopee?', 'Quanto custa?', 'Como a gente começa?'];
+    var frases = ['O que roda em produção?', 'E quando a IA erra?', 'Qual é a sua stack?', 'Pra que você usa MCP?'];
     var base = 'Escreva sua pergunta', f = 0, c = 0, apagando = false, espera = 28;
     setInterval(function () {
       /* pausado, em uso ou fora da tela: fica o texto fixo e o laço não mexe em nada */
