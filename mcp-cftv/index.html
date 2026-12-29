@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcp-cftv</title>
+<meta name="description" content="Servidor MCP que liga o Claude nas câmeras de segurança. Ele olha quando você pede, com rosto quadriculado, zona tapada e diário.">
+<meta name="theme-color" content="#ffd400">
+<meta property="og:title" content="Sorria. Quem está olhando agora é o Claude.">
+<meta property="og:description" content="Servidor MCP que liga o Claude nas câmeras de segurança. Cada olhada passa por quatro portas antes de a imagem sair do computador.">
+<meta property="og:image" content="https://mandelli05.github.io/mcp-cftv/img/capa.png">
+<meta property="og:url" content="https://mandelli05.github.io/mcp-cftv/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pagina/estilo.css">
+</head>
+<body>
+<header class="topo"><p>mcp-cftv</p><a href="https://github.com/mandelli05/mandelli05.github.io/tree/main/mcp-cftv">Ver código</a></header>
+<main>
+  <section class="placa" aria-label="Apresentação">
+    <h1>SORRIA.</h1>
+    <p>Quem está olhando agora é o Claude. E ele só vê o que você deixa.</p>
+  </section>
+  <p class="abre">O mcp-cftv liga o Claude nas câmeras de segurança. Ele olha quando você pede, e cada olhada passa por quatro portas antes de a imagem sair do computador. Teste aqui embaixo com as câmeras de mentira: são desenhos, ninguém foi filmado.</p>
+
+  <section class="guarita" aria-label="Demonstração">
+    <h2>Pergunte ao Claude</h2>
+    <div class="perguntas" id="perguntas" role="group" aria-label="Perguntas prontas"></div>
+    <div class="tela">
+      <figure class="monitor">
+        <img id="imagem" alt="" hidden>
+        <p class="monitor__aviso" id="aviso">Nenhuma imagem saiu ainda. Escolha uma pergunta.</p>
+        <figcaption id="legenda">O que sai do computador aparece aqui.</figcaption>
+      </figure>
+      <ol class="portas" id="portas" aria-label="As quatro portas de uma olhada">
+        <li data-porta="limite"><h3>Limite</h3><p>Horário da câmera e olhadas por hora.</p></li>
+        <li data-porta="pessoa"><h3>Pessoa</h3><p>Câmera reservada só aparece com o seu sim.</p></li>
+        <li data-porta="protecao"><h3>Proteção</h3><p>Zona tapada, rosto quadriculado, imagem menor.</p></li>
+        <li data-porta="diario"><h3>Diário</h3><p>A olhada fica escrita, com o motivo.</p></li>
+      </ol>
+    </div>
+    <div class="conversa" aria-live="polite">
+      <p class="fala fala--voce" id="voce" hidden></p>
+      <div class="pede" id="pede" hidden>
+        <p id="pede-texto"></p>
+        <div class="pede__botoes"><button type="button" id="sim">Autorizo</button><button type="button" id="nao">Não autorizo</button></div>
+      </div>
+      <p class="fala fala--claude" id="claude" hidden></p>
+    </div>
+    <table class="diario" id="diario" hidden>
+      <caption>Diário de olhadas</caption>
+      <thead><tr><th scope="col">Nº</th><th scope="col">Câmera</th><th scope="col">Motivo que a IA deu</th><th scope="col">Resultado</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="nota">As imagens e as respostas do servidor vêm de uma sessão gravada com as câmeras de mentira. As frases do Claude foram escritas por ele, olhando estas mesmas imagens.</p>
+    <noscript><p class="nota">A demonstração precisa de JavaScript. O resto da página funciona sem ele.</p></noscript>
+  </section>
+
+  <section class="texto">
+    <h2>Como o Claude foi ligado na câmera</h2>
+    <p>O Claude não enxerga a rede onde as câmeras estão. Quem enxerga é este programa, que roda no computador ao lado do gravador e conversa com o Claude pelo MCP.</p>
+    <ol>
+      <li>Você pergunta no Claude.</li>
+      <li>O Claude chama a ferramenta de olhar, com o nome da câmera e o motivo.</li>
+      <li>O programa confere o horário daquela câmera e o limite de olhadas por hora.</li>
+      <li>Se a câmera é reservada, o programa pergunta a você. A IA não responde no seu lugar.</li>
+      <li>Ele pede um quadro ao gravador, por RTSP, ou uma foto, por HTTP.</li>
+      <li>A imagem perde as zonas que você marcou, tem os rostos quadriculados e encolhe.</li>
+      <li>A imagem protegida vai para o Claude, e a olhada entra no diário.</li>
+      <li>O Claude conta o que viu.</li>
+    </ol>
+    <p>Ele só olha. Não existe ferramenta que mexa em câmera, mude configuração ou apague gravação. A senha das câmeras fica num arquivo do seu computador e não aparece em mensagem de erro.</p>
+  </section>
+
+  <section class="texto">
+    <h2>Testar em um minuto</h2>
+    <pre><code>pip install "git+https://github.com/mandelli05/mandelli05.github.io#subdirectory=mcp-cftv"
+claude mcp add cftv -- mcp-cftv --demo</code></pre>
+    <p>Depois pergunte ao Claude o mesmo que você perguntou aqui. Para ligar nas suas câmeras, o passo a passo está no <a href="https://github.com/mandelli05/mandelli05.github.io/tree/main/mcp-cftv#ligar-nas-suas-câmeras">README</a>.</p>
+  </section>
+
+  <section class="texto">
+    <h2>O que ainda falta</h2>
+    <ul>
+      <li>Rodar num gravador de verdade. O RTSP ainda não foi ligado em equipamento nenhum.</li>
+      <li>Medir o detector de rosto em rosto de verdade. Nas câmeras de mentira, quem diz onde está a cabeça é a própria cena.</li>
+      <li>Testar a senha HTTP do tipo digest, que os gravadores usam.</li>
+    </ul>
+    <p>Sem o detector de rosto instalado, o programa não entrega imagem nenhuma de câmera real. São 38 testes, com um cliente MCP de verdade.</p>
+  </section>
+
+  <section class="texto">
+    <h2>Antes de ligar na câmera de um cliente</h2>
+    <ul>
+      <li>Quem decide é o dono das câmeras. Peça por escrito.</li>
+      <li>Quando a IA olha, a imagem protegida vai para o provedor da IA, como qualquer anexo de conversa.</li>
+      <li>Câmera filma cliente e funcionário. Avise quem é filmado e siga a LGPD.</li>
+      <li>O programa conta o que acontece na cena. Ele não diz quem é a pessoa e não tem reconhecimento facial.</li>
+    </ul>
+  </section>
+</main>
+<footer class="rodape">
+  <p>Feito por <b>Matheus Mandelli</b>, engenheiro de IA. <a href="https://mandelli05.github.io">Portfólio</a> <a href="https://github.com/mandelli05">GitHub</a> <a href="https://www.linkedin.com/in/matheusmandelli">LinkedIn</a></p>
+  <p>Projeto independente, sem ligação com fabricante de câmera. Licença MIT.</p>
+</footer>
+<script src="pagina/pagina.js" defer></script>
+</body>
+</html>
