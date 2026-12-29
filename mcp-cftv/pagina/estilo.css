@@ -1,0 +1,97 @@
+/* A placa amarela de "sorria, você está sendo filmado" e o monitor da guarita. */
+@font-face { font-family: "Archivo Black"; src: url(fontes/archivo-black.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Sans"; font-weight: 400; src: url(fontes/dm-sans-400.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "DM Sans"; font-weight: 600; src: url(fontes/dm-sans-600.woff2) format("woff2"); font-display: swap; }
+
+:root {
+  --placa: #ffd400;
+  --preto: #000;
+  --parede: #e6e7e9;
+  --papel: #fff;
+  --cinza: #5a5d63;
+  --nao: #c8161d;
+  --texto: "DM Sans", system-ui, sans-serif;
+  --letreiro: "Archivo Black", "Arial Black", Impact, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--parede); color: var(--preto); font: 400 1.0625rem/1.55 var(--texto); }
+a { color: inherit; text-underline-offset: 0.18em; }
+:focus-visible { outline: 4px solid var(--preto); outline-offset: 3px; }
+h1, h2, h3, p, ol, ul, figure, pre { margin: 0; }
+
+.topo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.7rem 1.25rem; background: var(--preto); color: var(--placa); font-weight: 600; }
+.topo a { color: var(--placa); }
+main { width: min(100% - 2rem, 68rem); margin-inline: auto; }
+
+/* a placa */
+.placa { position: relative; margin-top: 1.5rem; padding: clamp(1.6rem, 5vw, 3.2rem) clamp(1.3rem, 5vw, 3.5rem) clamp(1.5rem, 4.5vw, 3rem); background: var(--placa); border: clamp(5px, 1vw, 9px) solid var(--preto); border-radius: clamp(14px, 2.4vw, 26px);
+  background-image: radial-gradient(circle at 18px 18px, var(--preto) 0 5px, transparent 6px), radial-gradient(circle at calc(100% - 18px) 18px, var(--preto) 0 5px, transparent 6px), radial-gradient(circle at 18px calc(100% - 18px), var(--preto) 0 5px, transparent 6px), radial-gradient(circle at calc(100% - 18px) calc(100% - 18px), var(--preto) 0 5px, transparent 6px); }
+.placa h1 { font: 400 clamp(4rem, 19vw, 13.5rem)/0.84 var(--letreiro); letter-spacing: -0.035em; }
+.placa p { margin-top: clamp(0.9rem, 2.4vw, 1.6rem); max-width: 22ch; font: 400 clamp(1.35rem, 4.3vw, 2.9rem)/1.08 var(--letreiro); letter-spacing: -0.01em; }
+.abre { max-width: 62ch; margin-top: 1.6rem; font-size: 1.1875rem; }
+
+/* a guarita */
+.guarita { margin-top: 2.5rem; padding: clamp(1rem, 3vw, 1.75rem); background: var(--papel); border: 3px solid var(--preto); border-radius: 14px; }
+h2 { font: 400 clamp(1.5rem, 3.6vw, 2.1rem)/1.1 var(--letreiro); letter-spacing: -0.01em; }
+.perguntas { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+button { font: 600 1rem/1.25 var(--texto); color: var(--preto); background: var(--papel); border: 2.5px solid var(--preto); border-radius: 999px; padding: 0.65rem 1.05rem; cursor: pointer; text-align: left; }
+button:hover { background: var(--placa); }
+button[aria-pressed="true"] { background: var(--preto); color: var(--placa); }
+button:disabled { opacity: 0.45; cursor: default; background: var(--papel); }
+
+.tela { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(15rem, 1fr); gap: 1.25rem; margin-top: 1.25rem; align-items: start; }
+.monitor { background: var(--preto); border-radius: 12px; padding: 10px 10px 0; }
+.monitor img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.monitor__aviso { display: grid; place-items: center; aspect-ratio: 16 / 9; padding: 1rem; text-align: center; color: #fff; background: #26282c; border-radius: 4px; }
+.monitor figcaption { padding: 0.55rem 0.3rem 0.7rem; color: var(--placa); font-size: 0.9375rem; }
+
+.portas { list-style: none; padding: 0; display: grid; gap: 0.55rem; counter-reset: porta; }
+.portas li { counter-increment: porta; position: relative; padding: 0.6rem 0.8rem 0.65rem 3.1rem; border: 2.5px solid #b9bbc0; border-radius: 10px; color: var(--cinza); }
+.portas li::before { content: counter(porta); position: absolute; left: 0.7rem; top: 0.65rem; width: 1.75rem; height: 1.75rem; display: grid; place-items: center; border-radius: 50%; background: #b9bbc0; color: var(--papel); font: 400 1rem/1 var(--letreiro); }
+.portas h3 { font: 600 1.0625rem/1.3 var(--texto); }
+.portas p { font-size: 0.9375rem; line-height: 1.4; }
+.portas li[data-estado="passou"] { border-color: var(--preto); color: var(--preto); }
+.portas li[data-estado="passou"]::before { background: var(--placa); color: var(--preto); box-shadow: 0 0 0 2.5px var(--preto); }
+.portas li[data-estado="espera"] { border-color: var(--preto); color: var(--preto); background: var(--placa); }
+.portas li[data-estado="espera"]::before { background: var(--preto); color: var(--placa); }
+.portas li[data-estado="parou"] { border-color: var(--nao); color: var(--nao); }
+.portas li[data-estado="parou"]::before { background: var(--nao); }
+
+.conversa { display: grid; gap: 0.7rem; margin-top: 1.25rem; }
+.fala { max-width: 60ch; padding: 0.75rem 1rem; border-radius: 14px; }
+.fala::before { display: block; font-weight: 600; font-size: 0.9375rem; }
+.fala--voce { justify-self: end; background: var(--parede); }
+.fala--voce::before { content: "Você"; }
+.fala--claude { background: var(--preto); color: #fff; }
+.fala--claude::before { content: "Claude"; color: var(--placa); }
+.pede { max-width: 60ch; padding: 0.9rem 1rem 1rem; background: var(--placa); border: 3px solid var(--preto); border-radius: 14px; }
+.pede p { white-space: pre-line; font-weight: 600; }
+.pede__botoes { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.8rem; }
+.pede button:hover { background: var(--preto); color: var(--placa); }
+
+.diario { width: 100%; margin-top: 1.5rem; border-collapse: collapse; font-size: 0.9375rem; }
+.diario caption { text-align: left; font: 400 1.25rem/1.2 var(--letreiro); padding-bottom: 0.5rem; }
+.diario th { text-align: left; font-weight: 600; border-bottom: 3px solid var(--preto); padding: 0.35rem 0.6rem 0.35rem 0; }
+.diario td { border-bottom: 1px solid #c9cbd0; padding: 0.45rem 0.6rem 0.45rem 0; vertical-align: top; }
+.diario td:first-child, .diario th:first-child { width: 2.6rem; }
+.diario .nao { color: var(--nao); font-weight: 600; }
+.nota { max-width: 70ch; margin-top: 1rem; color: var(--cinza); font-size: 0.9375rem; }
+
+/* o texto de baixo */
+.texto { max-width: 62ch; margin-top: 3rem; }
+.texto h2 { margin-bottom: 0.8rem; }
+.texto p + p, .texto ol + p, .texto ul + p, .texto pre + p { margin-top: 0.8rem; }
+.texto ol, .texto ul { padding-left: 1.4rem; margin-top: 0.6rem; }
+.texto li { margin-top: 0.3rem; }
+pre { overflow-x: auto; padding: 0.9rem 1rem; background: var(--preto); color: var(--placa); border-radius: 10px; font: 400 0.9375rem/1.5 ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.rodape { width: min(100% - 2rem, 68rem); margin: 3.5rem auto 0; padding: 1.2rem 0 2.2rem; border-top: 3px solid var(--preto); font-size: 0.9375rem; }
+.rodape a { margin-left: 0.6rem; }
+.rodape p + p { margin-top: 0.3rem; color: var(--cinza); }
+
+@media (max-width: 760px) {
+  .tela { grid-template-columns: minmax(0, 1fr); }
+  .perguntas button { flex: 1 1 100%; border-radius: 14px; }
+  .diario th:nth-child(3), .diario td:nth-child(3) { display: none; }
+}
