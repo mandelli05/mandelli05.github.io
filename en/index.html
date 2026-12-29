@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matheus Mandelli</title>
+<meta name="description" content="Matheus Mandelli, AI Engineer at EuroRevolution. I build agents for a real e-commerce operation: they publish on five marketplaces, reply to customers and run two ERPs. Python, LLMs, MCP, FastAPI and Docker.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07080b">
+<!-- site address, tab icon and link preview -->
+<link rel="canonical" href="https://mandelli05.github.io/en/">
+<link rel="alternate" hreflang="pt-BR" href="https://mandelli05.github.io/">
+<link rel="alternate" hreflang="en" href="https://mandelli05.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://mandelli05.github.io/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Matheus Mandelli">
+<meta property="og:title" content="Matheus Mandelli">
+<meta property="og:description" content="AI Engineer. I build agents for a real operation. See the projects and an agent deciding live.">
+<meta property="og:url" content="https://mandelli05.github.io/en/">
+<meta property="og:image" content="https://mandelli05.github.io/img/previa.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Matheus Mandelli, AI Engineer, next to a line in Portuguese: where there is routine, I put agents.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Matheus Mandelli",
+  "jobTitle": "AI Engineer",
+  "description": "Builds AI agents for a real e-commerce operation, plus projects, websites and automations at EuroRevolution.",
+  "worksFor": [{ "@type": "Organization", "name": "EuroRevolution" }, { "@type": "Organization", "name": "Central de Aviamentos" }],
+  "url": "https://mandelli05.github.io/en/",
+  "image": "https://mandelli05.github.io/img/previa.jpg",
+  "address": { "@type": "PostalAddress", "addressRegion": "ES", "addressCountry": "BR" },
+  "knowsAbout": ["AI agents", "Agent orchestration", "LLMs", "Generative AI", "Model Context Protocol (MCP)", "Prompt engineering", "Guardrails", "Python", "FastAPI", "Docker", "n8n", "Process automation", "E-commerce", "Marketplaces"],
+  "sameAs": ["https://www.linkedin.com/in/matheusmandelli", "https://github.com/mandelli05"]
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/secoes.css">
+<link rel="stylesheet" href="../css/portfolio.css">
+<link rel="stylesheet" href="../css/projetos.css">
+<script>
+document.documentElement.className = 'js carregando';
+/* if the scripts never arrive, the page shows up whole and still */
+setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.documentElement.classList.remove('js', 'carregando'); }, 7000);
+</script>
+</head>
+<body>
+
+<svg class="so-leitor" aria-hidden="true" focusable="false" width="0" height="0">
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-direita" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-baixo" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6.5A2.5 2.5 0 0 1 7.5 4H15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-parar" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-pausa" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-tocar" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+</svg>
+
+<a class="pular" href="#conteudo">Skip to content</a>
+
+<div class="abertura" id="abertura" aria-hidden="true">
+  <div class="abertura__pano"></div>
+  <div class="abertura__brasa"></div>
+  <div class="abertura__dentro">
+    <p class="abertura__marca">Matheus Mandelli <span>portfolio</span></p>
+    <ul class="abertura__log" id="abertura-log">
+      <li>waking the agents up</li>
+      <li>making coffee</li>
+      <li>almost there</li>
+    </ul>
+    <p class="abertura__num"><span id="abertura-num">0</span><i>%</i></p>
+    <i class="abertura__fio"><i id="abertura-fio"></i></i>
+  </div>
+</div>
+
+<canvas class="aura" id="aura" aria-hidden="true"></canvas>
+<div class="guias" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="grao" id="grao" aria-hidden="true"></div>
+
+<header class="topo" id="topo">
+  <a class="marca" href="#inicio" aria-label="Matheus Mandelli, back to the start">
+    <span class="marca__mm" aria-hidden="true">MM</span>
+    <span class="marca__nome">Matheus Mandelli</span>
+  </a>
+  <nav class="menu" id="menu" aria-label="Sections">
+    <a href="#projetos">Projects</a>
+    <a href="#agente">Live agent</a>
+    <a href="#como">Method</a>
+    <a href="#pratica">Tests</a>
+    <a href="#ferramentas">Stack</a>
+    <a href="#sobre">About</a>
+    <i class="menu__marca" id="menu-marca" aria-hidden="true"></i>
+  </nav>
+  <a class="idioma" href="../" lang="pt-BR" hreflang="pt-BR" aria-label="Versão em português">PT</a>
+  <a class="botao botao--ouro botao--p topo__cta" href="#contato"><span>Get in touch</span><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+  <button class="hamb" id="abrir-gaveta" type="button" aria-haspopup="dialog" aria-controls="gaveta" aria-label="Open menu"><i></i><i></i></button>
+  <i class="topo__progresso" aria-hidden="true"><i id="progresso"></i></i>
+</header>
+
+<dialog class="gaveta" id="gaveta" aria-label="Menu">
+  <div class="gaveta__topo">
+    <span class="marca__mm" aria-hidden="true">MM</span>
+    <button class="gaveta__fechar" id="fechar-gaveta" type="button" aria-label="Close menu"><i></i><i></i></button>
+  </div>
+  <nav class="gaveta__nav" aria-label="Sections">
+    <a href="#inicio">Home</a>
+    <a href="#projetos">Projects</a>
+    <a href="#agente">Live agent</a>
+    <a href="#como">Method</a>
+    <a href="#pratica">Tests</a>
+    <a href="#ferramentas">Stack</a>
+    <a href="#sobre">About</a>
+    <a href="#contato">Contact</a>
+    <a class="gaveta__idioma" href="../" lang="pt-BR" hreflang="pt-BR" data-fora>Português</a>
+  </nav>
+</dialog>
+
+<main id="conteudo">
+
+<section class="heroi sec--escura" id="inicio" data-aura="0.86,0.40,0.92">
+  <div class="conteudo heroi__grade">
+    <div class="heroi__texto">
+      <p class="selo" data-entra style="--i:0"><i class="selo__ponto" aria-hidden="true"></i>AI Engineer</p>
+      <h1 class="heroi__titulo" id="heroi-titulo">
+        <span class="lin"><span>If it’s routine<span class="virg">,</span></span></span>
+        <span class="lin"><span>it’s for <em>agents.</em></span></span>
+      </h1>
+      <p class="heroi__sub" data-entra style="--i:3">Hi, I am <strong>Matheus Mandelli</strong>, AI Engineer at EuroRevolution. At Central de Aviamentos, a Brazilian haberdashery, my agents publish products, reply to customers and run the ERPs. Each one has its limits, and people approve what matters.</p>
+
+      <label class="pergunta__rotulo" for="heroi-entrada" data-entra style="--i:4">Anything you want to know?</label>
+      <form class="pergunta" id="heroi-form" data-entra style="--i:4" autocomplete="off">
+        <span class="pergunta__orbe" aria-hidden="true"></span>
+        <input class="pergunta__campo" id="heroi-entrada" name="pergunta" type="text" maxlength="240" placeholder="Type your question" enterkeyhint="send">
+        <button class="pergunta__enviar" type="submit" aria-label="Send question"><svg class="ic" aria-hidden="true"><use href="#i-direita"/></svg></button>
+      </form>
+      <ul class="fichas" data-entra style="--i:5" aria-label="Suggested questions">
+        <li><button class="ficha" type="button" data-pergunta="What runs in production?">What runs in production?</button></li>
+        <li><button class="ficha" type="button" data-pergunta="What if the AI gets it wrong?">What if the AI gets it wrong?</button></li>
+        <li><button class="ficha" type="button" data-pergunta="What is your stack?">What is your stack?</button></li>
+      </ul>
+
+      <div class="heroi__acoes" data-entra style="--i:6">
+        <a class="botao botao--ouro" href="#contato" data-magnetico><span>Get in touch</span><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        <a class="elo" href="#agente">See an agent deciding<svg class="ic" aria-hidden="true"><use href="#i-baixo"/></svg></a>
+      </div>
+    </div>
+
+    <figure class="retrato" id="retrato">
+      <svg class="retrato__anel" viewBox="0 0 600 600" aria-hidden="true">
+        <circle class="a1" cx="300" cy="300" r="297"/>
+        <circle class="a2" cx="300" cy="300" r="232"/>
+        <circle class="a3" cx="300" cy="300" r="297"/>
+      </svg>
+      <div class="retrato__moldura">
+        <img class="retrato__img" id="retrato-img" src="../img/matheus-recorte.webp" width="594" height="921" alt="Matheus Mandelli smiling, in a dark T-shirt." decoding="async" fetchpriority="high">
+        <canvas class="retrato__fx" id="retrato-fx" aria-hidden="true"></canvas>
+      </div>
+      <ul class="orbitas" aria-hidden="true">
+        <!-- each tag rotates through data-nomes (separated by |) -->
+        <li style="--y:20%;--d:0s" data-nomes="Claude Code|Claude|ChatGPT|Codex"><span>Claude Code</span></li>
+        <li class="dir" style="--y:13%;--d:-2.1s" data-nomes="Python|FastAPI|SQLAlchemy|Pydantic|JavaScript"><span>Python</span></li>
+        <li style="--y:55%;--d:-4.2s" data-nomes="n8n|Make|Zapier|Power Automate|Playwright"><span>n8n</span></li>
+        <li class="dir" style="--y:44%;--d:-1.2s" data-nomes="MCP|Computer use|Guardrails|Tool use"><span>MCP</span></li>
+        <li class="dir" style="--y:64%;--d:-3.3s" data-nomes="Docker|GitHub|Git|Swagger"><span>Docker</span></li>
+      </ul>
+      <figcaption class="placa">
+        <p class="placa__nome">Matheus <em>Mandelli</em></p>
+        <p class="placa__cargo">AI Engineer</p>
+      </figcaption>
+    </figure>
+  </div>
+  <a class="descer" href="#servicos" aria-label="Scroll to the next section"><span>scroll</span><i></i></a>
+</section>
+
+<div class="faixa sec--escura" aria-hidden="true">
+  <div class="faixa__trilho" data-marquee="1">
+    <span>AI agents</span><i>✦</i><span class="oco">Python</span><i>✦</i><span>LLMs</span><i>✦</i><span class="oco">MCP</span><i>✦</i><span>Computer use</span><i>✦</i><span class="oco">Guardrails</span><i>✦</i>
+  </div>
+</div>
+
+<section class="tese sec--clara" id="servicos">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">01</span>what I do</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <div class="tese__topo">
+      <h2 class="titulo" data-dividir>Agents that do the <em>heavy lifting.</em></h2>
+      <p class="lede" data-revelar>I pick a task that repeats every day, learn how the team does it and build an agent to do it with them. With limits, checks and someone to call.</p>
+    </div>
+    <ul class="quadro quadro--seis" data-revelar="grupo">
+      <li class="quadro__item" style="--i:0"><h3>AI agents</h3><p>They take the task, use the tools and hand it over done: the listing published, the question answered, the invoice checked.</p></li>
+      <li class="quadro__item" style="--i:1"><h3>Orchestration</h3><p>One agent calls another. The listing agent asks for the photos, the image skill returns all ten and the work goes on.</p></li>
+      <li class="quadro__item" style="--i:2"><h3>MCP and integrations</h3><p>I plug AI into what the company already uses. Gmail, for example, comes in through MCP to send the late delivery alert.</p></li>
+      <li class="quadro__item" style="--i:3"><h3>Computer use</h3><p>Old systems are welcome too. The agent opens the screen, reads, checks and clicks, like a person would.</p></li>
+      <li class="quadro__item" style="--i:4"><h3>Guardrails</h3><p>I write down what the agent may do, what it has to check and when it must stop and call someone.</p></li>
+      <li class="quadro__item" style="--i:5"><h3>Python back end</h3><p>APIs with FastAPI, data validated with Pydantic, database with SQLAlchemy, all of it inside Docker.</p></li>
+    </ul>
+    <p class="frase" data-dividir>A good agent does what was agreed and knows when to <em>call someone.</em></p>
+  </div>
+</section>
+
+<section class="projetos sec--escura" id="projetos" data-aura="0.08,0.22,0.60">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">02</span>projects</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <div class="agente__topo">
+      <h2 class="titulo" data-dividir>Things I <em>built.</em></h2>
+      <p class="lede" data-revelar>Almost everything here started as a task someone did by hand at Central de Aviamentos, the store where I work.</p>
+    </div>
+
+    <!-- the video only downloads when it reaches the screen; its address is in data-src -->
+    <article class="orq" id="orquestra" data-revelar>
+      <div class="orq__texto">
+        <p class="projeto__estado projeto__estado--aberto">live, open source</p>
+        <h3>Orchestra of Agents</h3>
+        <p>The twelve agents I look after, in a 3D scene you can conduct. Each spool is an agent. Each thread is its work moving along.</p>
+        <p>When something does not match, the thread ties a knot. Only that agent stops, and a person decides. The other eleven keep going.</p>
+        <dl class="tecnica">
+          <div><dt>guardrail</dt><dd>What cannot be undone only moves with a yes from a person.</dd></div>
+          <div><dt>stack</dt><dd><span>Three.js</span><span>WebGL</span><span>Shaders</span><span>Web Audio</span><span>JavaScript</span></dd></div>
+        </dl>
+        <p class="orq__acoes"><a class="botao botao--ouro" href="https://mandelli05.github.io/orquestra-de-agentes/" target="_blank" rel="noopener"><span>Open the orchestra</span><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a><a class="elo" href="https://github.com/mandelli05/orquestra-de-agentes" target="_blank" rel="noopener">See the code<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a></p>
+      </div>
+      <div class="orq__cena">
+        <video id="orq-video" muted loop playsinline preload="none" poster="../img/orquestra.webp" data-src="../img/orquestra.mp4" width="640" height="800" aria-label="Twelve robots shaped like spools of thread work on a stage. One of them stops, its thread ties a knot and a person holding a needle decides. Captions in Portuguese."></video>
+        <button class="orq__pausa" id="orq-pausa" type="button" aria-label="Play the video" data-rotulos="Play the video|Pause the video"><svg class="ic" aria-hidden="true"><use href="#i-tocar"/></svg></button>
+      </div>
+    </article>
+
+    <!-- the scene lives in js/escritorio.js -->
+    <article class="esc" id="escritorio" data-revelar>
+      <div class="esc__topo">
+        <div><p class="projeto__estado">running on this page</p><h3>The Agents Office</h3></div>
+        <p>Seven of those agents, now in a room. Each person is an automated task: sits down, works, gets up and delivers the result. Pick one and follow along.</p>
+      </div>
+      <div class="esc__palco" id="esc-palco">
+        <img class="esc__foto" src="../img/escritorio.webp" width="1200" height="769" alt="3D office room with seven people working, one for each store agent." loading="lazy" decoding="async">
+        <canvas class="esc__tela" id="esc-canvas" width="1280" height="820" aria-hidden="true"></canvas>
+      </div>
+      <div class="esc__fala"><p id="esc-agora">Seven agents in the same room.</p><p class="esc__limite" id="esc-limite"></p></div>
+      <div class="esc__agentes" role="group" aria-label="Pick an agent">
+        <button class="filtro esc__b" type="button" data-agente="0" data-limite="Skips groups, complaints and unclear cases." aria-pressed="false"><i style="background:#2A9D8F"></i>WhatsApp agent</button>
+        <button class="filtro esc__b" type="button" data-agente="1" data-limite="Does not cancel after 24 hours or once the goods have left." aria-pressed="false"><i style="background:#D64550"></i>Invoice checker</button>
+        <button class="filtro esc__b" type="button" data-agente="2" data-limite="Skips orders that are done, canceled or unpaid." aria-pressed="false"><i style="background:#5DA9E9"></i>Delivery watcher</button>
+        <button class="filtro esc__b" type="button" data-agente="3" data-limite="It only reminds. I am the one who hits send." aria-pressed="false"><i style="background:#F28FAD"></i>Cart reminder</button>
+        <button class="filtro esc__b" type="button" data-agente="4" data-limite="Works from a fixed email list." aria-pressed="false"><i style="background:#9D8DF1"></i>Win-back emails</button>
+        <button class="filtro esc__b" type="button" data-agente="5" data-limite="Nothing goes live without a person approving it." aria-pressed="false"><i style="background:#E8B23A"></i>Listing agent</button>
+        <button class="filtro esc__b" type="button" data-agente="6" data-limite="Never shares contacts outside the platform." aria-pressed="false"><i style="background:#6BBF59"></i>Support agent</button>
+      </div>
+      <p class="esc__nota">Illustrative scene: the steps are the real ones, the schedule is not.</p>
+    </article>
+
+    <article class="caso" data-revelar>
+      <div class="caso__texto">
+        <p class="projeto__estado">in production</p>
+        <h3>From a product link to listings on five marketplaces</h3>
+        <p>I paste the link. The agent reads up to 20 competing listings, picks the keywords and calls the skill that builds the ten images. Once someone approves, it publishes on all five channels.</p>
+        <dl class="tecnica">
+          <div><dt>guardrail</dt><dd>Nothing goes live without a person approving it.</dd></div>
+          <div><dt>stack</dt><dd><span>Claude</span><span>Python</span><span>Playwright</span><span>HTML and CSS</span></dd></div>
+        </dl>
+      </div>
+      <!-- decorative: repeats the text beside it -->
+      <div class="fluxo" aria-hidden="true">
+        <svg class="fluxo__largo" viewBox="0 0 684 400" focusable="false">
+          <g class="fios">
+            <path d="M138 200H196"/><path d="M262 146V82"/><path d="M298 82V146"/><path d="M262 254V318"/><path d="M298 318V254"/><path d="M364 200H418"/>
+            <path d="M530 200C556 200 546 38 572 38"/><path d="M530 200C554 200 548 119 572 119"/><path d="M530 200H572"/><path d="M530 200C554 200 548 281 572 281"/><path d="M530 200C556 200 546 362 572 362"/>
+          </g>
+          <g class="pulsos">
+            <path pathLength="100" style="--d:0s" d="M138 200H196"/>
+            <path pathLength="100" style="--d:.8s" d="M262 146V82"/><path pathLength="100" style="--d:1.5s" d="M298 82V146"/>
+            <path pathLength="100" style="--d:2.3s" d="M262 254V318"/><path pathLength="100" style="--d:3s" d="M298 318V254"/>
+            <path pathLength="100" style="--d:3.8s" d="M364 200H418"/>
+            <path pathLength="100" style="--d:4.7s" d="M530 200C556 200 546 38 572 38"/><path pathLength="100" style="--d:4.8s" d="M530 200C554 200 548 119 572 119"/><path pathLength="100" style="--d:4.9s" d="M530 200H572"/><path pathLength="100" style="--d:5s" d="M530 200C554 200 548 281 572 281"/><path pathLength="100" style="--d:5.1s" d="M530 200C556 200 546 362 572 362"/>
+          </g>
+          <g class="no"><rect x="4" y="168" width="134" height="64" rx="18"/><text x="71" y="205">product link</text></g>
+          <g class="no no--agente"><rect x="196" y="146" width="168" height="108" rx="26"/><text x="280" y="196">listing</text><text x="280" y="219">agent</text></g>
+          <g class="no"><rect x="176" y="16" width="208" height="66" rx="18"/><text x="280" y="45">competitors</text><text class="peq" x="280" y="66">reads up to 20 listings</text></g>
+          <g class="no"><rect x="176" y="318" width="208" height="66" rx="18"/><text x="280" y="347">image skill</text><text class="peq" x="280" y="368">returns 10 images</text></g>
+          <g class="no no--pessoa"><rect x="418" y="160" width="112" height="80" rx="20"/><text x="474" y="196">approval</text><text class="peq" x="474" y="217">a person</text></g>
+          <g class="no no--canal"><rect x="572" y="17" width="110" height="42" rx="21"/><text x="627" y="43">Mercado Livre</text><rect x="572" y="98" width="110" height="42" rx="21"/><text x="627" y="124">Shopee</text><rect x="572" y="179" width="110" height="42" rx="21"/><text x="627" y="205">Amazon</text><rect x="572" y="260" width="110" height="42" rx="21"/><text x="627" y="286">Magalu</text><rect x="572" y="341" width="110" height="42" rx="21"/><text x="627" y="367">TikTok Shop</text></g>
+        </svg>
+        <svg class="fluxo__alto" viewBox="0 0 330 502" focusable="false">
+          <g class="fios">
+            <path d="M165 52V84"/><path d="M118 150C118 172 81 168 81 190"/><path d="M212 150C212 172 249 168 249 190"/><path d="M165 150V294"/>
+            <path d="M165 356C165 386 62 374 62 404"/><path d="M165 356C165 380 170 380 170 404"/><path d="M165 356C165 386 273 374 273 404"/><path d="M165 356C165 384 124 376 124 404V430C124 446 108 442 108 458"/><path d="M165 356C165 384 216 376 216 404V430C216 446 222 442 222 458"/>
+          </g>
+          <g class="pulsos">
+            <path pathLength="100" style="--d:0s" d="M165 52V84"/><path pathLength="100" style="--d:.8s" d="M118 150C118 172 81 168 81 190"/><path pathLength="100" style="--d:1.8s" d="M212 150C212 172 249 168 249 190"/><path pathLength="100" style="--d:3.2s" d="M165 150V294"/>
+            <path pathLength="100" style="--d:4.6s" d="M165 356C165 386 62 374 62 404"/><path pathLength="100" style="--d:4.7s" d="M165 356C165 380 170 380 170 404"/><path pathLength="100" style="--d:4.8s" d="M165 356C165 386 273 374 273 404"/>
+          </g>
+          <g class="no"><rect x="85" y="4" width="160" height="48" rx="16"/><text x="165" y="33">product link</text></g>
+          <g class="no no--agente"><rect x="65" y="84" width="200" height="66" rx="22"/><text x="165" y="123">listing agent</text></g>
+          <g class="no"><rect x="4" y="190" width="152" height="66" rx="16"/><text x="80" y="219">competitors</text><text class="peq" x="80" y="240">up to 20 listings</text></g>
+          <g class="no"><rect x="174" y="190" width="152" height="66" rx="16"/><text x="250" y="219">image skill</text><text class="peq" x="250" y="240">10 images</text></g>
+          <g class="no no--pessoa"><rect x="85" y="294" width="160" height="62" rx="18"/><text x="165" y="321">approval</text><text class="peq" x="165" y="342">a person</text></g>
+          <g class="no no--canal"><rect x="4" y="404" width="116" height="40" rx="20"/><text x="62" y="429">Mercado Livre</text><rect x="128" y="404" width="84" height="40" rx="20"/><text x="170" y="429">Shopee</text><rect x="220" y="404" width="106" height="40" rx="20"/><text x="273" y="429">Amazon</text><rect x="60" y="458" width="96" height="40" rx="20"/><text x="108" y="483">Magalu</text><rect x="166" y="458" width="112" height="40" rx="20"/><text x="222" y="483">TikTok Shop</text></g>
+        </svg>
+      </div>
+    </article>
+
+    <div class="grupo" data-revelar><h3>Agents</h3><p>they do the task with the team</p></div>
+    <ul class="obras obras--fila" data-revelar="grupo" tabindex="0" aria-label="Agents">
+      <li class="projeto" style="--i:0">
+        <div class="mini mini--erp" aria-hidden="true"><span><b>Tiny</b><i></i><i></i><i></i></span><em></em><span><b>Consinco</b><i></i><i></i><i></i></span></div>
+        <p class="projeto__estado">in production</p>
+        <h4>Invoices across two ERPs</h4>
+        <p>Twice a day, the agent looks for canceled sales in Tiny, opens TOTVS Consinco and cancels the right invoice.</p>
+        <dl class="tecnica">
+          <div><dt>guardrail</dt><dd>Checks company, status, customer, amount and deadline.</dd></div>
+          <div><dt>stack</dt><dd><span>Computer use</span><span>Scheduled runs</span></dd></div>
+        </dl>
+      </li>
+      <li class="projeto" style="--i:1">
+        <div class="mini mini--papo" aria-hidden="true"><span>Hi, is it good for crochet?</span><span>It is! Want to see the colors?</span></div>
+        <p class="projeto__estado">in production</p>
+        <h4>Support on three channels</h4>
+        <p>Reads messages from WhatsApp, Mercado Livre and Shopee and replies within the rules of each channel.</p>
+        <dl class="tecnica">
+          <div><dt>guardrail</dt><dd>On WhatsApp, complaints and unclear cases go to the team.</dd></div>
+          <div><dt>stack</dt><dd><span>Claude</span><span>Rules per channel</span></dd></div>
+        </dl>
+      </li>
+      <li class="projeto" style="--i:2">
+        <div class="mini mini--rota" aria-hidden="true"><span>Tray</span><i></i><span>Gmail</span><i></i><b>due date alert</b></div>
+        <p class="projeto__estado">in production</p>
+        <h4>Delivery watcher</h4>
+        <p>Opens the orders on Tray, compares the due date with today and emails what is late or almost. The customer left waiting gets an apology.</p>
+        <dl class="tecnica">
+          <div><dt>guardrail</dt><dd>Skips orders that are done, canceled or unpaid.</dd></div>
+          <div><dt>stack</dt><dd><span>MCP</span><span>Gmail</span><span>Scheduled runs</span></dd></div>
+        </dl>
+      </li>
+      <li class="projeto" style="--i:0">
+        <div class="mini mini--nota" aria-hidden="true"><span>NF 1041<i>R$ 98,90</i><b></b></span><span>NF 1042<i>R$ 89,90</i><b></b></span></div>
+        <p class="projeto__estado projeto__estado--aberto">on demand</p>
+        <h4>The invoice that came out wrong</h4>
+        <p>A wrong amount or quantity blocks the order on the marketplace. The agent checks the customer record, enters the sale again in Consinco and issues the right invoice.</p>
+        <dl class="tecnica">
+          <div><dt>guardrail</dt><dd>Only issues it if the amount matches the order to the cent.</dd></div>
+          <div><dt>stack</dt><dd><span>Computer use</span><span>Custom skill</span></dd></div>
+        </dl>
+      </li>
+      <li class="projeto" style="--i:1">
+        <div class="mini mini--estoque" aria-hidden="true"><span><b>store</b><i></i><i></i><i></i></span><em></em><span><b>stockroom</b><i></i><i></i><i></i></span></div>
+        <p class="projeto__estado projeto__estado--aberto">on demand</p>
+        <h4>Stock back to the stockroom</h4>
+        <p>Once an invoice is canceled, the product has to go back. The agent checks stock, builds the transfer between stores and bills it.</p>
+        <dl class="tecnica">
+          <div><dt>guardrail</dt><dd>Only touches what was on the canceled invoices.</dd></div>
+          <div><dt>stack</dt><dd><span>Computer use</span><span>Custom skill</span></dd></div>
+        </dl>
+      </li>
+      <li class="projeto" style="--i:2">
+        <div class="mini mini--papo mini--cupom" aria-hidden="true"><span>Your cart is still here</span><b>COUPON</b></div>
+        <p class="projeto__estado">in production</p>
+        <h4>The abandoned cart</h4>
+        <p>Sorts the idle carts, starts with the most valuable and writes the message with a coupon. Customers who have been away get an email with the offers.</p>
+        <dl class="tecnica">
+          <div><dt>guardrail</dt><dd>On WhatsApp, it only sends after I say “go”.</dd></div>
+          <div><dt>stack</dt><dd><span>Claude</span><span>WhatsApp</span><span>Gmail</span></dd></div>
+        </dl>
+      </li>
+    </ul>
+
+    <div class="grupo" data-revelar><h3>Dashboards and screens</h3><p>what sits around the agents</p></div>
+    <ul class="obras obras--fila obras--quatro" data-revelar="grupo" tabindex="0" aria-label="Dashboards and screens">
+      <li class="projeto" style="--i:0">
+        <div class="mini mini--barra" aria-hidden="true"><i>product</i><i>fees</i><i>tax</i><i>left</i></div>
+        <p class="projeto__estado">in production</p>
+        <h4>Margin dashboard</h4>
+        <p>Selling a lot without knowing what is left is common. The dashboard takes out cost, fees and tax for each channel and shows it.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>Dashboard</span><span>Data by channel</span></dd></div>
+        </dl>
+      </li>
+      <li class="projeto" style="--i:1">
+        <div class="mini mini--meses" aria-hidden="true"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:46%"></i><i style="--h:64%"></i><i style="--h:58%"></i><i style="--h:76%"></i><i style="--h:70%"></i><i style="--h:92%"></i></div>
+        <p class="projeto__estado">in production</p>
+        <h4>Sales dashboard</h4>
+        <p>Pulls the monthly closing spreadsheets together and shows, side by side, how much each marketplace and the store sold.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>Dashboard</span><span>Google Sheets</span><span>Excel</span></dd></div>
+        </dl>
+      </li>
+      <li class="projeto" style="--i:2">
+        <div class="mini mini--compra" aria-hidden="true"><span>Your details</span><span>Address and shipping</span><span>Payment</span><b>Place order</b></div>
+        <p class="projeto__estado">made for the store</p>
+        <h4>One-screen checkout</h4>
+        <p>Many of the store customers are older and got stuck at checkout. Sign-up, address, shipping and payment now live in one place.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>JavaScript</span><span>HTML and CSS</span><span>Tray</span></dd></div>
+        </dl>
+      </li>
+      <li class="projeto" style="--i:3">
+        <div class="mini mini--print" aria-hidden="true"><img src="../img/radio.webp" width="640" height="376" alt="" loading="lazy" decoding="async"></div>
+        <p class="projeto__estado">made for the store</p>
+        <h4>The store radio</h4>
+        <p>Plays music, fires jingles and reads the ads on top, lowering the music by itself. Turns on and off with the store hours.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>JavaScript</span><span>Browser speech</span><span>HTML and CSS</span></dd></div>
+        </dl>
+      </li>
+    </ul>
+
+    <div class="grupo" data-revelar><h3>Open source</h3><p>read it, run it, change it</p></div>
+    <ul class="obras obras--fila" data-revelar="grupo" tabindex="0" aria-label="Open source">
+      <li class="projeto" style="--i:0">
+        <div class="mini mini--api" aria-hidden="true"><span><b>POST</b>/tasks<i>201</i></span><span><b>GET</b>/tasks/7<i>200</i></span><span><b>PUT</b>/tasks/7<i>200</i></span><span><b>DELETE</b>/tasks/7<i>200</i></span></div>
+        <p class="projeto__estado projeto__estado--aberto">open source</p>
+        <h4>Task API</h4>
+        <p>Full CRUD in layers, with dependency injection, data validation, end-to-end tests and Swagger docs.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>Pydantic</span><span>Docker</span></dd></div>
+        </dl>
+        <a class="elo projeto__elo" href="https://github.com/mandelli05/API-MANDELLI" target="_blank" rel="noopener">See the code<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </li>
+      <li class="projeto" style="--i:1">
+        <div class="mini mini--terminal" aria-hidden="true"><span>[1] Enter data</span><span>[2] Performance report</span><span>[3] Update data</span><span>[4] Search by target</span><b>Choose an option: 2</b></div>
+        <p class="projeto__estado projeto__estado--aberto">open source</p>
+        <h4>Branch performance</h4>
+        <p>Team project at FAESA. Keeps the revenue and customers of each branch by week, builds the report and finds the weeks above target.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>Python</span><span>Terminal</span></dd></div>
+        </dl>
+        <a class="elo projeto__elo" href="https://github.com/mandelli05/controle-desempenho-filiais" target="_blank" rel="noopener">See the code<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </li>
+      <li class="projeto" style="--i:2">
+        <div class="mini mini--codigo" aria-hidden="true"><span><b>const</b> allowed = Object</span><span>  .values(checks)</span><span>  .every(Boolean);</span></div>
+        <p class="projeto__estado projeto__estado--aberto">open source</p>
+        <h4>This website</h4>
+        <p>It has a 3D office, an agent deciding and prompt tests that run in the browser. No framework at all.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>JavaScript</span><span>Canvas</span><span>WebGL</span><span>HTML and CSS</span></dd></div>
+        </dl>
+        <a class="elo projeto__elo" href="https://github.com/mandelli05/mandelli05.github.io" target="_blank" rel="noopener">See the code<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </li>
+    </ul>
+    <p class="tambem" data-revelar><span>EuroRevolution</span>Remote work. I automate applications with AI and build projects, websites and automations for companies in other states.</p>
+    <p class="tambem tambem--junto" data-revelar><span>also built</span>Skills that cut video, remove silence and put the edit together with FFmpeg. And, with a team at FAESA, a Discord bot for an equipment rental company.</p>
+  </div>
+</section>
+
+<!-- simulation with made-up data; cases and rule live in js/simulador.js -->
+<section class="sim sec--escura" id="agente" data-aura="0.92,0.66,0.56">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">03</span>live agent</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <div class="lab__topo">
+      <h2 class="titulo" data-dividir>Watch an agent <em>decide.</em></h2>
+      <p class="lede" data-revelar>Canceling the wrong invoice is a headache. So before it clicks, the agent checks five things. Pick a case and follow along.</p>
+    </div>
+    <div class="sim__casos" role="group" aria-label="Pick a case" data-revelar>
+      <button class="filtro" type="button" data-caso="certo" aria-pressed="true">All good</button>
+      <button class="filtro" type="button" data-caso="prazo" aria-pressed="false">Too late</button>
+      <button class="filtro" type="button" data-caso="valor" aria-pressed="false">Amount mismatch</button>
+      <button class="filtro" type="button" data-caso="ativa" aria-pressed="false">Active sale</button>
+      <button class="filtro" type="button" data-caso="loja" aria-pressed="false">Wrong store</button>
+    </div>
+    <div class="sim__grade" data-revelar="grupo">
+      <article class="painel" id="sim-painel" style="--i:0">
+        <header class="painel__topo">
+          <span class="painel__orbe" aria-hidden="true"></span>
+          <div><h3 class="painel__nome">Invoice agent</h3><p class="painel__estado" id="sim-estado">ready</p></div>
+        </header>
+        <table class="confere">
+          <caption class="so-leitor">Sale and invoice data, with the result of each check</caption>
+          <thead><tr><th scope="col"><span class="so-leitor">Field</span></th><th scope="col">sale<span> in Tiny</span></th><th scope="col">invoice<span> in Consinco</span></th><th scope="col"><span class="so-leitor">Result</span></th></tr></thead>
+          <tbody id="sim-linhas">
+            <tr data-campo="empresa"><th scope="row">company</th><td>Store 1</td><td>Store 1</td><td class="confere__r"></td></tr>
+            <tr data-campo="status"><th scope="row">status</th><td>canceled</td><td>authorized</td><td class="confere__r"></td></tr>
+            <tr data-campo="cliente"><th scope="row">customer</th><td>Ana Souza</td><td>Ana Souza</td><td class="confere__r"></td></tr>
+            <tr data-campo="valor"><th scope="row">amount</th><td>R$ 89.90</td><td>R$ 89.90</td><td class="confere__r"></td></tr>
+            <tr data-campo="prazo"><th scope="row">deadline</th><td>up to 24 h</td><td>issued 3 h ago</td><td class="confere__r"></td></tr>
+          </tbody>
+        </table>
+        <div class="veredito" id="sim-veredito"><p class="veredito__t">Pick a case.</p><p class="veredito__d">The agent reads both systems and compares line by line.</p></div>
+      </article>
+      <article class="painel painel--codigo" id="sim-regra" style="--i:1" hidden>
+        <header class="painel__topo">
+          <div><h3 class="painel__nome">The rule, in code</h3><p class="painel__estado">running on this page</p></div>
+        </header>
+        <pre class="codigo" tabindex="0" aria-label="Code of the canCancel function"><code id="sim-codigo"></code></pre>
+        <a class="elo painel__elo" href="https://github.com/mandelli05/mandelli05.github.io/blob/main/js/simulador.js" target="_blank" rel="noopener">See the file on GitHub<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </article>
+    </div>
+    <p class="sim__nota" data-revelar>The data is made up. The five checks are the ones the store agent runs, in a simple version.</p>
+    <p class="so-leitor" id="sim-voz" role="status"></p>
+  </div>
+</section>
+
+<section class="metodo sec--clara" id="como">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">04</span>method</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <div class="metodo__topo">
+      <h2 class="titulo" data-dividir>How an agent <em>is born.</em></h2>
+      <p class="lede" data-revelar>One task at a time, with real cases and with whoever does the work close by.</p>
+    </div>
+    <ol class="passos" data-revelar="grupo">
+      <li class="passo" style="--i:0"><span class="passo__n" data-n="1" aria-hidden="true">1</span><h3>Understand</h3><p>I follow the task as it is done today and write down every decision.</p></li>
+      <li class="passo" style="--i:1"><span class="passo__n" data-n="2" aria-hidden="true">2</span><h3>Build</h3><p>I write the rules, plug in the tools and test with real cases.</p></li>
+      <li class="passo" style="--i:2"><span class="passo__n" data-n="3" aria-hidden="true">3</span><h3>Limit</h3><p>I set what it may do, what it has to check and who approves.</p></li>
+      <li class="passo" style="--i:3"><span class="passo__n" data-n="4" aria-hidden="true">4</span><h3>Follow up</h3><p>I put it into the routine and keep an eye on what it does.</p></li>
+    </ol>
+    <p class="metodo__volta" data-revelar><i aria-hidden="true"></i>Got it wrong? The fix becomes a written rule and it runs again.</p>
+  </div>
+</section>
+
+<section class="lab sec--escura" id="pratica" data-aura="0.94,0.72,0.52">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">05</span>tests</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <div class="lab__topo">
+      <h2 class="titulo" data-dividir>Good prompts pass the <em>test.</em></h2>
+      <p class="lede" data-revelar>Same product, two prompts. Six tests in code check each answer, from the title length to what the AI made up.</p>
+    </div>
+
+    <div class="lab__acoes" data-revelar>
+      <button class="botao botao--ouro" id="lab-rodar" type="button" data-magnetico><span>Run the tests</span><svg class="ic" aria-hidden="true"><use href="#i-direita"/></svg></button>
+      <button class="botao botao--fio" id="lab-parar" type="button" hidden><svg class="ic" aria-hidden="true"><use href="#i-parar"/></svg><span>Stop</span></button>
+      <p class="lab__nota" id="lab-nota">Sample product and answers. The tests run here, in your browser.</p>
+      <p class="lab__resumo" id="lab-resumo" hidden></p>
+    </div>
+
+    <div class="lab__grade" data-revelar="grupo">
+      <article class="cartao-p" id="lab-a" style="--i:0">
+        <header class="cartao-p__topo"><span class="etq">A</span><h3>Loose prompt</h3></header>
+        <pre class="cartao-p__prompt">Create a listing for a thermos bottle.</pre>
+        <div class="cartao-p__saida">
+          <p class="cartao-p__rot">answer</p>
+          <p class="cartao-p__txt" id="lab-a-saida">Run the tests to see it.</p>
+        </div>
+        <ul class="testes" id="lab-a-testes" aria-label="Tests for answer A"></ul>
+        <p class="placar" id="lab-a-placar"></p>
+      </article>
+
+      <article class="cartao-p cartao-p--b" id="lab-b" style="--i:1">
+        <header class="cartao-p__topo"><span class="etq">B</span><h3>Prompt with context and rules</h3></header>
+        <pre class="cartao-p__prompt"><b>Role</b> You write listings for marketplaces.
+<b>Context</b> Stainless steel thermos bottle, 1 liter, double wall. Keeps drinks hot for 12 h and cold for 24 h. Lid with lock.
+<b>Task</b> Write a title and three bullets for the listing.
+<b>Rules</b> Title up to 60 characters, starting with "Thermos bottle". Each bullet up to 80 characters. Use only what is here. No emoji, no exclamation mark, no hype.</pre>
+        <div class="cartao-p__saida">
+          <p class="cartao-p__rot">answer</p>
+          <p class="cartao-p__txt" id="lab-b-saida">Run the tests to see it.</p>
+        </div>
+        <ul class="testes" id="lab-b-testes" aria-label="Tests for answer B"></ul>
+        <p class="placar" id="lab-b-placar"></p>
+      </article>
+    </div>
+    <div class="so-leitor" id="lab-voz" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="stack sec--escura" id="ferramentas" data-aura="0.96,0.30,0.56">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">06</span>stack</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <h2 class="titulo" data-dividir>What I use <em>every day.</em></h2>
+    <ul class="linhas" data-revelar="grupo">
+      <li class="linha linha--ia" style="--i:0"><h3 class="linha__t">AI and agents</h3><ul class="linha__itens"><li>Claude</li><li>Claude Code</li><li>ChatGPT</li><li>Codex</li><li>MCP</li><li>Computer use</li><li>Agent skills</li></ul></li>
+      <li class="linha" style="--i:1"><h3 class="linha__t">Code</h3><ul class="linha__itens"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>Pydantic</li><li>JavaScript</li><li>HTML and CSS</li></ul></li>
+      <li class="linha" style="--i:2"><h3 class="linha__t">Automation</h3><ul class="linha__itens"><li>n8n</li><li>Make</li><li>Zapier</li><li>Power Automate</li><li>Playwright</li></ul></li>
+      <li class="linha" style="--i:3"><h3 class="linha__t">Infrastructure</h3><ul class="linha__itens"><li>Docker</li><li>Docker Compose</li><li>Git</li><li>GitHub</li><li>Swagger</li></ul></li>
+      <li class="linha" style="--i:4"><h3 class="linha__t">Where the agents work</h3><ul class="linha__itens"><li>Mercado Livre</li><li>Shopee</li><li>Amazon</li><li>Magalu</li><li>TikTok Shop</li><li>WhatsApp</li><li>Gmail</li><li>Tiny ERP</li><li>TOTVS Consinco</li></ul></li>
+      <li class="linha" style="--i:5"><h3 class="linha__t">Store and data</h3><ul class="linha__itens"><li>Tray</li><li>Shopify</li><li>VTEX</li><li>Nuvemshop</li><li>Google Ads</li><li>Google Analytics</li><li>Google Sheets</li><li>Excel</li></ul></li>
+    </ul>
+  </div>
+</section>
+
+<section class="trajetoria sec--clara" id="sobre">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">07</span>about me</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <div class="trajetoria__topo">
+      <h2 class="titulo" data-dividir>I started out packing <em>orders.</em></h2>
+      <p class="lede" data-revelar>I joined Central de Aviamentos as a shipping assistant. I know the routine because I did the routine. Today I lead the store <span class="junto">e-commerce</span>, build the agents that work with the team and am an AI Engineer at EuroRevolution.</p>
+    </div>
+    <ol class="marcos marcos--tres" id="marcos" data-revelar="grupo">
+      <li class="marco" style="--i:0">
+        <p class="marco__data">before</p>
+        <h3 class="marco__t">Shipping</h3>
+        <p class="marco__cargo">Shipping Assistant</p>
+        <p class="marco__d">At Central de Aviamentos, I packed and shipped the orders. That is where I learned how a sale really gets to the customer.</p>
+      </li>
+      <li class="marco marco--agora" style="--i:1">
+        <p class="marco__data"><b>today</b></p>
+        <h3 class="marco__t">AI agents</h3>
+        <p class="marco__cargo">E-commerce Analyst and operations lead</p>
+        <p class="marco__d">At Central de Aviamentos, I run the operation with the team and build the agents that clear the repetitive work.</p>
+      </li>
+      <li class="marco marco--agora" style="--i:2">
+        <p class="marco__data"><b>today</b></p>
+        <h3 class="marco__t">EuroRevolution</h3>
+        <p class="marco__cargo">Mid-level AI Engineer, remote</p>
+        <p class="marco__d">I automate applications with AI and build projects, websites and automations for companies in other states.</p>
+      </li>
+    </ol>
+    <p class="paralelo" data-revelar><span>on the side</span>I study Systems Analysis and Development at FAESA and have built online store projects on my own.</p>
+  </div>
+</section>
+
+<section class="agente sec--escura" id="duvidas" data-aura="0.04,0.62,0.56">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">08</span>questions</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <div class="duvidas__grade">
+      <div class="duvidas__texto">
+        <h2 class="titulo" data-dividir>Any <em>questions?</em></h2>
+        <p class="lede" data-revelar>Pick a question or type your own. There is no model running here: I wrote the answers myself. If one is missing, message me on WhatsApp.</p>
+      </div>
+      <div class="console" id="console" data-revelar data-modo="local">
+        <header class="console__topo">
+          <canvas class="orbe" id="orbe" width="120" height="120" aria-hidden="true"></canvas>
+          <div class="console__quem">
+            <p class="console__nome">Quick questions</p>
+            <p class="console__estado">ready-made answers</p>
+          </div>
+          <button class="console__limpar" id="ag-limpar" type="button" aria-label="Clear conversation">Clear</button>
+        </header>
+        <div class="console__msgs" id="ag-msgs" role="log" aria-live="off" aria-label="Questions and answers" tabindex="0">
+          <div class="msg msg--agente"><p class="msg__txt">Hi! What would you like to know?</p></div>
+        </div>
+        <ul class="fichas fichas--console" aria-label="Suggested questions">
+          <li><button class="ficha" type="button" data-pergunta="What if the AI gets it wrong?">What if the AI gets it wrong?</button></li>
+          <li><button class="ficha" type="button" data-pergunta="Do you code?">Do you code?</button></li>
+          <li><button class="ficha" type="button" data-pergunta="What do you use MCP for?">What do you use MCP for?</button></li>
+          <li><button class="ficha" type="button" data-pergunta="How do we start?">How do we start?</button></li>
+        </ul>
+        <form class="console__form" id="ag-form" autocomplete="off">
+          <label class="so-leitor" for="ag-entrada">Your question</label>
+          <input class="console__campo" id="ag-entrada" name="pergunta" type="text" maxlength="240" placeholder="Type your question" enterkeyhint="send">
+          <button class="console__enviar" id="ag-enviar" type="submit"><span>Ask</span><svg class="ic" aria-hidden="true"><use href="#i-direita"/></svg></button>
+        </form>
+        <p class="so-leitor" id="ag-voz" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contato sec--escura" id="contato" data-aura="0.50,-0.16,0.92">
+  <div class="conteudo">
+    <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">09</span>contact</p><i class="cab__fio" aria-hidden="true"></i></header>
+    <div class="contato__topo">
+      <h2 class="gigante" data-dividir>Let’s <em>talk?</em></h2>
+      <a class="bolha" id="bolha" href="https://wa.me/5527997179437" target="_blank" rel="noopener" data-magnetico aria-label="Message Matheus on WhatsApp">
+        <canvas class="bolha__orbe" id="orbe-contato" width="220" height="220" aria-hidden="true"></canvas>
+        <svg class="bolha__aro" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="aro-caminho" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs>
+          <text><textPath href="#aro-caminho" textLength="508" lengthAdjust="spacing">message me now on · WhatsApp · message me now on · WhatsApp · </textPath></text>
+        </svg>
+        <span class="bolha__txt">WhatsApp<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></span>
+      </a>
+    </div>
+    <p class="lede contato__lede" data-revelar>Want to talk about agents, automation or a project? Reach me wherever is easiest for you.</p>
+
+    <ul class="canais" data-revelar="grupo">
+      <li class="canal" style="--i:0">
+        <span class="canal__r">WhatsApp</span>
+        <a class="canal__v" id="link-whatsapp" href="https://wa.me/5527997179437" target="_blank" rel="noopener">+55 27 99717-9437</a>
+        <button class="copiar" type="button" data-copiar="+55 27 99717-9437" aria-label="Copy the WhatsApp number"><svg class="ic" aria-hidden="true"><use href="#i-copiar"/></svg><span>Copy</span></button>
+      </li>
+      <li class="canal" style="--i:1">
+        <span class="canal__r">Email</span>
+        <a class="canal__v" id="link-email" href="mailto:matheusmandelli05@gmail.com">matheusmandelli05@gmail.com</a>
+        <button class="copiar" type="button" data-copiar="matheusmandelli05@gmail.com" aria-label="Copy the email"><svg class="ic" aria-hidden="true"><use href="#i-copiar"/></svg><span>Copy</span></button>
+      </li>
+      <li class="canal" style="--i:2">
+        <span class="canal__r">LinkedIn</span>
+        <a class="canal__v" id="link-linkedin" href="https://www.linkedin.com/in/matheusmandelli" target="_blank" rel="noopener">linkedin.com/in/matheusmandelli</a>
+        <button class="copiar" type="button" data-copiar="https://www.linkedin.com/in/matheusmandelli" aria-label="Copy the LinkedIn address"><svg class="ic" aria-hidden="true"><use href="#i-copiar"/></svg><span>Copy</span></button>
+      </li>
+      <li class="canal" style="--i:3">
+        <span class="canal__r">GitHub</span>
+        <a class="canal__v" id="link-github" href="https://github.com/mandelli05" target="_blank" rel="noopener">github.com/mandelli05</a>
+        <button class="copiar" type="button" data-copiar="https://github.com/mandelli05" aria-label="Copy the GitHub address"><svg class="ic" aria-hidden="true"><use href="#i-copiar"/></svg><span>Copy</span></button>
+      </li>
+    </ul>
+
+    <div class="qr" data-revelar hidden>
+      <canvas class="qr__img" id="qr" width="132" height="132" role="img" aria-label="QR code that opens a WhatsApp chat"></canvas>
+      <p>On a computer?<br>Point your phone camera at the code to open a WhatsApp chat.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape sec--escura">
+  <div class="conteudo rodape__grade">
+    <p class="rodape__nome">Matheus <em>Mandelli</em></p>
+    <p class="rodape__txt">Made by Matheus Mandelli</p>
+    <div class="rodape__acoes">
+      <a class="elo" href="#inicio">Back to top<svg class="ic ic--cima" aria-hidden="true"><use href="#i-baixo"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<div class="barra" id="barra">
+  <p class="barra__txt">Ever seen an agent <em>decide?</em></p>
+  <div class="barra__acoes">
+    <a class="elo barra__agente" href="#agente">Live agent</a>
+    <a class="botao botao--ouro botao--p" href="#contato"><span>Get in touch</span><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+  </div>
+</div>
+
+<div class="cursor" id="cursor" aria-hidden="true"><i></i></div>
+<div class="avisos" id="avisos" role="status" aria-live="polite"></div>
+
+<noscript><style>.abertura{display:none!important}</style></noscript>
+
+<script src="../js/dados-en.js" defer></script>
+<script src="../js/aura.js" defer></script>
+<script src="../js/movimento.js" defer></script>
+<script src="../js/agente.js" defer></script>
+<script src="../js/simulador.js" defer></script>
+<script src="../js/escritorio.js" defer></script>
+<!-- draws the QR code only; loads last -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" async></script>
+</body>
+</html>

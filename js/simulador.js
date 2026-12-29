@@ -6,6 +6,7 @@
   'use strict';
 
   var raiz = document.documentElement;
+  var EN = raiz.lang === 'en';
   var $ = function (id) { return document.getElementById(id); };
   function pausado() { return raiz.classList.contains('pausado'); }
 
@@ -28,11 +29,38 @@
     return { liberado, conferencias };
   }
 
+  /* a mesma regra, como aparece na página em inglês */
+  function canCancel(sale, invoice) {
+    const checks = {
+      company: invoice.company === sale.company,
+      status: sale.status === 'canceled',
+      customer: invoice.customer === sale.customer,
+      amount: invoice.amount === sale.amount,
+      deadline: invoice.hours <= 24
+    };
+
+    // a single failure is enough to stop
+    const allowed = Object
+      .values(checks)
+      .every(Boolean);
+
+    return { allowed, checks };
+  }
+
+  var NOMES = { company: 'empresa', status: 'status', customer: 'cliente', amount: 'valor', deadline: 'prazo' };
+  function decidir(v, n) {
+    if (!EN) return podeCancelar(v, n);
+    var r = canCancel({ company: v.empresa, status: v.status, customer: v.cliente, amount: v.valor }, { company: n.empresa, customer: n.cliente, amount: n.valor, hours: n.horas });
+    var c = {};
+    Object.keys(NOMES).forEach(function (k) { c[NOMES[k]] = r.checks[k]; });
+    return { liberado: r.allowed, conferencias: c };
+  }
+
   /* ---------- casos de exemplo ---------- */
 
   function caso(venda, nota) {
-    var v = { empresa: 'Loja 1', status: 'cancelada', cliente: 'Ana Souza', valor: 89.9 };
-    var n = { empresa: 'Loja 1', cliente: 'Ana Souza', valor: 89.9, horas: 3 };
+    var v = { empresa: EN ? 'Store 1' : 'Loja 1', status: EN ? 'canceled' : 'cancelada', cliente: 'Ana Souza', valor: 89.9 };
+    var n = { empresa: v.empresa, cliente: 'Ana Souza', valor: 89.9, horas: 3 };
     Object.keys(venda).forEach(function (k) { v[k] = venda[k]; });
     Object.keys(nota).forEach(function (k) { n[k] = nota[k]; });
     return { venda: v, nota: n };
@@ -42,13 +70,19 @@
     certo: caso({}, {}),
     prazo: caso({}, { horas: 31 }),
     valor: caso({}, { valor: 98.9 }),
-    ativa: caso({ status: 'enviada' }, {}),
-    loja: caso({}, { empresa: 'Loja 2' })
+    ativa: caso({ status: EN ? 'shipped' : 'enviada' }, {}),
+    loja: caso({}, { empresa: EN ? 'Store 2' : 'Loja 2' })
   };
 
   var CAMPOS = ['empresa', 'status', 'cliente', 'valor', 'prazo'];
   /* o que aparece ao lado de cada linha: quando passa e quando falha */
-  var SINAL = {
+  var SINAL = EN ? {
+    empresa: ['same store', 'other store'],
+    status: ['canceled', 'still active'],
+    cliente: ['same name', 'other name'],
+    valor: ['match', 'mismatch'],
+    prazo: ['in time', 'expired']
+  } : {
     empresa: ['mesma loja', 'outra loja'],
     status: ['cancelada', 'ainda ativa'],
     cliente: ['mesmo nome', 'outro nome'],
@@ -56,7 +90,13 @@
     prazo: ['no prazo', 'vencido']
   };
   /* o motivo que aparece no resultado quando a conferência falha */
-  var MOTIVO = {
+  var MOTIVO = EN ? {
+    empresa: 'the invoice belongs to another store',
+    status: 'the sale is still active',
+    cliente: 'the invoice has another customer',
+    valor: 'the invoice amount does not match the sale',
+    prazo: 'the 24 hours to cancel are over'
+  } : {
     empresa: 'a nota é de outra loja',
     status: 'a venda ainda está ativa',
     cliente: 'o cliente da nota é outro',
@@ -64,13 +104,21 @@
     prazo: 'já passaram as 24 horas para cancelar'
   };
 
-  function reais(v) { return 'R$ ' + v.toFixed(2).replace('.', ','); }
+  /* o que o painel vai dizendo */
+  var FALA = EN
+    ? { conferindo: 'Checking…', compara: 'The agent reads both systems and compares line by line.', venda: 'reading the sale in Tiny', nota: 'reading the invoice in Consinco', campo: 'checking ',
+        campos: { empresa: 'company', status: 'status', cliente: 'customer', valor: 'amount', prazo: 'deadline' },
+        cancela: 'Cancels the invoice.', passou: 'All five checks passed. Only now does the agent click cancel.', nao: 'Does not cancel.', parou: 'It stopped because ', e: ' and ', gente: '. A person takes it from here.', pode: 'decided: can cancel', precisa: 'decided: needs a person' }
+    : { conferindo: 'Conferindo…', compara: 'O agente lê os dois sistemas e compara linha por linha.', venda: 'lendo a venda no Tiny', nota: 'lendo a nota no Consinco', campo: 'conferindo ', campos: {},
+        cancela: 'Cancela a nota.', passou: 'As cinco conferências passaram. Só agora o agente clica em cancelar.', nao: 'Não cancela.', parou: 'Parou porque ', e: ' e ', gente: '. O caso fica pra uma pessoa olhar.', pode: 'decidido: pode cancelar', precisa: 'decidido: precisa de gente' };
+
+  function reais(v) { return 'R$ ' + (EN ? v.toFixed(2) : v.toFixed(2).replace('.', ',')); }
 
   function valores(c, campo) {
     var v = c.venda, n = c.nota;
-    if (campo === 'status') return [v.status, 'autorizada'];
+    if (campo === 'status') return [v.status, EN ? 'authorized' : 'autorizada'];
     if (campo === 'valor') return [reais(v.valor), reais(n.valor)];
-    if (campo === 'prazo') return ['até 24 h', 'emitida há ' + n.horas + ' h'];
+    if (campo === 'prazo') return EN ? ['up to 24 h', 'issued ' + n.horas + ' h ago'] : ['até 24 h', 'emitida há ' + n.horas + ' h'];
     return [v[campo], n[campo]];
   }
 
@@ -125,17 +173,17 @@
   function rodar(nome) {
     limpar();
     atual = nome; rodou = true;
-    var c = CASOS[nome], r = podeCancelar(c.venda, c.nota);
+    var c = CASOS[nome], r = decidir(c.venda, c.nota);
     el.botoes.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-caso') === nome ? 'true' : 'false'); });
     preencher(c);
-    veredito('Conferindo…', 'O agente lê os dois sistemas e compara linha por linha.');
-    estado('lendo a venda no Tiny', 'lendo');
+    veredito(FALA.conferindo, FALA.compara);
+    estado(FALA.venda, 'lendo');
 
-    depois(700, function () { estado('lendo a nota no Consinco', 'lendo'); });
+    depois(700, function () { estado(FALA.nota, 'lendo'); });
 
     CAMPOS.forEach(function (campo, i) {
       depois(1400 + i * 520, function () {
-        estado('conferindo ' + campo, 'lendo');
+        estado(FALA.campo + (FALA.campos[campo] || campo), 'lendo');
         linhas[campo].tr.className = 'agora'; acender(campo);
       });
       depois(1400 + i * 520 + 380, function () {
@@ -151,15 +199,15 @@
       marcar('liberado', r.liberado);
       var titulo, texto;
       if (r.liberado) {
-        titulo = 'Cancela a nota.';
-        texto = 'As cinco conferências passaram. Só agora o agente clica em cancelar.';
+        titulo = FALA.cancela;
+        texto = FALA.passou;
       } else {
         var falhas = CAMPOS.filter(function (k) { return !r.conferencias[k]; }).map(function (k) { return MOTIVO[k]; });
-        titulo = 'Não cancela.';
-        texto = 'Parou porque ' + falhas.join(' e ') + '. O caso fica pra uma pessoa olhar.';
+        titulo = FALA.nao;
+        texto = FALA.parou + falhas.join(FALA.e) + FALA.gente;
       }
       veredito(titulo, texto);
-      estado(r.liberado ? 'decidido: pode cancelar' : 'decidido: precisa de gente', r.liberado ? 'liberado' : 'barrado');
+      estado(r.liberado ? FALA.pode : FALA.precisa, r.liberado ? 'liberado' : 'barrado');
       el.voz.textContent = titulo + ' ' + texto;
       depois(900, function () { acender(null); });
     });
@@ -169,7 +217,7 @@
 
   /* tira o recuo que a função tem neste arquivo e colore o básico; tudo entra como texto, nunca como HTML */
   function mostrarCodigo() {
-    var fonte = podeCancelar.toString().split('\n');
+    var fonte = (EN ? canCancel : podeCancelar).toString().split('\n');
     var recuo = Math.min.apply(null, fonte.slice(1).filter(function (l) { return l.trim(); }).map(function (l) { return l.match(/^\s*/)[0].length; }));
     codigo.liberado = [];
     fonte.forEach(function (linha, i) {
@@ -184,9 +232,9 @@
       });
       span.appendChild(document.createTextNode('\n'));
       el.codigo.appendChild(span);
-      var chave = texto.match(/^\s+(empresa|status|cliente|valor|prazo):/);
-      if (chave) codigo[chave[1]] = [span];
-      else if (/const liberado|\.values\(|\.every\(/.test(texto)) codigo.liberado.push(span);
+      var chave = texto.match(/^\s+(empresa|status|cliente|valor|prazo|company|customer|amount|deadline):/);
+      if (chave) codigo[NOMES[chave[1]] || chave[1]] = [span];
+      else if (/const liberado|const allowed|\.values\(|\.every\(/.test(texto)) codigo.liberado.push(span);
     });
     el.regra.hidden = false;
   }

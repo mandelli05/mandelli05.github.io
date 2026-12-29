@@ -12,6 +12,7 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
+  var EN = raiz.lang === 'en';
   function pausado() { return raiz.classList.contains('pausado'); }
   /* rolagem animada só com as animações ligadas */
   function suave() { return pausado() ? 'auto' : 'smooth'; }
@@ -308,13 +309,14 @@
   /* ---------- copiar contato ---------- */
 
   function copiar() {
+    var erro = EN ? 'Could not copy. Select the text and copy it.' : 'Não deu para copiar. Selecione o texto e copie.';
     $$('.copiar').forEach(function (b) {
       var rotulo = $('span', b), original = rotulo ? rotulo.textContent : '';
       b.addEventListener('click', function () {
         var texto = b.getAttribute('data-copiar');
         function feito() {
-          b.classList.add('copiado'); if (rotulo) rotulo.textContent = 'Copiado';
-          MM.avisar('Copiado: ' + texto);
+          b.classList.add('copiado'); if (rotulo) rotulo.textContent = EN ? 'Copied' : 'Copiado';
+          MM.avisar((EN ? 'Copied: ' : 'Copiado: ') + texto);
           setTimeout(function () { b.classList.remove('copiado'); if (rotulo) rotulo.textContent = original; }, 1700);
         }
         function reserva() {
@@ -322,8 +324,8 @@
             var t = document.createElement('textarea'); t.value = texto; t.setAttribute('readonly', '');
             t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
             var ok = document.execCommand('copy'); t.remove();
-            if (ok) feito(); else MM.avisar('Não deu para copiar. Selecione o texto e copie.');
-          } catch (e) { MM.avisar('Não deu para copiar. Selecione o texto e copie.'); }
+            if (ok) feito(); else MM.avisar(erro);
+          } catch (e) { MM.avisar(erro); }
         }
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(feito, reserva);
@@ -340,7 +342,7 @@
     if (!d || !abrir || !d.showModal) return;
     abrir.addEventListener('click', function () { d.showModal(); });
     if (fechar) fechar.addEventListener('click', function () { d.close(); });
-    $$('a', d).forEach(function (a) {
+    $$('a:not([data-fora])', d).forEach(function (a) {
       a.addEventListener('click', function (e) {
         e.preventDefault(); d.close();
         var alvo = document.getElementById(a.getAttribute('href').slice(1));
@@ -389,13 +391,29 @@
     $$('main > section, .faixa').forEach(function (s) { sono.observe(s); });
   }
 
+  /* ---------- vídeo da orquestra: baixa só quando chega na tela e para quando sai ---------- */
+
+  function filme() {
+    var v = $('#orq-video'), b = $('#orq-pausa');
+    if (!v || !b) return;
+    var rotulos = b.getAttribute('data-rotulos').split('|'), rede = navigator.connection;
+    var quer = !pausado() && !(rede && rede.saveData) && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    function pintar() { $('use', b).setAttribute('href', v.paused ? '#i-tocar' : '#i-pausa'); b.setAttribute('aria-label', rotulos[v.paused ? 0 : 1]); }
+    function tocar() { if (!v.getAttribute('src')) v.src = v.getAttribute('data-src'); var r = v.play(); if (r && r.catch) r.catch(pintar); }
+    v.addEventListener('play', pintar); v.addEventListener('pause', pintar);
+    b.addEventListener('click', function () { quer = v.paused; if (quer) tocar(); else v.pause(); });
+    if (!('IntersectionObserver' in window)) return;
+    new IntersectionObserver(function (it) { if (!it[it.length - 1].isIntersecting) v.pause(); else if (quer) tocar(); }, { threshold: .25 }).observe(v);
+  }
+
   /* ---------- texto de exemplo que se escreve no campo do início ---------- */
 
   function exemplos() {
     var campo = $('#heroi-entrada'), heroi = $('#inicio');
     if (!campo) return;
-    var frases = ['O que roda em produção?', 'E quando a IA erra?', 'Qual é a sua stack?', 'Pra que você usa MCP?'];
-    var base = 'Escreva sua pergunta', f = 0, c = 0, apagando = false, espera = 28;
+    var frases = EN ? ['What runs in production?', 'What if the AI gets it wrong?', 'What is your stack?', 'What do you use MCP for?']
+      : ['O que roda em produção?', 'E quando a IA erra?', 'Qual é a sua stack?', 'Pra que você usa MCP?'];
+    var base = EN ? 'Type your question' : 'Escreva sua pergunta', f = 0, c = 0, apagando = false, espera = 28;
     setInterval(function () {
       /* pausado, em uso ou fora da tela: fica o texto fixo e o laço não mexe em nada */
       if (pausado() || document.activeElement === campo || campo.value || (heroi && heroi.classList.contains('dormindo'))) {
@@ -469,6 +487,7 @@
     gaveta();
     pausa();
     dormir();
+    filme();
     exemplos();
     etiquetas();
     abertura();
