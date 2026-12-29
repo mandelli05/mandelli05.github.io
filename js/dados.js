@@ -28,6 +28,8 @@
       texto: 'É a empresa onde eu sou engenheiro de IA, trabalhando de longe. Automatizo aplicações com IA e crio projetos, sites e automações para empresas de fora do estado.' },
     { secao: 'orquestra', chaves: ['orquestra', 'orquestracao', 'orquestrar', 'maestro', 'robos', 'doze', 'multiagente', 'multiagentes'],
       texto: 'É uma cena em 3D com os doze agentes que eu cuido. Cada fio é o trabalho de um deles. Quando algo não bate, o fio dá um nó, só aquele agente para e uma pessoa decide. O código está aberto no GitHub.' },
+    { secao: 'machadinho', chaves: ['machadinho', 'machado', 'machado de assis', 'gpt do zero', 'treinar', 'treinou', 'treino', 'rede neural', 'neuronio', 'neuronios', 'transformer', 'machine learning', 'deep learning'],
+      texto: 'O Machadinho é um modelo de linguagem pequeno, treinado do zero com os livros de Machado de Assis. Tem 2 milhões de parâmetros, cabe em 2 MB e roda no navegador. O código está aberto no GitHub.' },
     { secao: 'escritorio', chaves: ['escritorio', 'sala', '3d', 'bonecos'],
       texto: 'É uma sala em 3D com os agentes da loja trabalhando. Cada pessoa é uma tarefa: escolhe uma e acompanha os passos dela.' },
     { secao: 'projetos', chaves: ['producao', 'roda', 'rodando', 'rodam', 'projeto', 'projetos', 'portfolio', 'criou', 'agente', 'agentes', 'exemplo', 'exemplos', 'trabalhos', 'ja fez', 'em producao'],

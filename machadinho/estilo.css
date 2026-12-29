@@ -1,0 +1,72 @@
+/* Impressão em duas tintas: preto e vermelho no papel branco, como as folhas de rosto do século XIX */
+:root { color-scheme: light; --papel: #ffffff; --tinta: #111111; --vivo: #dc1f16; --cinza: #5f5f5f; --risco: #d9d9d9; --faixa: #c9170f; --noite: #111111; --noite-t: #ffffff; --margem: clamp(18px, 4.4vw, 60px); }   /* papel é sempre branco, no claro e no escuro */
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 16px/1.55 "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif; overflow-x: clip; }
+h1, h2, p, ol, dl, dd { margin: 0; padding: 0; } ol { list-style: none; }
+h1, h2 { font-family: "Abril Fatface", "Bodoni MT", Didot, serif; font-weight: 400; letter-spacing: -.01em; text-wrap: balance; }
+h2 { font-size: clamp(34px, 5vw, 60px); line-height: 1.02; }
+a { color: inherit; text-underline-offset: 3px; } code { font: 500 14px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+button, input { font: inherit; color: inherit; } button { cursor: pointer; } button:disabled { opacity: .4; cursor: default; }
+:focus-visible { outline: 3px solid var(--vivo); outline-offset: 2px; }
+
+.topo { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: end; gap: 6px 26px; padding: 18px var(--margem) 14px; }
+.topo h1 { font-size: clamp(44px, 5.4vw, 72px); line-height: .84; }
+.topo p { max-width: 46ch; font-size: 16px; line-height: 1.4; } .topo a { font-weight: 600; font-size: 15px; padding-block: 10px; white-space: nowrap; }
+
+.palco { position: relative; }
+#olho { display: block; width: 100%; height: clamp(236px, 41vh, 430px); }
+#fios { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+#fios path { fill: none; stroke: var(--vivo); stroke-linecap: round; } #fios circle { fill: var(--vivo); }
+.nota { position: absolute; top: 14px; padding: 7px 12px 8px; background: var(--papel); font-size: 14px; line-height: 1.35; } .nota b { color: var(--vivo); }
+.nota--iris { left: var(--margem); } .nota--fio { right: var(--margem); text-align: right; }
+
+.mesa { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); grid-template-rows: 1fr auto auto auto; gap: 14px clamp(28px, 5vw, 80px); padding: 22px var(--margem) clamp(44px, 7vh, 76px); }
+.escolha { grid-column: 2; grid-row: 1 / -1; }
+.texto { min-height: 7.4em; max-height: 13.2em; overflow-y: auto; scrollbar-width: none; font: 400 clamp(23px, 2.15vw, 31px)/1.64 "Old Standard TT", "Old Standard", Georgia, serif; }
+.texto span { cursor: pointer; transition: color .16s ease; background: linear-gradient(var(--tinta), var(--tinta)) 0 96% / 100% calc(var(--s, 0) * 5px) no-repeat; }
+.texto span.seu { font-weight: 700; } .texto span.visto { color: var(--vivo); }
+.texto span.foco { outline: 2px solid var(--vivo); outline-offset: 2px; } .texto span:hover { color: var(--vivo); }
+.texto.vivo::after { content: ""; display: inline-block; width: .5em; height: 1em; margin-left: 3px; vertical-align: -.14em; background: var(--vivo); }
+.estado { min-height: 24px; margin-top: 10px; font-size: 14px; color: var(--cinza); }
+
+.escolha h2 { font: 700 18px/1.3 "Libre Franklin", Arial, sans-serif; letter-spacing: 0; } .escolha p { margin-top: 2px; font-size: 14px; line-height: 1.4; color: var(--cinza); }
+#barras { margin-top: 10px; }
+#barras button { position: relative; display: grid; grid-template-columns: 7.4em minmax(0, 1fr) 3.2em; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 0; border: 0; background: none; text-align: left; }
+#barras b { overflow: hidden; font: 400 20px/1.2 "Old Standard TT", Georgia, serif; white-space: nowrap; text-overflow: ellipsis; }
+#barras i { display: block; width: var(--w); min-width: 2px; height: 13px; background: var(--tinta); transition: width .16s ease; } #barras em { font-style: normal; font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; }
+#barras .foi { color: var(--vivo); } #barras .foi i { background: var(--vivo); } #barras button:hover i { background: var(--vivo); }
+
+.botoes { display: flex; flex-wrap: wrap; gap: 8px; } .ideias { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.botoes button, .ideias button, form button { flex: none; min-height: 46px; padding: 0 18px; border: 1.5px solid var(--tinta); background: var(--papel); font-weight: 600; font-size: 15px; white-space: nowrap; }
+.botoes button:hover:not(:disabled), .ideias button:hover { background: var(--tinta); color: var(--papel); } .mesa .cheio, .mesa form button { background: var(--tinta); color: var(--papel); } .mesa .cheio:hover:not(:disabled), .mesa form button:hover:not(:disabled) { background: var(--vivo); border-color: var(--vivo); color: var(--papel); }
+.ideias button { border-color: var(--risco); font: 400 18px/1 "Old Standard TT", Georgia, serif; }
+.ousadia { display: grid; gap: 4px; margin-top: 18px; font-weight: 600; font-size: 15px; } .ousadia output { font-weight: 400; } input[type=range] { width: 100%; height: 28px; margin: 0; accent-color: var(--vivo); }
+form label { display: block; margin-bottom: 6px; font-weight: 600; font-size: 15px; } form div { display: flex; }
+form input { flex: 1; min-height: 52px; padding: 0 16px; border: 1.5px solid var(--tinta); border-right: 0; border-radius: 0; background: var(--papel); font: 400 21px/1.2 "Old Standard TT", Georgia, serif; } form button { min-height: 52px; }
+
+.aprende { padding: clamp(48px, 8vh, 92px) var(--margem); background: var(--faixa); color: #fff; }
+.abre { max-width: 66ch; margin-top: 14px; font-size: 17px; }
+#etapas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 34px clamp(24px, 4vw, 56px); margin-top: 38px; }
+#etapas p { font: 400 21px/1.5 "Old Standard TT", Georgia, serif; } #etapas b { font-weight: 700; }
+#etapas h3 { margin: 0 0 8px; padding-top: 10px; border-top: 2px solid #fff; font: 700 16px/1.4 "Libre Franklin", Arial, sans-serif; } #etapas h3 span { float: right; font-weight: 400; }
+
+.cabecas, .dentro { padding: clamp(48px, 8vh, 92px) var(--margem); }
+.mapas { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: start; gap: 14px; margin-top: 30px; }
+.mapas button { padding: 0; border: 0; background: none; text-align: left; } .mapas canvas { display: block; width: 100%; aspect-ratio: 1; border: 1.5px solid var(--risco); } .mapas button:hover canvas { border-color: var(--tinta); } .mapas [aria-pressed=true] canvas { border-color: var(--vivo); box-shadow: 0 0 0 2px var(--vivo); }
+.mapas span { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.3; } .mapas [aria-pressed=true] span { color: var(--vivo); }
+
+.prova { padding: clamp(48px, 8vh, 92px) var(--margem); background: var(--noite); color: var(--noite-t); }
+.provas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 34px clamp(24px, 4vw, 56px); margin-top: 34px; }
+.provas b { display: block; font: 400 clamp(46px, 5.4vw, 74px)/1 "Abril Fatface", Didot, serif; } .provas p { margin-top: 10px; max-width: 36ch; }
+
+.dentro dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 26px clamp(24px, 4vw, 56px); margin-top: 32px; } .dentro dt { font-weight: 700; } .dentro code { display: block; color: var(--vivo); }
+footer { display: grid; gap: 8px; padding: 28px var(--margem) 44px; border-top: 1.5px solid var(--tinta); font-size: 15px; } footer a { display: inline-block; margin-left: 12px; padding-block: 8px; font-weight: 600; }
+
+@media (max-width: 860px) {
+  .topo { grid-template-columns: auto minmax(0, 1fr); padding-top: 14px; } .topo a { grid-column: 2; grid-row: 1; justify-self: end; padding-bottom: 0; } .topo p { grid-column: 1 / -1; font-size: 15.5px; }
+  #olho { height: 236px; } .nota { display: none; }
+  .mesa { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding-top: 14px; } .escolha { grid-column: 1; grid-row: auto; } .texto { min-height: 8.2em; max-height: 9.9em; font-size: 22px; line-height: 1.6; }
+  .botoes { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--margem)); padding-inline: var(--margem); } .ideias { margin-inline: calc(-1 * var(--margem)); padding-inline: var(--margem); }
+  .mapas { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 10px; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
