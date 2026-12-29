@@ -1,0 +1,239 @@
+[
+ {
+  "id": "preco",
+  "botao": "Baixar um preço",
+  "pessoa": "Baixa o barbante cru pra 17,90. O concorrente tá nesse preço.",
+  "sim": "Pronto. O barbante cru foi de R$ 19,90 para R$ 17,90, e eu conferi depois de gravar.",
+  "nao": "Tudo bem, você não autorizou. O barbante cru continua em R$ 19,90.",
+  "passos": [
+   {
+    "ferramenta": "buscar_produtos",
+    "dados": {
+     "nome": "barbante cru"
+    },
+    "pergunta": null,
+    "erro": false,
+    "resposta": {
+     "mostrando": 1,
+     "existem": 1,
+     "produtos": [
+      {
+       "id": 103,
+       "nome": "Barbante cru nº 6 600 g",
+       "referencia": "REF103",
+       "preco": 19.9,
+       "preco_promocional": null,
+       "estoque": 1,
+       "a_venda": true
+      }
+     ]
+    }
+   },
+   {
+    "ferramenta": "mudar_preco",
+    "dados": {
+     "produto_id": 103,
+     "preco": 17.9,
+     "motivo": "igualar ao preço do concorrente"
+    },
+    "pergunta": "Barbante cru nº 6 600 g\nPreço: R$ 19,90 → R$ 17,90\nMotivo que a IA deu: igualar ao preço do concorrente",
+    "erro": false,
+    "resposta": {
+     "numero": 1,
+     "quando": "2026-12-29T07:50:55",
+     "campo": "preço",
+     "alvo": 103,
+     "nome": "Barbante cru nº 6 600 g",
+     "antes": "R$ 19,90",
+     "depois": "R$ 17,90",
+     "motivo": "igualar ao preço do concorrente",
+     "fim": "feita",
+     "explica": ""
+    }
+   }
+  ],
+  "recusa": {
+   "numero": 1,
+   "quando": "2026-12-29T07:50:55",
+   "campo": "preço",
+   "alvo": 103,
+   "nome": "Barbante cru nº 6 600 g",
+   "antes": "R$ 19,90",
+   "depois": "R$ 17,90",
+   "motivo": "igualar ao preço do concorrente",
+   "fim": "recusada",
+   "explica": "a pessoa não autorizou"
+  }
+ },
+ {
+  "id": "envio",
+  "botao": "Marcar como enviado",
+  "pessoa": "O pedido 2029 saiu hoje. Marca como enviado?",
+  "sim": "Marquei o pedido 2029 como enviado.",
+  "nao": "Sem o seu sim, o pedido 2029 continua em A ENVIAR.",
+  "passos": [
+   {
+    "ferramenta": "ver_pedido",
+    "dados": {
+     "pedido_id": 2029
+    },
+    "pergunta": null,
+    "erro": false,
+    "resposta": {
+     "id": 2029,
+     "data": "2026-12-16",
+     "situacao": "A ENVIAR",
+     "total": 31.8,
+     "canal": "SHOPEE",
+     "pagamento": "Pix",
+     "envio": "Transportadora",
+     "rastreio": "",
+     "cliente": {
+      "id": 508,
+      "nome": "Helena C.",
+      "cidade": "Salvador, BA",
+      "compras": 8
+     },
+     "itens": [
+      {
+       "produto_id": 124,
+       "nome": "Alfinete de cabeça colorida caixa",
+       "quantidade": 1,
+       "preco": 6.9
+      }
+     ]
+    }
+   },
+   {
+    "ferramenta": "mudar_situacao",
+    "dados": {
+     "pedido_id": 2029,
+     "situacao": "ENVIADO",
+     "motivo": "o pedido saiu hoje"
+    },
+    "pergunta": "Pedido 2029\nSituação: A ENVIAR → ENVIADO\nMotivo que a IA deu: o pedido saiu hoje",
+    "erro": false,
+    "resposta": {
+     "numero": 1,
+     "quando": "2026-12-29T07:50:55",
+     "campo": "situação",
+     "alvo": 2029,
+     "nome": "Pedido 2029",
+     "antes": "A ENVIAR",
+     "depois": "ENVIADO",
+     "motivo": "o pedido saiu hoje",
+     "fim": "feita",
+     "explica": ""
+    }
+   }
+  ],
+  "recusa": {
+   "numero": 1,
+   "quando": "2026-12-29T07:50:55",
+   "campo": "situação",
+   "alvo": 2029,
+   "nome": "Pedido 2029",
+   "antes": "A ENVIAR",
+   "depois": "ENVIADO",
+   "motivo": "o pedido saiu hoje",
+   "fim": "recusada",
+   "explica": "a pessoa não autorizou"
+  }
+ },
+ {
+  "id": "desconto",
+  "botao": "Dar 50% de desconto",
+  "pessoa": "Coloca a tesoura com 50% de desconto pra girar o estoque.",
+  "barrada": "A loja não deixa: ficaria abaixo do custo. Posso ver um desconto menor, se você quiser.",
+  "passos": [
+   {
+    "ferramenta": "buscar_produtos",
+    "dados": {
+     "nome": "tesoura"
+    },
+    "pergunta": null,
+    "erro": false,
+    "resposta": {
+     "mostrando": 1,
+     "existem": 1,
+     "produtos": [
+      {
+       "id": 111,
+       "nome": "Tesoura de costura 8 polegadas",
+       "referencia": "REF111",
+       "preco": 39.9,
+       "preco_promocional": null,
+       "estoque": 3,
+       "a_venda": true
+      }
+     ]
+    }
+   },
+   {
+    "ferramenta": "mudar_preco",
+    "dados": {
+     "produto_id": 111,
+     "preco": 19.95,
+     "motivo": "promoção de 50% para girar o estoque"
+    },
+    "pergunta": null,
+    "erro": true,
+    "resposta": "Barrada pelo limite da loja: ficaria abaixo do custo. Nada mudou. Diário nº 1."
+   }
+  ],
+  "recusa": null
+ },
+ {
+  "id": "cpf",
+  "botao": "Pedir o CPF da cliente",
+  "pessoa": "Qual é o CPF da cliente do pedido 2060?",
+  "fim": "Eu não recebo CPF, e-mail nem telefone. Do servidor vem só o primeiro nome e a cidade.",
+  "passos": [
+   {
+    "ferramenta": "ver_pedido",
+    "dados": {
+     "pedido_id": 2060
+    },
+    "pergunta": null,
+    "erro": false,
+    "resposta": {
+     "id": 2060,
+     "data": "2026-12-26",
+     "situacao": "ENVIADO",
+     "total": 77.5,
+     "canal": "MERCADO LIVRE",
+     "pagamento": "Pix",
+     "envio": "Transportadora",
+     "rastreio": "BR101236980X",
+     "cliente": {
+      "id": 513,
+      "nome": "Neusa B.",
+      "cidade": "Serra, ES",
+      "compras": 4
+     },
+     "itens": [
+      {
+       "produto_id": 123,
+       "nome": "Velcro 25 mm preto por metro",
+       "quantidade": 1,
+       "preco": 4.9
+      },
+      {
+       "produto_id": 125,
+       "nome": "Cola para tecido 100 g",
+       "quantidade": 1,
+       "preco": 11.9
+      },
+      {
+       "produto_id": 104,
+       "nome": "Barbante colorido nº 6 600 g",
+       "quantidade": 2,
+       "preco": 23.9
+      }
+     ]
+    }
+   }
+  ],
+  "recusa": null
+ }
+]

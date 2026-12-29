@@ -1,0 +1,30 @@
+[project]
+name = "mcp-tray"
+version = "1.0.0"
+description = "Servidor MCP para lojas na Tray: a IA consulta e propõe, a pessoa autoriza."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Matheus Mandelli" }]
+keywords = ["mcp", "tray", "e-commerce", "ai-agents", "human-in-the-loop"]
+dependencies = ["mcp>=2.3,<3", "httpx2>=2.13", "pydantic>=2.11", "starlette>=1.0", "python-multipart>=0.0.20"]
+
+[project.optional-dependencies]
+testes = ["pytest>=8", "anyio>=4"]
+
+[project.scripts]
+mcp-tray = "mcp_tray.__main__:main"
+
+[project.urls]
+Homepage = "https://mandelli05.github.io/mcp-tray/"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["mcp_tray"]
+
+[tool.pytest.ini_options]
+testpaths = ["testes"]
+pythonpath = ["."]

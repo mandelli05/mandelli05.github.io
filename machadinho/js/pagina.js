@@ -4,7 +4,7 @@ import { criarOlho } from './olho.js';
 
 const $ = (s) => document.querySelector(s);
 const CALMO = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const COMECOS = ['Capitu olhou para mim e', 'A vida é', 'Na Rua do Ouvidor,', 'O defunto', '-- Meu caro amigo,', 'Marcela'];
+const COMECOS = ['Capitu olhou para mim e', 'A vida é', 'Na Rua do Ouvidor,', 'Minha mãe', '-- Meu caro amigo,', 'Marcela'];
 const vista = (t) => t.replace(/--/g, '—').replace(/ -(?= |$)/g, ' —');
 const br = (n, c = 0) => n.toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c });
 

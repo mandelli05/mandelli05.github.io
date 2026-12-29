@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mcp-tray</title>
+<meta name="description" content="Servidor MCP que liga a IA numa loja da Tray. Ela consulta à vontade. Pra mudar qualquer coisa, precisa do seu carimbo.">
+<meta name="theme-color" content="#0e5a4a">
+<meta property="og:title" content="A IA pede. Quem carimba é você.">
+<meta property="og:description" content="Servidor MCP que liga a IA numa loja da Tray, com limite, aprovação humana e conferência em toda mudança.">
+<meta property="og:image" content="https://mandelli05.github.io/mcp-tray/img/capa.png">
+<meta property="og:url" content="https://mandelli05.github.io/mcp-tray/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pagina/estilo.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="tinta" x="-10%" y="-20%" width="120%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".9 .7" numOctaves="2" seed="8" result="r"/><feColorMatrix in="r" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.6 2.05" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in" result="g"/><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3" result="o"/><feDisplacementMap in="g" in2="o" scale="3"/></filter></svg>
+<header class="topo"><p>mcp-tray</p><a href="https://github.com/mandelli05/mandelli05.github.io/tree/main/mcp-tray">Ver código</a></header>
+<main>
+  <section class="mesa" aria-label="Demonstração">
+    <div class="abre">
+      <h1>A IA pede. Quem carimba é você.</h1>
+      <p>Um servidor MCP que liga a IA numa loja da Tray. Ela consulta à vontade. Pra mudar qualquer coisa, precisa do seu carimbo.</p>
+    </div>
+    <div class="lado">
+      <p class="chama" id="chama">Escolha um pedido e veja o caminho dele.</p>
+      <div class="escolhas" id="escolhas" role="group" aria-labelledby="chama"></div>
+      <ol class="conversa" id="conversa" aria-live="polite"></ol>
+    </div>
+    <div class="papel" id="papel" data-estado="vazia">
+      <p class="titulo"><span>Requisição de mudança</span><span id="numero"></span></p>
+      <div class="corpo" id="corpo"></div>
+      <div class="caixa" id="caixa"><span class="aqui">Carimbo de quem autoriza</span><span class="marca" id="marca" hidden></span></div>
+      <div class="acoes" id="acoes" hidden><button type="button" id="sim">Autorizar</button><button type="button" id="nao">Não autorizar</button></div>
+      <svg class="carimbo" id="carimbo" viewBox="0 0 150 170" aria-hidden="true"><path d="M52 16c0-20 46-20 46 0 0 13-9 18-9 32 0 20 13 30 13 44H48c0-14 13-24 13-44 0-14-9-19-9-32z" fill="#b5713a" stroke="#0b2f27" stroke-width="4"/><path d="M62 14c1-8 9-9 14-9" fill="none" stroke="#e9b27f" stroke-width="5" stroke-linecap="round"/><rect x="14" y="92" width="122" height="42" rx="7" fill="#8d5327" stroke="#0b2f27" stroke-width="4"/><path d="M22 134h106v13H22z" fill="#2c1a86" stroke="#0b2f27" stroke-width="4" id="borracha"/></svg>
+    </div>
+  </section>
+
+  <section class="portas" aria-labelledby="t-portas">
+    <h2 id="t-portas">Toda mudança passa por três portas</h2>
+    <ol>
+      <li><h3>O limite</h3><p>Preço abaixo do custo, desconto maior que 30%, estoque negativo: nem vira pergunta. Quem escolhe os números é o dono da loja.</p></li>
+      <li><h3>A pessoa</h3><p>A pergunta sai do servidor e aparece no programa que você usa. O sim não é um dado que a IA possa mandar junto com o pedido.</p></li>
+      <li><h3>A conferência</h3><p>Antes de gravar, ele lê de novo. Se alguém mexeu no meio do caminho, não grava por cima. Depois de gravar, lê outra vez.</p></li>
+    </ol>
+  </section>
+
+  <section class="diario" aria-labelledby="t-diario">
+    <h2 id="t-diario">E tudo fica no diário</h2>
+    <p>O que foi feito, o que você recusou e o que o limite barrou, com o motivo que a IA deu.</p>
+    <div class="rola" tabindex="0" role="region" aria-labelledby="t-diario"><table><thead><tr><th>Onde</th><th>Antes</th><th>Depois</th><th>Motivo</th><th>Fim</th></tr></thead><tbody id="diario"><tr class="nada"><td colspan="5">Ainda vazio. Escolha um pedido lá em cima.</td></tr></tbody></table></div>
+  </section>
+
+  <section class="ligar" aria-labelledby="t-ligar">
+    <h2 id="t-ligar">Experimente no seu computador</h2>
+    <p>Com <code>--demo</code> ele abre uma loja de mentira. Não precisa de chave nem de conta na Tray.</p>
+    <pre><code id="instala">pip install "git+https://github.com/mandelli05/mandelli05.github.io#subdirectory=mcp-tray"
+claude mcp add tray -- mcp-tray --demo</code></pre>
+    <button type="button" id="copiar">Copiar os comandos</button>
+    <dl>
+      <div><dt>10 ferramentas</dt><dd>Sete só de leitura: produtos, estoque baixo, pedidos, pedidos parados, vendas e o diário. Três de mudança: preço, estoque e situação do pedido.</dd></div>
+      <div><dt>47 testes</dt><dd>Rodam o servidor com um cliente MCP de verdade, nas duas gerações do protocolo, e conferem que sem o sim nada é gravado.</dd></div>
+      <div><dt>Dado pessoal fica</dt><dd>CPF, e-mail, telefone e rua não saem do servidor. A IA recebe o primeiro nome e a cidade.</dd></div>
+      <div><dt>O que ainda falta</dt><dd>Rodar numa loja real. Os testes usam uma loja de mentira que segue a documentação da API da Tray.</dd></div>
+    </dl>
+  </section>
+</main>
+<footer>
+  <p>As respostas do servidor nesta página foram gravadas de uma execução real, com a loja de demonstração. As falas da pessoa e da IA são de exemplo. Projeto independente, sem ligação com a Tray.</p>
+  <p>Feito por Matheus Mandelli, engenheiro de IA, com o Claude. <a href="https://mandelli05.github.io">Portfólio</a> <a href="https://github.com/mandelli05">GitHub</a> <a href="https://www.linkedin.com/in/matheusmandelli">LinkedIn</a></p>
+</footer>
+<script type="module" src="pagina/pagina.js"></script>
+</body>
+</html>
