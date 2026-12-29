@@ -27,6 +27,8 @@
       texto: 'It is the company where I work as an AI Engineer, remotely. I automate applications with AI and build projects, websites and automations for companies in other states.' },
     { secao: 'orquestra', chaves: ['orchestra', 'orchestration', 'orchestrate', 'conductor', 'robots', 'twelve', 'multi-agent', 'multiagent'],
       texto: 'It is a 3D scene with the twelve agents I look after. Each thread is the work of one of them. When something does not match, the thread ties a knot, only that agent stops and a person decides. The code is open on GitHub.' },
+    { secao: 'machadinho', chaves: ['machadinho', 'machado', 'from scratch', 'train', 'trained', 'training', 'neural network', 'neurons', 'transformer', 'machine learning', 'deep learning'],
+      texto: 'Machadinho is a small language model trained from scratch on the books of Machado de Assis. It has 2 million parameters, fits in 2 MB and runs in the browser. The code is open on GitHub.' },
     { secao: 'escritorio', chaves: ['office', 'room', '3d'],
       texto: 'It is a 3D room with the store agents at work. Each person is a task: pick one and follow its steps.' },
     { secao: 'projetos', chaves: ['production', 'runs', 'running', 'project', 'projects', 'portfolio', 'built', 'agent', 'agents', 'example', 'examples'],

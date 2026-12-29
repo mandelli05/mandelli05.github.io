@@ -14,8 +14,8 @@
 
   var EN = raiz.lang === 'en';
   var VER = EN
-    ? { servicos: 'what I do', projetos: 'projects', escritorio: 'the office', orquestra: 'the orchestra', agente: 'an agent deciding', como: 'the method', pratica: 'the tests', ferramentas: 'the stack', sobre: 'my story', contato: 'contacts' }
-    : { servicos: 'o que eu faço', projetos: 'projetos', escritorio: 'o escritório', orquestra: 'a orquestra', agente: 'um agente decidindo', como: 'o método', pratica: 'os testes', ferramentas: 'a stack', sobre: 'minha história', contato: 'contatos' };
+    ? { servicos: 'what I do', projetos: 'projects', escritorio: 'the office', orquestra: 'the orchestra', machadinho: 'Machadinho', agente: 'an agent deciding', como: 'the method', pratica: 'the tests', ferramentas: 'the stack', sobre: 'my story', contato: 'contacts' }
+    : { servicos: 'o que eu faço', projetos: 'projetos', escritorio: 'o escritório', orquestra: 'a orquestra', machadinho: 'o Machadinho', agente: 'um agente decidindo', como: 'o método', pratica: 'os testes', ferramentas: 'a stack', sobre: 'minha história', contato: 'contatos' };
   /* textos que a página escreve sozinha, nas duas línguas */
   var T = EN
     ? { ver: 'See ', sim: 'Yes: ', nao: 'No: ', de: ' of ', passaram: ' tests passed', resposta: 'Answer ', passou: ': passed ', testes: ' tests.', editavel: ', editable', denovo: 'Run again',
