@@ -37,6 +37,7 @@
     for (const b of el('perguntas').children) { b.disabled = b !== botao; b.setAttribute('aria-pressed', b === botao); }
     for (const k in portas) { delete portas[k].dataset.estado; portas[k].querySelector('p').textContent = padrao[k]; }
     el('claude').hidden = true; el('pede').hidden = true;
+    el('imagem').hidden = true; el('aviso').hidden = false; el('aviso').textContent = 'Nenhuma imagem saiu ainda desta olhada.';
     el('voce').textContent = cena.pergunta; el('voce').hidden = false;
     const camera = cena.dados.camera || 'todas as câmeras comuns';
     el('legenda').textContent = `O Claude pediu: ${cena.ferramenta} (${camera}). Motivo: ${cena.dados.motivo}.`;
