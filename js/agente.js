@@ -12,7 +12,18 @@
   function suave() { return pausado() ? 'auto' : 'smooth'; }
   function focar(alvo) { if (alvo) { try { alvo.focus({ preventScroll: true }); } catch (e) { /* sem foco */ } } }
 
-  var VER = { servicos: 'o que eu faço', projetos: 'projetos', agente: 'um agente decidindo', como: 'o método', pratica: 'os testes', ferramentas: 'a stack', sobre: 'minha história', contato: 'contatos' };
+  var EN = raiz.lang === 'en';
+  var VER = EN
+    ? { servicos: 'what I do', projetos: 'projects', escritorio: 'the office', orquestra: 'the orchestra', agente: 'an agent deciding', como: 'the method', pratica: 'the tests', ferramentas: 'the stack', sobre: 'my story', contato: 'contacts' }
+    : { servicos: 'o que eu faço', projetos: 'projetos', escritorio: 'o escritório', orquestra: 'a orquestra', agente: 'um agente decidindo', como: 'o método', pratica: 'os testes', ferramentas: 'a stack', sobre: 'minha história', contato: 'contatos' };
+  /* textos que a página escreve sozinha, nas duas línguas */
+  var T = EN
+    ? { ver: 'See ', sim: 'Yes: ', nao: 'No: ', de: ' of ', passaram: ' tests passed', resposta: 'Answer ', passou: ': passed ', testes: ' tests.', editavel: ', editable', denovo: 'Run again',
+        solto: 'Loose prompt: ', regra: ' of 6. With context and rules: ', fim: ' of 6.', mexe: 'Now edit one of the answers: the tests run again right away.',
+        nomes: ['Has a title and bullets', 'Title up to 60 characters', 'Title starts with the product name', 'Three short bullets', 'No emoji, no exclamation mark', 'No hallucination: nothing made up about the product'] }
+    : { ver: 'Ver ', sim: 'Sim: ', nao: 'Não: ', de: ' de ', passaram: ' testes passaram', resposta: 'Resposta ', passou: ': passou em ', testes: ' testes.', editavel: ', editável', denovo: 'Rodar de novo',
+        solto: 'Prompt solto: ', regra: ' de 6. Com contexto e regra: ', fim: ' de 6.', mexe: 'Agora mexe no texto de uma resposta: os testes rodam de novo na hora.',
+        nomes: ['Tem título e tópicos', 'Título com até 60 letras', 'Título começa com o nome do produto', 'Três tópicos curtos', 'Sem emoji e sem exclamação', 'Sem alucinação: nada inventado sobre o produto'] };
   var el = {}, parar = null;
 
   /* ---------- perguntas rápidas ---------- */
@@ -75,7 +86,7 @@
       m.txt.textContent = r.texto;
       m.caixa.classList.remove('msg--digitando');
       var a = document.createElement('a'); a.className = 'msg__acao'; a.href = '#' + r.secao;
-      a.textContent = 'Ver ' + VER[r.secao] + ' →';
+      a.textContent = T.ver + VER[r.secao] + ' →';
       m.caixa.appendChild(a); rolarFim();
       if (MM.fx && MM.fx.orbe) MM.fx.orbe('ocioso');
       el.voz.textContent = r.texto;
@@ -86,7 +97,10 @@
 
   /* ---------- testes de resposta: o mesmo produto, dois prompts ---------- */
 
-  var EXEMPLOS = {
+  var EXEMPLOS = EN ? {
+    a: '🔥 AMAZING THERMOS BOTTLE!!! 🔥\n\nThe best thermos on the market is here! Keeps your drink at the perfect temperature for much longer. Great for the gym, work and trips. Top quality material, with a warranty and a handy strap.\n\nGet yours now, limited stock!',
+    b: 'Title: Thermos bottle in stainless steel, 1 liter, double wall\n- Stainless steel, double wall, 1 liter capacity\n- Keeps drinks hot for 12 h and cold for 24 h\n- Lid with lock'
+  } : {
     a: '🔥 GARRAFA TÉRMICA INCRÍVEL!!! 🔥\n\nA melhor garrafa térmica do mercado chegou! Mantém a sua bebida na temperatura ideal por muito mais tempo. Perfeita para academia, trabalho e viagens. Material de altíssima qualidade, com garantia e alça prática.\n\nAproveite agora, estoque limitado!',
     b: 'Título: Garrafa térmica de aço inox 1 litro com parede dupla\n- Aço inox com parede dupla e capacidade de 1 litro\n- Mantém bebidas quentes por 12 h e frias por 24 h\n- Tampa com trava'
   };
@@ -95,7 +109,7 @@
   function avaliar(texto) {
     texto = String(texto || '');
     var linhas = texto.split('\n').map(function (s) { return s.trim(); }).filter(Boolean);
-    var reTitulo = /^[*_#\s]*t[ií]tulo[*_\s]*:/i;
+    var reTitulo = EN ? /^[*_#\s]*title[*_\s]*:/i : /^[*_#\s]*t[ií]tulo[*_\s]*:/i;
     var lt = linhas.filter(function (l) { return reTitulo.test(l); })[0];
     /* o título conta sem aspas nem asteriscos em volta (o modelo às vezes enfeita) */
     var titulo = lt ? lt.replace(reTitulo, '').replace(/^["'“”‘’«»*_\s]+|["'“”‘’«»*_\s]+$/g, '') : '';
@@ -105,14 +119,14 @@
     catch (e) { emoji = /[\u203C\u2049⌚-⏿⬀-⯿]|[\uD83C-\uD83E]/.test(texto); }
     emoji = emoji || /[☀-➿]/.test(texto);
     /* palavra inteira: "realça" e "calça" não contam como "alça" */
-    var proibidas = /(^|[^a-zà-ÿ])(al[cç]as?|garantias?|bpa|fretes?|descontos?)(?![a-zà-ÿ])/i;
+    var proibidas = EN ? /\b(straps?|handles?|warrant(?:y|ies)|bpa|shipping|discounts?)\b/i : /(^|[^a-zà-ÿ])(al[cç]as?|garantias?|bpa|fretes?|descontos?)(?![a-zà-ÿ])/i;
     return [
-      { nome: 'Tem título e tópicos', ok: !!lt && bullets.length > 0 },
-      { nome: 'Título com até 60 letras', ok: !!titulo && titulo.length <= 60 },
-      { nome: 'Título começa com o nome do produto', ok: /^garrafa t[eé]rmica/i.test(titulo) },
-      { nome: 'Três tópicos curtos', ok: bullets.length === 3 && bullets.every(function (b) { return b.length <= 80; }) },
-      { nome: 'Sem emoji e sem exclamação', ok: !emoji && texto.indexOf('!') === -1 },
-      { nome: 'Sem alucinação: nada inventado sobre o produto', ok: !proibidas.test(texto) }
+      { nome: T.nomes[0], ok: !!lt && bullets.length > 0 },
+      { nome: T.nomes[1], ok: !!titulo && titulo.length <= 60 },
+      { nome: T.nomes[2], ok: (EN ? /^thermos bottle/i : /^garrafa t[eé]rmica/i).test(titulo) },
+      { nome: T.nomes[3], ok: bullets.length === 3 && bullets.every(function (b) { return b.length <= 80; }) },
+      { nome: T.nomes[4], ok: !emoji && texto.indexOf('!') === -1 },
+      { nome: T.nomes[5], ok: !proibidas.test(texto) }
     ];
   }
 
@@ -123,15 +137,15 @@
       var li = document.createElement('li'), s = document.createElement('span');
       li.style.setProperty('--i', i);
       if (t.ok) { li.className = 'passou'; ok++; }
-      s.className = 'so-leitor'; s.textContent = t.ok ? 'Sim: ' : 'Não: ';
+      s.className = 'so-leitor'; s.textContent = t.ok ? T.sim : T.nao;
       li.appendChild(s); li.appendChild(document.createTextNode(t.nome)); ul.appendChild(li);
     });
     placar.textContent = '';
-    var b = document.createElement('b'); b.textContent = ok + ' de ' + testes.length;
+    var b = document.createElement('b'); b.textContent = ok + T.de + testes.length;
     placar.appendChild(b);
-    placar.appendChild(document.createTextNode(' testes passaram'));
+    placar.appendChild(document.createTextNode(T.passaram));
     if (!calado) {
-      var p = document.createElement('p'); p.textContent = 'Resposta ' + lado.toUpperCase() + ': passou em ' + ok + ' de ' + testes.length + ' testes.';
+      var p = document.createElement('p'); p.textContent = T.resposta + lado.toUpperCase() + T.passou + ok + T.de + testes.length + T.testes;
       el.labVoz.appendChild(p);
     }
     return ok;
@@ -162,7 +176,7 @@
     saida.setAttribute('contenteditable', 'plaintext-only');
     if (!saida.isContentEditable) saida.setAttribute('contenteditable', 'true');
     saida.setAttribute('role', 'textbox'); saida.setAttribute('aria-multiline', 'true');
-    saida.setAttribute('aria-label', 'Resposta ' + lado.toUpperCase() + ', editável');
+    saida.setAttribute('aria-label', T.resposta + lado.toUpperCase() + T.editavel);
     saida.spellcheck = false;
     if (saida.getAttribute('data-ouvindo')) return;
     saida.setAttribute('data-ouvindo', '1');
@@ -179,16 +193,16 @@
       var focoNoParar = document.activeElement === el.labParar;
       el.labRodar.disabled = false; el.labParar.hidden = true;
       if (focoNoParar) focar(el.labRodar);
-      el.labRodar.querySelector('span').textContent = 'Rodar de novo';
+      el.labRodar.querySelector('span').textContent = T.denovo;
       if (r[0] === null || r[1] === null) return;
       el.labResumo.textContent = '';
-      [['Prompt solto: ', r[0]], [' de 6. Com contexto e regra: ', r[1]]].forEach(function (par) {
+      [[T.solto, r[0]], [T.regra, r[1]]].forEach(function (par) {
         var b = document.createElement('b'); b.textContent = par[1];
         el.labResumo.appendChild(document.createTextNode(par[0])); el.labResumo.appendChild(b);
       });
-      el.labResumo.appendChild(document.createTextNode(' de 6.'));
+      el.labResumo.appendChild(document.createTextNode(T.fim));
       el.labResumo.hidden = false;
-      el.labNota.textContent = 'Agora mexe no texto de uma resposta: os testes rodam de novo na hora.';
+      el.labNota.textContent = T.mexe;
     });
   }
 

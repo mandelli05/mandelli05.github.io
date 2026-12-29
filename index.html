@@ -4,11 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matheus Mandelli</title>
-<meta name="description" content="Matheus Mandelli, engenheiro de IA (AI Engineer). Crio agentes que trabalham todo dia em uma operação real: cadastram em cinco marketplaces, respondem clientes e operam dois ERPs. Python, LLMs, MCP, FastAPI e Docker.">
+<meta name="description" content="Matheus Mandelli, engenheiro de IA (AI Engineer) na EuroRevolution. Crio agentes para uma operação real de e-commerce: cadastram em cinco marketplaces, respondem clientes e operam dois ERPs. Python, LLMs, MCP, FastAPI e Docker.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080b">
 <!-- endereço do site hospedado, ícone da aba e prévia que aparece ao colar o link (WhatsApp, LinkedIn) -->
 <link rel="canonical" href="https://mandelli05.github.io/">
+<link rel="alternate" hreflang="pt-BR" href="https://mandelli05.github.io/">
+<link rel="alternate" hreflang="en" href="https://mandelli05.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://mandelli05.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -27,11 +30,12 @@
   "@type": "Person",
   "name": "Matheus Mandelli",
   "jobTitle": "Engenheiro de IA (AI Engineer)",
-  "description": "Cria agentes de IA que trabalham todo dia em uma operação real de e-commerce.",
+  "description": "Cria agentes de IA para a operação real de um e-commerce e projetos, sites e automações na EuroRevolution.",
+  "worksFor": [{ "@type": "Organization", "name": "EuroRevolution" }, { "@type": "Organization", "name": "Central de Aviamentos" }],
   "url": "https://mandelli05.github.io/",
   "image": "https://mandelli05.github.io/img/previa.jpg",
   "address": { "@type": "PostalAddress", "addressRegion": "ES", "addressCountry": "BR" },
-  "knowsAbout": ["Agentes de IA", "LLMs", "IA generativa", "Model Context Protocol (MCP)", "Engenharia de prompts", "Guardrails", "Python", "FastAPI", "Docker", "n8n", "Automação de processos"],
+  "knowsAbout": ["Agentes de IA", "Orquestração de agentes", "LLMs", "IA generativa", "Model Context Protocol (MCP)", "Engenharia de prompts", "Guardrails", "Python", "FastAPI", "Docker", "n8n", "Automação de processos"],
   "sameAs": ["https://www.linkedin.com/in/matheusmandelli", "https://github.com/mandelli05"]
 }
 </script>
@@ -41,6 +45,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/secoes.css">
 <link rel="stylesheet" href="css/portfolio.css">
+<link rel="stylesheet" href="css/projetos.css">
 <script>
 document.documentElement.className = 'js carregando';
 /* se os scripts do site não chegarem, a página aparece inteira e parada */
@@ -94,6 +99,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
     <a href="#sobre">Sobre</a>
     <i class="menu__marca" id="menu-marca" aria-hidden="true"></i>
   </nav>
+  <a class="idioma" href="en/" lang="en" hreflang="en" aria-label="English version">EN</a>
   <a class="botao botao--ouro botao--p topo__cta" href="#contato"><span>Falar comigo</span><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
   <button class="hamb" id="abrir-gaveta" type="button" aria-haspopup="dialog" aria-controls="gaveta" aria-label="Abrir menu"><i></i><i></i></button>
   <i class="topo__progresso" aria-hidden="true"><i id="progresso"></i></i>
@@ -113,6 +119,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
     <a href="#ferramentas">Stack</a>
     <a href="#sobre">Sobre</a>
     <a href="#contato">Contato</a>
+    <a class="gaveta__idioma" href="en/" lang="en" hreflang="en" data-fora>English</a>
   </nav>
 </dialog>
 
@@ -127,7 +134,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <span class="lin"><span>Onde tem rotina<span class="virg">,</span></span></span>
         <span class="lin"><span>eu coloco <em>agentes.</em></span></span>
       </h1>
-      <p class="heroi__sub" data-entra style="--i:3">Oi, eu sou o <strong>Matheus Mandelli</strong>, engenheiro de IA. Meus agentes trabalham todo dia na Central de Aviamentos: cadastram produto, respondem cliente e operam os ERPs. Cada um tem seu limite, e gente aprova o que importa.</p>
+      <p class="heroi__sub" data-entra style="--i:3">Oi, eu sou o <strong>Matheus Mandelli</strong>, engenheiro de IA na EuroRevolution. Na Central de Aviamentos, meus agentes cadastram produto, respondem cliente e operam os ERPs. Cada um tem seu limite, e gente aprova o que importa.</p>
 
       <label class="pergunta__rotulo" for="heroi-entrada" data-entra style="--i:4">Quer saber alguma coisa?</label>
       <form class="pergunta" id="heroi-form" data-entra style="--i:4" autocomplete="off">
@@ -192,7 +199,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
     <ul class="quadro quadro--seis" data-revelar="grupo">
       <li class="quadro__item" style="--i:0"><h3>Agentes de IA</h3><p>Recebem a tarefa, usam as ferramentas e entregam pronto: o anúncio cadastrado, a pergunta respondida, a nota conferida.</p></li>
       <li class="quadro__item" style="--i:1"><h3>Orquestração</h3><p>Um agente chama o outro. O de cadastro pede as fotos, a skill de imagens devolve as dez e o trabalho segue.</p></li>
-      <li class="quadro__item" style="--i:2"><h3>MCP e integrações</h3><p>Ligo a IA no que a empresa já usa. O Gmail, por exemplo, entra por MCP nas rotinas que acompanham as entregas.</p></li>
+      <li class="quadro__item" style="--i:2"><h3>MCP e integrações</h3><p>Ligo a IA no que a empresa já usa. O Gmail, por exemplo, entra por MCP pra mandar o alerta de entrega atrasada.</p></li>
       <li class="quadro__item" style="--i:3"><h3>Computer use</h3><p>Sistema antigo também entra. O agente abre a tela, lê, confere e clica, como uma pessoa faria.</p></li>
       <li class="quadro__item" style="--i:4"><h3>Guardrails</h3><p>Escrevo o que o agente pode fazer, o que ele precisa conferir e quando tem que parar e chamar alguém.</p></li>
       <li class="quadro__item" style="--i:5"><h3>Back-end em Python</h3><p>API com FastAPI, dados validados com Pydantic, banco com SQLAlchemy e tudo dentro do Docker.</p></li>
@@ -210,6 +217,48 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
       <h2 class="titulo" data-dividir>Coisas que eu <em>criei.</em></h2>
       <p class="lede" data-revelar>Quase tudo aqui nasceu de uma tarefa que alguém fazia na mão na Central de Aviamentos, a loja onde eu trabalho.</p>
     </div>
+
+    <!-- o vídeo só baixa quando chega na tela; o endereço dele fica em data-src -->
+    <article class="orq" id="orquestra" data-revelar>
+      <div class="orq__texto">
+        <p class="projeto__estado projeto__estado--aberto">no ar, com código aberto</p>
+        <h3>Orquestra de Agentes</h3>
+        <p>Os doze agentes que eu cuido, numa cena em 3D que você pode reger. Cada carretel é um agente. Cada fio é o trabalho dele andando.</p>
+        <p>Quando algo não bate, o fio dá um nó. Só aquele agente para, e a decisão vem pra uma pessoa. Os outros onze seguem.</p>
+        <dl class="tecnica">
+          <div><dt>guardrail</dt><dd>O que não tem volta só anda com o sim de uma pessoa.</dd></div>
+          <div><dt>stack</dt><dd><span>Three.js</span><span>WebGL</span><span>Shaders</span><span>Web Audio</span><span>JavaScript</span></dd></div>
+        </dl>
+        <p class="orq__acoes"><a class="botao botao--ouro" href="https://mandelli05.github.io/orquestra-de-agentes/" target="_blank" rel="noopener"><span>Abrir a orquestra</span><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a><a class="elo" href="https://github.com/mandelli05/orquestra-de-agentes" target="_blank" rel="noopener">Ver o código<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a></p>
+      </div>
+      <div class="orq__cena">
+        <video id="orq-video" muted loop playsinline preload="none" poster="img/orquestra.webp" data-src="img/orquestra.mp4" width="640" height="800" aria-label="Doze robôs em forma de carretel de linha trabalham num palco. Um deles para, o fio dá um nó e uma pessoa com uma agulha decide."></video>
+        <button class="orq__pausa" id="orq-pausa" type="button" aria-label="Tocar o vídeo" data-rotulos="Tocar o vídeo|Pausar o vídeo"><svg class="ic" aria-hidden="true"><use href="#i-tocar"/></svg></button>
+      </div>
+    </article>
+
+    <!-- a cena fica em js/escritorio.js; a ordem dos botões é a ordem das pessoas na sala -->
+    <article class="esc" id="escritorio" data-revelar>
+      <div class="esc__topo">
+        <div><p class="projeto__estado">rodando nesta página</p><h3>Escritório dos Agentes</h3></div>
+        <p>Sete desses agentes, agora numa sala. Cada pessoa é uma tarefa automática: senta, trabalha, levanta e leva o resultado. Escolha uma e acompanhe.</p>
+      </div>
+      <div class="esc__palco" id="esc-palco">
+        <img class="esc__foto" src="img/escritorio.webp" width="1200" height="769" alt="Sala de escritório em 3D com sete pessoas trabalhando, uma para cada agente da loja." loading="lazy" decoding="async">
+        <canvas class="esc__tela" id="esc-canvas" width="1280" height="820" aria-hidden="true"></canvas>
+      </div>
+      <div class="esc__fala"><p id="esc-agora">Sete agentes na mesma sala.</p><p class="esc__limite" id="esc-limite"></p></div>
+      <div class="esc__agentes" role="group" aria-label="Escolha um agente">
+        <button class="filtro esc__b" type="button" data-agente="0" data-limite="Pula grupos, reclamações e casos duvidosos." aria-pressed="false"><i style="background:#2A9D8F"></i>Atendente do WhatsApp</button>
+        <button class="filtro esc__b" type="button" data-agente="1" data-limite="Não cancela se passou de 24 h ou se a mercadoria já saiu." aria-pressed="false"><i style="background:#D64550"></i>Fiscal de notas</button>
+        <button class="filtro esc__b" type="button" data-agente="2" data-limite="Pula pedido finalizado, cancelado ou sem pagamento." aria-pressed="false"><i style="background:#5DA9E9"></i>Vigia de prazos</button>
+        <button class="filtro esc__b" type="button" data-agente="3" data-limite="Só lembra. Quem manda disparar sou eu." aria-pressed="false"><i style="background:#F28FAD"></i>Lembrete de carrinhos</button>
+        <button class="filtro esc__b" type="button" data-agente="4" data-limite="Usa uma lista fixa de e-mails." aria-pressed="false"><i style="background:#9D8DF1"></i>Reengajamento</button>
+        <button class="filtro esc__b" type="button" data-agente="5" data-limite="Nada vai pro ar sem aprovação de uma pessoa." aria-pressed="false"><i style="background:#E8B23A"></i>Cadastrador de anúncios</button>
+        <button class="filtro esc__b" type="button" data-agente="6" data-limite="Nunca passa contato de fora da plataforma." aria-pressed="false"><i style="background:#6BBF59"></i>Agente de SAC</button>
+      </div>
+      <p class="esc__nota">Cena ilustrativa: os passos são os de cada agente, os horários não.</p>
+    </article>
 
     <article class="caso" data-revelar>
       <div class="caso__texto">
@@ -261,11 +310,12 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
       </div>
     </article>
 
-    <ul class="obras" data-revelar="grupo">
+    <div class="grupo" data-revelar><h3>Agentes</h3><p>fazem a tarefa junto com a equipe</p></div>
+    <ul class="obras obras--fila" data-revelar="grupo" tabindex="0" aria-label="Agentes">
       <li class="projeto" style="--i:0">
         <div class="mini mini--erp" aria-hidden="true"><span><b>Tiny</b><i></i><i></i><i></i></span><em></em><span><b>Consinco</b><i></i><i></i><i></i></span></div>
         <p class="projeto__estado">em produção</p>
-        <h3>Notas fiscais em dois ERPs</h3>
+        <h4>Notas fiscais em dois ERPs</h4>
         <p>Duas vezes por dia, o agente procura as vendas canceladas no Tiny, abre o TOTVS Consinco e cancela a nota certa.</p>
         <dl class="tecnica">
           <div><dt>guardrail</dt><dd>Confere empresa, status, cliente, valor e prazo.</dd></div>
@@ -275,7 +325,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
       <li class="projeto" style="--i:1">
         <div class="mini mini--papo" aria-hidden="true"><span>Oi, serve pra crochê?</span><span>Serve sim! Quer ver as cores?</span></div>
         <p class="projeto__estado">em produção</p>
-        <h3>Atendimento em três canais</h3>
+        <h4>Atendimento em três canais</h4>
         <p>Lê as mensagens do WhatsApp, do Mercado Livre e da Shopee e responde dentro das regras de cada canal.</p>
         <dl class="tecnica">
           <div><dt>guardrail</dt><dd>No WhatsApp, reclamação e caso duvidoso vão pra equipe.</dd></div>
@@ -283,46 +333,122 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         </dl>
       </li>
       <li class="projeto" style="--i:2">
-        <div class="mini mini--rota" aria-hidden="true"><span>Gmail</span><i></i><span>MCP</span><i></i><b>alerta de prazo</b></div>
+        <div class="mini mini--rota" aria-hidden="true"><span>Tray</span><i></i><span>Gmail</span><i></i><b>alerta de prazo</b></div>
         <p class="projeto__estado">em produção</p>
-        <h3>Vigia de entregas</h3>
-        <p>Rotinas agendadas leem o Gmail, acompanham o prazo de cada entrega e mandam um alerta pra equipe agir.</p>
+        <h4>Vigia de entregas</h4>
+        <p>Abre os pedidos na Tray, compara a previsão com a data de hoje e manda por e-mail o que está atrasado ou quase. O cliente que ficou esperando recebe um pedido de desculpas.</p>
         <dl class="tecnica">
-          <div><dt>guardrail</dt><dd>O agente avisa. Quem resolve é a equipe.</dd></div>
+          <div><dt>guardrail</dt><dd>Pula pedido finalizado, cancelado ou sem pagamento.</dd></div>
           <div><dt>stack</dt><dd><span>MCP</span><span>Gmail</span><span>Rotina agendada</span></dd></div>
         </dl>
       </li>
       <li class="projeto" style="--i:0">
+        <div class="mini mini--nota" aria-hidden="true"><span>NF 1041<i>R$ 98,90</i><b></b></span><span>NF 1042<i>R$ 89,90</i><b></b></span></div>
+        <p class="projeto__estado projeto__estado--aberto">sob demanda</p>
+        <h4>Nota que saiu errada</h4>
+        <p>Valor ou quantidade errada trava o pedido no marketplace. O agente confere o cadastro do cliente, lança a venda de novo no Consinco e emite a nota certa.</p>
+        <dl class="tecnica">
+          <div><dt>guardrail</dt><dd>Só emite se o valor bater, centavo a centavo, com o pedido.</dd></div>
+          <div><dt>stack</dt><dd><span>Computer use</span><span>Skill própria</span></dd></div>
+        </dl>
+      </li>
+      <li class="projeto" style="--i:1">
+        <div class="mini mini--estoque" aria-hidden="true"><span><b>loja</b><i></i><i></i><i></i></span><em></em><span><b>depósito</b><i></i><i></i><i></i></span></div>
+        <p class="projeto__estado projeto__estado--aberto">sob demanda</p>
+        <h4>Estoque de volta pro depósito</h4>
+        <p>Cancelou a nota, o produto precisa voltar. O agente consulta o estoque, monta a transferência entre as lojas e fatura.</p>
+        <dl class="tecnica">
+          <div><dt>guardrail</dt><dd>Só mexe no que estava nas notas canceladas.</dd></div>
+          <div><dt>stack</dt><dd><span>Computer use</span><span>Skill própria</span></dd></div>
+        </dl>
+      </li>
+      <li class="projeto" style="--i:2">
+        <div class="mini mini--papo mini--cupom" aria-hidden="true"><span>Seu carrinho ficou guardado aqui</span><b>CUPOM</b></div>
+        <p class="projeto__estado">em produção</p>
+        <h4>Cliente que largou o carrinho</h4>
+        <p>Separa os carrinhos parados, começa pelos de maior valor e escreve a mensagem com cupom. Quem sumiu faz tempo recebe um e-mail com as ofertas.</p>
+        <dl class="tecnica">
+          <div><dt>guardrail</dt><dd>No WhatsApp, só dispara depois do meu “pode ir”.</dd></div>
+          <div><dt>stack</dt><dd><span>Claude</span><span>WhatsApp</span><span>Gmail</span></dd></div>
+        </dl>
+      </li>
+    </ul>
+
+    <div class="grupo" data-revelar><h3>Painéis e telas</h3><p>o que fica em volta dos agentes</p></div>
+    <ul class="obras obras--fila obras--quatro" data-revelar="grupo" tabindex="0" aria-label="Painéis e telas">
+      <li class="projeto" style="--i:0">
+        <div class="mini mini--barra" aria-hidden="true"><i>produto</i><i>taxas</i><i>imposto</i><i>sobra</i></div>
+        <p class="projeto__estado">em produção</p>
+        <h4>Painel de margem</h4>
+        <p>Vender muito e não saber quanto sobra é comum. O painel desconta custo, taxa e imposto de cada canal e mostra.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>Dashboard</span><span>Dados por canal</span></dd></div>
+        </dl>
+      </li>
+      <li class="projeto" style="--i:1">
+        <div class="mini mini--meses" aria-hidden="true"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:46%"></i><i style="--h:64%"></i><i style="--h:58%"></i><i style="--h:76%"></i><i style="--h:70%"></i><i style="--h:92%"></i></div>
+        <p class="projeto__estado">em produção</p>
+        <h4>Dashboard de vendas</h4>
+        <p>Junta a planilha de fechamento de cada mês e mostra, lado a lado, quanto vendeu cada marketplace e o site.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>Dashboard</span><span>Google Sheets</span><span>Excel</span></dd></div>
+        </dl>
+      </li>
+      <li class="projeto" style="--i:2">
+        <div class="mini mini--compra" aria-hidden="true"><span>Seus dados</span><span>Endereço e envio</span><span>Pagamento</span><b>Finalizar compra</b></div>
+        <p class="projeto__estado">feito pra loja</p>
+        <h4>Checkout em uma tela só</h4>
+        <p>Muito cliente da loja tem mais idade e travava pra fechar a compra. Cadastro, endereço, envio e pagamento ficaram no mesmo lugar.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>JavaScript</span><span>HTML e CSS</span><span>Tray</span></dd></div>
+        </dl>
+      </li>
+      <li class="projeto" style="--i:3">
+        <div class="mini mini--print" aria-hidden="true"><img src="img/radio.webp" width="640" height="376" alt="" loading="lazy" decoding="async"></div>
+        <p class="projeto__estado">feito pra loja</p>
+        <h4>Rádio da loja</h4>
+        <p>Toca música, solta vinheta e lê os anúncios por cima, com a música abaixando sozinha. Liga e desliga no horário da loja.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>JavaScript</span><span>Voz do navegador</span><span>HTML e CSS</span></dd></div>
+        </dl>
+      </li>
+    </ul>
+
+    <div class="grupo" data-revelar><h3>Código aberto</h3><p>pra ler, rodar e mexer</p></div>
+    <ul class="obras obras--fila" data-revelar="grupo" tabindex="0" aria-label="Código aberto">
+      <li class="projeto" style="--i:0">
         <div class="mini mini--api" aria-hidden="true"><span><b>POST</b>/tasks<i>201</i></span><span><b>GET</b>/tasks/7<i>200</i></span><span><b>PUT</b>/tasks/7<i>200</i></span><span><b>DELETE</b>/tasks/7<i>200</i></span></div>
         <p class="projeto__estado projeto__estado--aberto">código aberto</p>
-        <h3>API de tarefas</h3>
-        <p>CRUD completo em camadas, com injeção de dependência, validação dos dados e documentação no Swagger.</p>
+        <h4>API de tarefas</h4>
+        <p>CRUD completo em camadas, com injeção de dependência, validação dos dados, testes de ponta a ponta e documentação no Swagger.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>Pydantic</span><span>Docker</span></dd></div>
         </dl>
         <a class="elo projeto__elo" href="https://github.com/mandelli05/API-MANDELLI" target="_blank" rel="noopener">Ver o código<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
       <li class="projeto" style="--i:1">
+        <div class="mini mini--terminal" aria-hidden="true"><span>[1] Cadastrar dados</span><span>[2] Relatório de desempenho</span><span>[3] Atualizar dados</span><span>[4] Buscar pela meta</span><b>Escolha a opção: 2</b></div>
+        <p class="projeto__estado projeto__estado--aberto">código aberto</p>
+        <h4>Desempenho de filiais</h4>
+        <p>Projeto em equipe na FAESA. Guarda o faturamento e os clientes de cada filial por semana, monta o relatório e acha as semanas que passaram da meta.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>Python</span><span>Terminal</span></dd></div>
+        </dl>
+        <a class="elo projeto__elo" href="https://github.com/mandelli05/controle-desempenho-filiais" target="_blank" rel="noopener">Ver o código<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </li>
+      <li class="projeto" style="--i:2">
         <div class="mini mini--codigo" aria-hidden="true"><span><b>const</b> liberado = Object</span><span>  .values(conferencias)</span><span>  .every(Boolean);</span></div>
         <p class="projeto__estado projeto__estado--aberto">código aberto</p>
-        <h3>Este site</h3>
-        <p>Tem um agente decidindo, testes de prompt que rodam no navegador e fundo desenhado em WebGL. Tudo sem framework.</p>
+        <h4>Este site</h4>
+        <p>Tem um escritório em 3D, um agente decidindo e testes de prompt que rodam no navegador. Tudo sem framework.</p>
         <dl class="tecnica">
-          <div><dt>stack</dt><dd><span>JavaScript</span><span>WebGL</span><span>HTML e CSS</span></dd></div>
+          <div><dt>stack</dt><dd><span>JavaScript</span><span>Canvas</span><span>WebGL</span><span>HTML e CSS</span></dd></div>
         </dl>
         <a class="elo projeto__elo" href="https://github.com/mandelli05/mandelli05.github.io" target="_blank" rel="noopener">Ver o código<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
-      <li class="projeto" style="--i:2">
-        <div class="mini mini--barra" aria-hidden="true"><i>produto</i><i>taxas</i><i>imposto</i><i>sobra</i></div>
-        <p class="projeto__estado">em produção</p>
-        <h3>Painel de margem</h3>
-        <p>Vender muito e não saber quanto sobra é comum. O painel desconta custo, taxa e imposto de cada canal e mostra.</p>
-        <dl class="tecnica">
-          <div><dt>stack</dt><dd><span>Dashboard</span><span>Dados por canal</span></dd></div>
-        </dl>
-      </li>
     </ul>
-    <p class="tambem" data-revelar><span>também fiz</span>Checkout em uma tela só pra clientes mais velhos, recuperação de carrinho por WhatsApp e e-mail e a rádio interna da loja.</p>
+    <p class="tambem" data-revelar><span>EuroRevolution</span>Trabalho remoto. Automatizo aplicações com IA e crio projetos, sites e automações para empresas de fora do estado.</p>
+    <p class="tambem tambem--junto" data-revelar><span>também fiz</span>Skills que cortam vídeo, tiram o silêncio e montam a edição com FFmpeg. E, em equipe na FAESA, um bot no Discord pra locadora de equipamentos.</p>
   </div>
 </section>
 
@@ -444,7 +570,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
     <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">06</span>stack</p><i class="cab__fio" aria-hidden="true"></i></header>
     <h2 class="titulo" data-dividir>O que eu uso no <em>dia a dia.</em></h2>
     <ul class="linhas" data-revelar="grupo">
-      <li class="linha linha--ia" style="--i:0"><h3 class="linha__t">IA e agentes</h3><ul class="linha__itens"><li>Claude</li><li>Claude Code</li><li>ChatGPT</li><li>Codex</li><li>MCP</li><li>Computer use</li></ul></li>
+      <li class="linha linha--ia" style="--i:0"><h3 class="linha__t">IA e agentes</h3><ul class="linha__itens"><li>Claude</li><li>Claude Code</li><li>ChatGPT</li><li>Codex</li><li>MCP</li><li>Computer use</li><li>Skills de agente</li></ul></li>
       <li class="linha" style="--i:1"><h3 class="linha__t">Código</h3><ul class="linha__itens"><li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>Pydantic</li><li>JavaScript</li><li>HTML e CSS</li></ul></li>
       <li class="linha" style="--i:2"><h3 class="linha__t">Automação</h3><ul class="linha__itens"><li>n8n</li><li>Make</li><li>Zapier</li><li>Power Automate</li><li>Playwright</li></ul></li>
       <li class="linha" style="--i:3"><h3 class="linha__t">Infra</h3><ul class="linha__itens"><li>Docker</li><li>Docker Compose</li><li>Git</li><li>GitHub</li><li>Swagger</li></ul></li>
@@ -460,20 +586,26 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
     <header class="cab" data-revelar><p class="cab__rotulo"><span aria-hidden="true">07</span>sobre mim</p><i class="cab__fio" aria-hidden="true"></i></header>
     <div class="trajetoria__topo">
       <h2 class="titulo" data-dividir>Comecei separando <em>pedido.</em></h2>
-      <p class="lede" data-revelar>Entrei na Central de Aviamentos como auxiliar de expedição. Conheço a rotina porque já fiz a rotina. Hoje lidero o <span class="junto">e-commerce</span> da loja e crio os agentes que trabalham com a equipe.</p>
+      <p class="lede" data-revelar>Entrei na Central de Aviamentos como auxiliar de expedição. Conheço a rotina porque já fiz a rotina. Hoje lidero o <span class="junto">e-commerce</span> da loja, crio os agentes que trabalham com a equipe e sou engenheiro de IA na EuroRevolution.</p>
     </div>
-    <ol class="marcos marcos--dois" id="marcos" data-revelar="grupo">
+    <ol class="marcos marcos--tres" id="marcos" data-revelar="grupo">
       <li class="marco" style="--i:0">
         <p class="marco__data">antes</p>
         <h3 class="marco__t">Expedição</h3>
         <p class="marco__cargo">Auxiliar de Expedição</p>
-        <p class="marco__d">Separava e despachava os pedidos. Foi onde aprendi como a venda chega de verdade na casa do cliente.</p>
+        <p class="marco__d">Na Central de Aviamentos, separava e despachava os pedidos. Foi onde aprendi como a venda chega de verdade na casa do cliente.</p>
       </li>
       <li class="marco marco--agora" style="--i:1">
         <p class="marco__data"><b>hoje</b></p>
         <h3 class="marco__t">Agentes de IA</h3>
         <p class="marco__cargo">Analista de E-commerce e líder da operação</p>
-        <p class="marco__d">Cuido da operação junto com a equipe e construo os agentes que tiram o trabalho repetido da frente.</p>
+        <p class="marco__d">Na Central de Aviamentos, cuido da operação junto com a equipe e construo os agentes que tiram o trabalho repetido da frente.</p>
+      </li>
+      <li class="marco marco--agora" style="--i:2">
+        <p class="marco__data"><b>hoje</b></p>
+        <h3 class="marco__t">EuroRevolution</h3>
+        <p class="marco__cargo">Engenheiro de IA Pleno, remoto</p>
+        <p class="marco__d">Automatizo aplicações com IA e crio projetos, sites e automações para empresas de fora do estado.</p>
       </li>
     </ol>
     <p class="paralelo" data-revelar><span>por fora</span>Estudo Análise e Desenvolvimento de Sistemas na FAESA e já fiz projetos de loja virtual por conta própria.</p>
@@ -595,6 +727,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
 <script src="js/movimento.js" defer></script>
 <script src="js/agente.js" defer></script>
 <script src="js/simulador.js" defer></script>
+<script src="js/escritorio.js" defer></script>
 <!-- só desenha o código QR; carrega por último e sem segurar o resto da página -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js" async></script>
 </body>
