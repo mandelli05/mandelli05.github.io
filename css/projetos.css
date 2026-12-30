@@ -11,7 +11,6 @@
   transition: color .3s ease, border-color .3s ease, background-color .3s ease;
 }
 .idioma:hover { border-color: var(--ouro); background: rgba(244, 241, 234, .06); }
-.idioma__sigla { display: none; }
 .gaveta__nav .gaveta__idioma { margin-top: 14px; font: 500 17px/1 var(--f-mono); letter-spacing: .02em; color: var(--ouro); }
 /* onde o topo fica justo (computador estreito e celular), o botão encolhe um pouco */
 @media (min-width: 1021px) and (max-width: 1139px), (max-width: 430px) { .idioma { padding: 0 12px; font-size: 12.5px; letter-spacing: .02em; } }
@@ -21,9 +20,10 @@
 @media (max-width: 1020px) { .topo { gap: 12px; } }
 /* celular estreito: o nome ao lado do selo aperta um pouco para o nome da língua caber inteiro */
 @media (max-width: 389px) { .marca { gap: 8px; } .marca__nome { font-size: 14px; } .idioma { padding: 0 11px; } }
-/* onde nem assim cabe, fica a sigla. "Português" vira sigla antes de "English" porque é mais comprido */
-@media (max-width: 374px) { html[lang="en"] .idioma__nome { display: none; } html[lang="en"] .idioma__sigla { display: inline; } }
-@media (max-width: 359px) { .idioma__nome { display: none; } .idioma__sigla { display: inline; } }
+/* onde nem assim cabe, fica a sigla, que vem do atributo data-sigla: assim o texto do link é só o nome
+   da língua. "Português" vira sigla antes de "English" porque é mais comprido */
+@media (max-width: 374px) { html[lang="en"] .idioma__nome { display: none; } html[lang="en"] .idioma::after { content: attr(data-sigla); } }
+@media (max-width: 359px) { .idioma__nome { display: none; } .idioma::after { content: attr(data-sigla); } }
 @media (max-width: 319px) { .marca__nome { display: none; } }
 
 /* Trocar de língua carrega a outra página, mas tem que parecer um botão. Quem chega pela troca não vê a
