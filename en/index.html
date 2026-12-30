@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Matheus Mandelli</title>
-<meta name="description" content="Matheus Mandelli, AI Engineer at EuroRevolution. I build agents for a real e-commerce operation: they publish on five marketplaces, reply to customers and run two ERPs. Python, LLMs, MCP, FastAPI and Docker.">
+<meta name="description" content="Matheus Mandelli, AI Engineer. I build agents for a real e-commerce operation: they publish on five marketplaces, reply to customers and run two ERPs. Python, LLMs, MCP, FastAPI and Docker.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#07080b">
 <!-- site address, tab icon and link preview -->
@@ -19,7 +19,7 @@
 <meta property="og:title" content="Matheus Mandelli">
 <meta property="og:description" content="AI Engineer. I build agents for a real operation. See the projects and an agent deciding live.">
 <meta property="og:url" content="https://mandelli05.github.io/en/">
-<meta property="og:image" content="https://mandelli05.github.io/img/previa.jpg?v=2">
+<meta property="og:image" content="https://mandelli05.github.io/img/previa.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Matheus Mandelli, AI Engineer, next to a line in Portuguese: where there is routine, I put agents.">
@@ -50,6 +50,15 @@
 document.documentElement.className = 'js carregando';
 /* if the scripts never arrive, the page shows up whole and still */
 setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.documentElement.classList.remove('js', 'carregando'); }, 7000);
+/* someone who just switched language arrives without the opening, at the spot of the page they were at */
+(function () {
+  try {
+    var recado = sessionStorage.getItem('mm-troca'), t;
+    sessionStorage.removeItem('mm-troca');
+    t = JSON.parse(recado || 'null');
+    if (t && Date.now() - t.quando < 20000) { window.MM = { troca: t }; document.documentElement.classList.add('troca'); }
+  } catch (e) { /* without the note, the page opens as usual */ }
+})();
 </script>
 </head>
 <body>
@@ -99,7 +108,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
     <a href="#sobre">About</a>
     <i class="menu__marca" id="menu-marca" aria-hidden="true"></i>
   </nav>
-  <a class="idioma" href="../" lang="pt-BR" hreflang="pt-BR" aria-label="Versão em português">PT</a>
+  <a class="idioma" href="../" lang="pt-BR" hreflang="pt-BR" aria-label="Versão em português"><span class="idioma__nome">Português</span><span class="idioma__sigla" aria-hidden="true">PT</span></a>
   <a class="botao botao--ouro botao--p topo__cta" href="#contato"><span>Get in touch</span><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
   <button class="hamb" id="abrir-gaveta" type="button" aria-haspopup="dialog" aria-controls="gaveta" aria-label="Open menu"><i></i><i></i></button>
   <i class="topo__progresso" aria-hidden="true"><i id="progresso"></i></i>
@@ -133,7 +142,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <span class="lin"><span>If it’s routine<span class="virg">,</span></span></span>
         <span class="lin"><span>it’s for <em>agents.</em></span></span>
       </h1>
-      <p class="heroi__sub" data-entra style="--i:3">Hi, I am <strong>Matheus Mandelli</strong>, AI Engineer at EuroRevolution. At Central de Aviamentos, a Brazilian haberdashery, my agents publish products, reply to customers and run the ERPs. Each one has its limits, and people approve what matters.</p>
+      <p class="heroi__sub" data-entra style="--i:3">Hi, I am <strong>Matheus Mandelli</strong>, AI Engineer. At Central de Aviamentos, a Brazilian haberdashery, my agents publish products, reply to customers and run the ERPs. Each one has its limits, and people approve what matters.</p>
 
       <label class="pergunta__rotulo" for="heroi-entrada" data-entra style="--i:4">Anything you want to know?</label>
       <form class="pergunta" id="heroi-form" data-entra style="--i:4" autocomplete="off">
