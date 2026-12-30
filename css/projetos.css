@@ -2,12 +2,36 @@
 
 /* ---------- troca de língua ---------- */
 
+/* O site abre sempre em português. O botão do topo leva o nome da outra língua por extenso, para quem
+   não lê português achar o inglês sem procurar; em tela muito estreita sobra só a sigla. */
 .idioma {
-  display: grid; place-items: center; min-width: 44px; height: 44px; margin-left: auto; border-radius: 999px;
-  font: 500 13px/1 var(--f-mono); letter-spacing: .04em; color: var(--texto-2); text-decoration: none; transition: color .3s ease, background-color .3s ease;
+  flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; height: 44px; margin-left: auto; padding: 0 16px;
+  border: 1px solid var(--linha-forte); border-radius: 999px;
+  font: 500 13px/1 var(--f-mono); letter-spacing: .04em; color: var(--texto); text-decoration: none; white-space: nowrap;
+  transition: color .3s ease, border-color .3s ease, background-color .3s ease;
 }
-.idioma:hover { color: var(--texto); background: rgba(244, 241, 234, .08); }
+.idioma:hover { border-color: var(--ouro); background: rgba(244, 241, 234, .06); }
+.idioma__sigla { display: none; }
 .gaveta__nav .gaveta__idioma { margin-top: 14px; font: 500 17px/1 var(--f-mono); letter-spacing: .02em; color: var(--ouro); }
+/* onde o topo fica justo (computador estreito e celular), o botão encolhe um pouco */
+@media (min-width: 1021px) and (max-width: 1139px), (max-width: 430px) { .idioma { padding: 0 12px; font-size: 12.5px; letter-spacing: .02em; } }
+/* no computador mais estreito, os links do menu chegam mais perto um do outro para nenhum quebrar em duas linhas */
+@media (min-width: 1021px) and (max-width: 1059px) { .menu a { padding: 0 8px; } }
+/* sem o menu no topo, o botão fica ao lado do botão do menu */
+@media (max-width: 1020px) { .topo { gap: 12px; } }
+/* celular estreito: o nome ao lado do selo aperta um pouco para o nome da língua caber inteiro */
+@media (max-width: 389px) { .marca { gap: 8px; } .marca__nome { font-size: 14px; } .idioma { padding: 0 11px; } }
+/* onde nem assim cabe, fica a sigla. "Português" vira sigla antes de "English" porque é mais comprido */
+@media (max-width: 374px) { html[lang="en"] .idioma__nome { display: none; } html[lang="en"] .idioma__sigla { display: inline; } }
+@media (max-width: 359px) { .idioma__nome { display: none; } .idioma__sigla { display: inline; } }
+@media (max-width: 319px) { .marca__nome { display: none; } }
+
+/* Trocar de língua carrega a outra página, mas tem que parecer um botão. Quem chega pela troca não vê a
+   abertura de novo: o topo já está no lugar e o resto aparece quando a página volta ao ponto em que a
+   pessoa estava (movimento.js, chegada). */
+.js.troca .abertura { display: none; }
+.js.carregando.troca .topo { opacity: 1; transform: none; }
+.troca.carregando main, .troca.carregando main ~ .faixa, .troca.carregando .rodape { visibility: hidden; }
 
 /* ---------- orquestra ---------- */
 

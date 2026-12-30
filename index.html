@@ -50,6 +50,15 @@
 document.documentElement.className = 'js carregando';
 /* se os scripts do site não chegarem, a página aparece inteira e parada */
 setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.documentElement.classList.remove('js', 'carregando'); }, 7000);
+/* quem acabou de trocar de língua chega sem a abertura, no ponto da página em que estava */
+(function () {
+  try {
+    var recado = sessionStorage.getItem('mm-troca'), t;
+    sessionStorage.removeItem('mm-troca');
+    t = JSON.parse(recado || 'null');
+    if (t && Date.now() - t.quando < 20000) { window.MM = { troca: t }; document.documentElement.classList.add('troca'); }
+  } catch (e) { /* sem o recado, a página abre como sempre */ }
+})();
 </script>
 </head>
 <body>
@@ -99,7 +108,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
     <a href="#sobre">Sobre</a>
     <i class="menu__marca" id="menu-marca" aria-hidden="true"></i>
   </nav>
-  <a class="idioma" href="en/" lang="en" hreflang="en" aria-label="English version">EN</a>
+  <a class="idioma" href="en/" lang="en" hreflang="en" aria-label="English version"><span class="idioma__nome">English</span><span class="idioma__sigla" aria-hidden="true">EN</span></a>
   <a class="botao botao--ouro botao--p topo__cta" href="#contato"><span>Falar comigo</span><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
   <button class="hamb" id="abrir-gaveta" type="button" aria-haspopup="dialog" aria-controls="gaveta" aria-label="Abrir menu"><i></i><i></i></button>
   <i class="topo__progresso" aria-hidden="true"><i id="progresso"></i></i>

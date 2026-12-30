@@ -1,7 +1,7 @@
 /* Portfólio Matheus Mandelli · movimento e navegação
    Abertura, entrada dos elementos na rolagem, títulos fatiados, contadores, faixa,
    topo, barra fixa, cursor, botões magnéticos, cartões que inclinam, filtros dos cursos,
-   copiar contato, menu do celular, pausa das animações e código QR.
+   copiar contato, menu do celular, troca de língua, pausa das animações e código QR.
    As animações entram sempre, em computador e celular. Quem precisar pausa no topo,
    no menu do celular ou no rodapé; pausado, tudo o que é novo aparece na hora, sem movimento. */
 (function () {
@@ -102,6 +102,8 @@
   /* ---------- abertura ---------- */
 
   function abertura() {
+    /* quem acabou de trocar de língua entra direto, sem contagem */
+    if (MM.troca) { chegada(MM.troca); return; }
     var num = $('#abertura-num'), fio = $('#abertura-fio'), itens = $$('#abertura-log li');
     var inicio = Date.now(), dur = 1500, contou = false, fontes = false, entrou = false;
 
@@ -356,6 +358,93 @@
     });
   }
 
+  /* ---------- troca de língua ---------- */
+
+  /* O site abre sempre em português e a outra língua é outra página (en/). Para a troca parecer um
+     botão, e não uma visita nova, o clique deixa um recado para a página de destino: em que seção a
+     pessoa estava e em que altura dela. O <head> da página de destino lê o recado; ela então pula a
+     abertura e entra direto naquele ponto. O recado vale só para aquele clique. */
+
+  function alturaDoTopo() { var t = $('#topo'); return t ? t.offsetHeight : 64; }
+  /* posição na página pelo desenho da página, sem contar o deslocamento de quem está entrando em cena */
+  function topoDe(el) { var y = 0; while (el) { y += el.offsetTop; el = el.offsetParent; } return y; }
+
+  function ondeEstou() {
+    var recado = { quando: Date.now(), secao: null, parte: 0 };
+    var rolado = window.scrollY || 0;
+    if (rolado < 8) return recado;
+    var linha = rolado + alturaDoTopo();
+    /* vale a última seção que começa acima da linha logo abaixo do topo */
+    $$('main > section[id]').forEach(function (s) {
+      var y = topoDe(s);
+      if (y <= linha) { recado.secao = s.id; recado.parte = (linha - y) / Math.max(1, s.offsetHeight); }
+    });
+    return recado;
+  }
+
+  function lingua() {
+    var adiantou = false;
+    $$('a.idioma, a.gaveta__idioma').forEach(function (a) {
+      /* a pessoa apontou para o botão: o navegador já vai buscando a outra página */
+      function adiantar() {
+        if (adiantou) return;
+        adiantou = true;
+        var l = document.createElement('link');
+        l.rel = 'prefetch'; l.href = a.href;
+        document.head.appendChild(l);
+      }
+      a.addEventListener('pointerenter', adiantar);
+      a.addEventListener('focus', adiantar);
+      a.addEventListener('click', function (e) {
+        /* abrir em outra aba ou janela é visita nova: sem recado */
+        if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        var recado = ondeEstou();
+        /* clique sem mouse nem dedo: a pessoa está no teclado */
+        recado.teclado = e.detail === 0;
+        try { sessionStorage.setItem('mm-troca', JSON.stringify(recado)); } catch (er) { /* sem o recado, a outra página abre do começo */ }
+      });
+    });
+  }
+
+  function chegada(recado) {
+    var mexeu = false, entrou = false, deixei = null;
+    var a = $('#abertura'); if (a) a.style.display = 'none';
+    /* a pessoa encostou na página: daí em diante quem manda na rolagem é ela */
+    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (ev) {
+      window.addEventListener(ev, function () { mexeu = true; }, { passive: true });
+    });
+    /* leva a página ao ponto do recado. As seções mudam de altura enquanto as fontes e as imagens
+       chegam, então a conta é refeita algumas vezes. Para de vez se a página não estiver mais onde
+       foi deixada: ou a pessoa rolou, ou o navegador já segurou o trecho no lugar */
+    function ir() {
+      var s = recado.secao ? document.getElementById(String(recado.secao)) : null;
+      if (mexeu || !s) return;
+      if (deixei !== null && Math.abs((window.scrollY || 0) - deixei) > 2) { mexeu = true; return; }
+      var y = topoDe(s) + (Number(recado.parte) || 0) * s.offsetHeight - alturaDoTopo();
+      raiz.style.scrollBehavior = 'auto';
+      window.scrollTo(0, Math.max(0, Math.round(y)));
+      raiz.style.scrollBehavior = '';
+      deixei = window.scrollY || 0;
+    }
+    function entrar() {
+      if (entrou) return;
+      entrou = true;
+      ir();
+      raiz.classList.remove('carregando'); raiz.classList.add('pronto');
+      if (MM.fx && MM.fx.revelarRetrato) MM.fx.revelarRetrato();
+      MM.emit('pronto');
+      /* quem trocou pelo teclado continua com o foco no botão da língua, e o próximo Tab segue dali */
+      var botao = recado.teclado ? $('a.idioma') : null;
+      if (botao) botao.focus({ preventScroll: true });
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(ir, ir);
+      window.addEventListener('load', ir);
+      setTimeout(ir, 500); setTimeout(ir, 1400);
+    }
+    /* as seções só têm a altura certa depois que os outros scripts montam a página */
+    document.addEventListener('DOMContentLoaded', entrar);
+    setTimeout(entrar, 1500);
+  }
+
   /* ---------- pausar animações (botão no topo, no menu do celular e no rodapé) ---------- */
 
   function pausa() {
@@ -485,6 +574,7 @@
     cursos();
     copiar();
     gaveta();
+    lingua();
     pausa();
     dormir();
     filme();
