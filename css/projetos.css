@@ -108,6 +108,10 @@
 .mini--meses i:last-child { background: linear-gradient(var(--ouro-claro), var(--ouro)); }
 
 .obras--quatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+/* cartões enxutos: uma frase só no texto e o desenho de cima mais baixo. Em tela estreita, a linha do terminal que quebrar faz o desenho crescer em vez de vazar */
+.obras--enxuta .mini { height: auto; min-height: 156px; }
+/* o elo no fim da faixa "também fiz" fica numa linha só, ao lado do texto */
+.tambem .elo { flex: none; }
 .mini--terminal { flex-direction: column; align-items: flex-start; justify-content: center; gap: 7px; padding-inline: 22px; font: 500 13px/1.3 var(--f-mono); color: var(--texto-2); }
 .mini--terminal b { margin-top: 6px; font-weight: 500; color: var(--ouro-claro); }
 .mini--terminal b::after { content: ""; display: inline-block; width: 8px; height: 15px; margin-left: 5px; vertical-align: -2px; background: var(--ouro); }
