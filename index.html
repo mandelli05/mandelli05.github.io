@@ -311,12 +311,12 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
     </article>
 
     <div class="grupo" data-revelar><h3>Agentes</h3><p>fazem a tarefa junto com a equipe</p></div>
-    <ul class="obras obras--fila" data-revelar="grupo" tabindex="0" aria-label="Agentes">
+    <ul class="obras obras--fila obras--enxuta" data-revelar="grupo" tabindex="0" aria-label="Agentes">
       <li class="projeto" style="--i:0">
         <div class="mini mini--erp" aria-hidden="true"><span><b>Tiny</b><i></i><i></i><i></i></span><em></em><span><b>Consinco</b><i></i><i></i><i></i></span></div>
         <p class="projeto__estado">em produção</p>
         <h4>Notas fiscais em dois ERPs</h4>
-        <p>Duas vezes por dia, o agente procura as vendas canceladas no Tiny, abre o TOTVS Consinco e cancela a nota certa.</p>
+        <p>Duas vezes por dia, acha a venda cancelada no Tiny e cancela a nota certa no Consinco.</p>
         <dl class="tecnica">
           <div><dt>guardrail</dt><dd>Confere empresa, status, cliente, valor e prazo.</dd></div>
           <div><dt>stack</dt><dd><span>Computer use</span><span>Rotina agendada</span></dd></div>
@@ -326,7 +326,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <div class="mini mini--papo" aria-hidden="true"><span>Oi, serve pra crochê?</span><span>Serve sim! Quer ver as cores?</span></div>
         <p class="projeto__estado">em produção</p>
         <h4>Atendimento em três canais</h4>
-        <p>Lê as mensagens do WhatsApp, do Mercado Livre e da Shopee e responde dentro das regras de cada canal.</p>
+        <p>Lê o WhatsApp, o Mercado Livre e a Shopee e responde dentro das regras de cada canal.</p>
         <dl class="tecnica">
           <div><dt>guardrail</dt><dd>No WhatsApp, reclamação e caso duvidoso vão pra equipe.</dd></div>
           <div><dt>stack</dt><dd><span>Claude</span><span>Regras por canal</span></dd></div>
@@ -336,7 +336,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <div class="mini mini--rota" aria-hidden="true"><span>Tray</span><i></i><span>Gmail</span><i></i><b>alerta de prazo</b></div>
         <p class="projeto__estado">em produção</p>
         <h4>Vigia de entregas</h4>
-        <p>Abre os pedidos na Tray, compara a previsão com a data de hoje e manda por e-mail o que está atrasado ou quase. O cliente que ficou esperando recebe um pedido de desculpas.</p>
+        <p>Compara a previsão de cada pedido da Tray com a data de hoje e avisa por e-mail o que atrasou.</p>
         <dl class="tecnica">
           <div><dt>guardrail</dt><dd>Pula pedido finalizado, cancelado ou sem pagamento.</dd></div>
           <div><dt>stack</dt><dd><span>MCP</span><span>Gmail</span><span>Rotina agendada</span></dd></div>
@@ -346,7 +346,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <div class="mini mini--nota" aria-hidden="true"><span>NF 1041<i>R$ 98,90</i><b></b></span><span>NF 1042<i>R$ 89,90</i><b></b></span></div>
         <p class="projeto__estado projeto__estado--aberto">sob demanda</p>
         <h4>Nota que saiu errada</h4>
-        <p>Valor ou quantidade errada trava o pedido no marketplace. O agente confere o cadastro do cliente, lança a venda de novo no Consinco e emite a nota certa.</p>
+        <p>Nota com valor errado trava o pedido. O agente lança a venda de novo no Consinco e emite a certa.</p>
         <dl class="tecnica">
           <div><dt>guardrail</dt><dd>Só emite se o valor bater, centavo a centavo, com o pedido.</dd></div>
           <div><dt>stack</dt><dd><span>Computer use</span><span>Skill própria</span></dd></div>
@@ -356,7 +356,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <div class="mini mini--estoque" aria-hidden="true"><span><b>loja</b><i></i><i></i><i></i></span><em></em><span><b>depósito</b><i></i><i></i><i></i></span></div>
         <p class="projeto__estado projeto__estado--aberto">sob demanda</p>
         <h4>Estoque de volta pro depósito</h4>
-        <p>Cancelou a nota, o produto precisa voltar. O agente consulta o estoque, monta a transferência entre as lojas e fatura.</p>
+        <p>Cancelou a nota, o produto volta: o agente monta a transferência entre as lojas e fatura.</p>
         <dl class="tecnica">
           <div><dt>guardrail</dt><dd>Só mexe no que estava nas notas canceladas.</dd></div>
           <div><dt>stack</dt><dd><span>Computer use</span><span>Skill própria</span></dd></div>
@@ -366,7 +366,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <div class="mini mini--papo mini--cupom" aria-hidden="true"><span>Seu carrinho ficou guardado aqui</span><b>CUPOM</b></div>
         <p class="projeto__estado">em produção</p>
         <h4>Cliente que largou o carrinho</h4>
-        <p>Separa os carrinhos parados, começa pelos de maior valor e escreve a mensagem com cupom. Quem sumiu faz tempo recebe um e-mail com as ofertas.</p>
+        <p>Separa os carrinhos parados, começa pelos de maior valor e escreve a mensagem com cupom.</p>
         <dl class="tecnica">
           <div><dt>guardrail</dt><dd>No WhatsApp, só dispara depois do meu “pode ir”.</dd></div>
           <div><dt>stack</dt><dd><span>Claude</span><span>WhatsApp</span><span>Gmail</span></dd></div>
@@ -380,7 +380,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <div class="mini mini--barra" aria-hidden="true"><i>produto</i><i>taxas</i><i>imposto</i><i>sobra</i></div>
         <p class="projeto__estado">em produção</p>
         <h4>Painel de margem</h4>
-        <p>Vender muito e não saber quanto sobra é comum. O painel desconta custo, taxa e imposto de cada canal e mostra.</p>
+        <p>Desconta custo, taxa e imposto de cada canal e mostra quanto sobra.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>Dashboard</span><span>Dados por canal</span></dd></div>
         </dl>
@@ -389,7 +389,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <div class="mini mini--meses" aria-hidden="true"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:46%"></i><i style="--h:64%"></i><i style="--h:58%"></i><i style="--h:76%"></i><i style="--h:70%"></i><i style="--h:92%"></i></div>
         <p class="projeto__estado">em produção</p>
         <h4>Dashboard de vendas</h4>
-        <p>Junta a planilha de fechamento de cada mês e mostra, lado a lado, quanto vendeu cada marketplace e o site.</p>
+        <p>Mostra, lado a lado, quanto vendeu cada marketplace e o site, mês a mês.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>Dashboard</span><span>Google Sheets</span><span>Excel</span></dd></div>
         </dl>
@@ -398,7 +398,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <div class="mini mini--compra" aria-hidden="true"><span>Seus dados</span><span>Endereço e envio</span><span>Pagamento</span><b>Finalizar compra</b></div>
         <p class="projeto__estado">feito pra loja</p>
         <h4>Checkout em uma tela só</h4>
-        <p>Muito cliente da loja tem mais idade e travava pra fechar a compra. Cadastro, endereço, envio e pagamento ficaram no mesmo lugar.</p>
+        <p>Cadastro, endereço, envio e pagamento no mesmo lugar, pra quem travava na hora de fechar.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>JavaScript</span><span>HTML e CSS</span><span>Tray</span></dd></div>
         </dl>
@@ -407,7 +407,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <div class="mini mini--print" aria-hidden="true"><img src="img/radio.webp" width="640" height="376" alt="" loading="lazy" decoding="async"></div>
         <p class="projeto__estado">feito pra loja</p>
         <h4>Rádio da loja</h4>
-        <p>Toca música, solta vinheta e lê os anúncios por cima, com a música abaixando sozinha. Liga e desliga no horário da loja.</p>
+        <p>Toca música, solta vinheta e lê os anúncios, no horário da loja.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>JavaScript</span><span>Voz do navegador</span><span>HTML e CSS</span></dd></div>
         </dl>
@@ -429,90 +429,100 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <p class="orq__acoes"><a class="botao" href="https://mandelli05.github.io/machadinho/" target="_blank" rel="noopener"><span>Ver ele escrevendo</span><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a><a class="elo" href="https://github.com/mandelli05/machadinho" target="_blank" rel="noopener">Ver o código<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a></p>
       </div>
     </article>
-    <ul class="obras obras--fila" data-revelar="grupo" tabindex="0" aria-label="Código aberto">
+    <ul class="obras obras--fila obras--enxuta" data-revelar="grupo" tabindex="0" aria-label="Código aberto">
       <li class="projeto" style="--i:0">
+        <div class="mini mini--terminal" aria-hidden="true"><span>“sim, mas aceita cartão?”</span><span>não é sim: ela lê de novo</span><span>“sim”: marcado na agenda</span><b>sim falso na prova: 0 de 82</b></div>
+        <p class="projeto__estado projeto__estado--aberto">no ar, com código aberto</p>
+        <h4>Secretária eletrônica</h4>
+        <p>Agente de voz pra telefone que marca horário. Só grava depois de ler de volta e ouvir um sim.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>Python</span><span>FastAPI</span><span>WebSocket</span></dd></div>
+        </dl>
+        <a class="elo projeto__elo" href="https://mandelli05.github.io/secretaria-eletronica/" target="_blank" rel="noopener">Ligar pelo navegador<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </li>
+      <li class="projeto" style="--i:1">
+        <div class="mini mini--terminal" aria-hidden="true"><span>vendedor: “faço por R$ 9,90”</span><span>trava: fala barrada</span><span>total do caixa: R$ 84,80</span><b>fechou sem sim: 0 de 91</b></div>
+        <p class="projeto__estado projeto__estado--aberto">no ar, com código aberto</p>
+        <h4>Pode embrulhar</h4>
+        <p>A compra inteira acontece na conversa. O vendedor pode ser uma IA; preço e total só saem do caixa.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>Python</span><span>Tool use</span><span>ACP</span></dd></div>
+        </dl>
+        <a class="elo projeto__elo" href="https://mandelli05.github.io/pode-embrulhar/" target="_blank" rel="noopener">Comprar de mentira<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </li>
+      <li class="projeto" style="--i:2">
         <div class="mini mini--terminal" aria-hidden="true"><span>mudar_preco(barbante)</span><span>antes R$ 19,90, depois R$ 17,90</span><span>limite da loja: dentro</span><b>Autoriza? sim</b></div>
         <p class="projeto__estado projeto__estado--aberto">no ar, com código aberto</p>
         <h4>mcp-tray</h4>
-        <p>Servidor MCP que liga a IA numa loja da Tray. Ela consulta à vontade. Para mudar preço, estoque ou pedido, passa pelo limite da loja, pelo sim de uma pessoa e por uma conferência.</p>
+        <p>Servidor MCP que liga a IA numa loja da Tray. Consultar é livre; mudar preço pede o sim de uma pessoa.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>Python</span><span>MCP</span><span>Pydantic</span></dd></div>
         </dl>
         <a class="elo projeto__elo" href="https://mandelli05.github.io/mcp-tray/" target="_blank" rel="noopener">Testar com a loja de mentira<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
-      <li class="projeto" style="--i:1">
+      <li class="projeto" style="--i:3">
         <div class="mini mini--terminal" aria-hidden="true"><span>tentativa 1: 1.368 passos</span><span>tentativa 366: 40 passos</span><span>menor caminho possível: 40</span><b>prova: 300 de 300</b></div>
         <p class="projeto__estado projeto__estado--aberto">no ar, com código aberto</p>
         <h4>Estoquista</h4>
-        <p>Um robô que aprende a separar pedido errando. Ninguém ensina o caminho: cada passo custa um ponto e ele descobre sozinho o menor trajeto, na frente de quem abre a página.</p>
+        <p>Um robô que aprende a separar pedido errando, até achar sozinho o menor caminho.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>JavaScript</span><span>Aprendizado por reforço</span><span>Q-learning</span></dd></div>
         </dl>
         <a class="elo projeto__elo" href="https://mandelli05.github.io/estoquista/" target="_blank" rel="noopener">Soltar o robô<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
-      <li class="projeto" style="--i:2">
+      <li class="projeto" style="--i:4">
         <div class="mini mini--terminal" aria-hidden="true"><span>registro 8: mudar_preco</span><span>selo 5061be26, preso no 7</span><span>e-mail da cliente: «e-mail»</span><b>29 de 29 conferem</b></div>
         <p class="projeto__estado projeto__estado--aberto">no ar, com código aberto</p>
         <h4>Caixa-preta</h4>
-        <p>A caixa-preta dos agentes de IA. Fica entre a IA e o servidor MCP, grava cada chamada, prende um registro no outro e esconde senha, CPF e e-mail. Se alguém mexer na gravação, aparece.</p>
+        <p>Grava cada chamada da IA ao servidor MCP e esconde senha, CPF e e-mail. Mexeu na gravação, aparece.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>Python</span><span>MCP</span><span>SHA-256</span></dd></div>
         </dl>
         <a class="elo projeto__elo" href="https://mandelli05.github.io/caixa-preta/" target="_blank" rel="noopener">Rever uma sessão gravada<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
-      <li class="projeto" style="--i:3">
+      <li class="projeto" style="--i:5">
         <div class="mini mini--terminal" aria-hidden="true"><span>“duas linhas brancas”</span><span>anota 2 linhas de costura brancas</span><span>prova: 83 de 106 falas</span><b>palavras-chave: 52 de 106</b></div>
         <p class="projeto__estado projeto__estado--aberto">no ar, com código aberto</p>
         <h4>Fala que eu anoto</h4>
-        <p>A pessoa fala o pedido como no balcão e a página anota num talão. Quem entende a fala é um modelo de 0,9 MB, treinado do zero, que roda no celular. Feito para quem trava no checkout.</p>
+        <p>A pessoa fala o pedido como no balcão e a página anota. Quem entende é um modelo de 0,9 MB, treinado do zero.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>JAX</span><span>Transformer</span><span>JavaScript</span></dd></div>
         </dl>
         <a class="elo projeto__elo" href="https://mandelli05.github.io/fala-que-eu-anoto/" target="_blank" rel="noopener">Falar um pedido<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
-      <li class="projeto" style="--i:4">
+      <li class="projeto" style="--i:6">
         <div class="mini mini--terminal" aria-hidden="true"><span>passo 1 de 8: pano em aberto</span><span>passo 8 de 8: letra pronta</span><span>240 mil parâmetros, 0,3 MB</span><b>juiz leu 98,4%</b></div>
         <p class="projeto__estado projeto__estado--aberto">no ar, com código aberto</p>
         <h4>Abecedário</h4>
-        <p>Uma IA que inventa alfabetos de ponto cruz. Você escreve um nome e ela borda ponto por ponto, em letras que desenha na hora. É um modelo de difusão treinado do zero em 31 minutos.</p>
+        <p>Você escreve um nome e a IA borda em ponto cruz, com letras que ela desenha na hora.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>JAX</span><span>Difusão</span><span>JavaScript</span></dd></div>
         </dl>
         <a class="elo projeto__elo" href="https://mandelli05.github.io/abecedario/" target="_blank" rel="noopener">Bordar um nome<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
-      <li class="projeto" style="--i:5">
+      <li class="projeto" style="--i:7">
         <div class="mini mini--api" aria-hidden="true"><span><b>POST</b>/tasks<i>201</i></span><span><b>GET</b>/tasks/7<i>200</i></span><span><b>PUT</b>/tasks/7<i>200</i></span><span><b>DELETE</b>/tasks/7<i>200</i></span></div>
         <p class="projeto__estado projeto__estado--aberto">código aberto</p>
         <h4>API de tarefas</h4>
-        <p>CRUD completo em camadas, com injeção de dependência, validação dos dados, testes de ponta a ponta e documentação no Swagger.</p>
+        <p>CRUD em camadas, com validação dos dados, testes de ponta a ponta e Swagger.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>Pydantic</span><span>Docker</span></dd></div>
         </dl>
         <a class="elo projeto__elo" href="https://github.com/mandelli05/API-MANDELLI" target="_blank" rel="noopener">Ver o código<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
-      <li class="projeto" style="--i:6">
+      <li class="projeto" style="--i:8">
         <div class="mini mini--terminal" aria-hidden="true"><span>[1] Cadastrar dados</span><span>[2] Relatório de desempenho</span><span>[3] Atualizar dados</span><span>[4] Buscar pela meta</span><b>Escolha a opção: 2</b></div>
         <p class="projeto__estado projeto__estado--aberto">código aberto</p>
         <h4>Desempenho de filiais</h4>
-        <p>Projeto em equipe na FAESA. Guarda o faturamento e os clientes de cada filial por semana, monta o relatório e acha as semanas que passaram da meta.</p>
+        <p>Projeto em equipe na FAESA: relatório de faturamento por filial e as semanas que passaram da meta.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>Python</span><span>Terminal</span></dd></div>
         </dl>
         <a class="elo projeto__elo" href="https://github.com/mandelli05/controle-desempenho-filiais" target="_blank" rel="noopener">Ver o código<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
-      <li class="projeto" style="--i:7">
-        <div class="mini mini--codigo" aria-hidden="true"><span><b>const</b> liberado = Object</span><span>  .values(conferencias)</span><span>  .every(Boolean);</span></div>
-        <p class="projeto__estado projeto__estado--aberto">código aberto</p>
-        <h4>Este site</h4>
-        <p>Tem um escritório em 3D, um agente decidindo e testes de prompt que rodam no navegador. Tudo sem framework.</p>
-        <dl class="tecnica">
-          <div><dt>stack</dt><dd><span>JavaScript</span><span>Canvas</span><span>WebGL</span><span>HTML e CSS</span></dd></div>
-        </dl>
-        <a class="elo projeto__elo" href="https://github.com/mandelli05/mandelli05.github.io" target="_blank" rel="noopener">Ver o código<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
-      </li>
     </ul>
     <p class="tambem" data-revelar><span>EuroRevolution</span>Trabalho remoto. Automatizo aplicações com IA e crio projetos, sites e automações para empresas de fora do estado.</p>
-    <p class="tambem tambem--junto" data-revelar><span>também fiz</span>Skills que cortam vídeo, tiram o silêncio e montam a edição com FFmpeg. E, em equipe na FAESA, um bot no Discord pra locadora de equipamentos.</p>
+    <p class="tambem tambem--junto" data-revelar><span>também fiz</span>Skills que cortam vídeo, tiram o silêncio e montam a edição com FFmpeg. Em equipe na FAESA, um bot no Discord pra locadora de equipamentos. E este site, que também é código aberto.<a class="elo" href="https://github.com/mandelli05/mandelli05.github.io" target="_blank" rel="noopener">Ver o código do site<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a></p>
   </div>
 </section>
 

@@ -306,12 +306,12 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
     </article>
 
     <div class="grupo" data-revelar><h3>Agents</h3><p>they do the task with the team</p></div>
-    <ul class="obras obras--fila" data-revelar="grupo" tabindex="0" aria-label="Agents">
+    <ul class="obras obras--fila obras--enxuta" data-revelar="grupo" tabindex="0" aria-label="Agents">
       <li class="projeto" style="--i:0">
         <div class="mini mini--erp" aria-hidden="true"><span><b>Tiny</b><i></i><i></i><i></i></span><em></em><span><b>Consinco</b><i></i><i></i><i></i></span></div>
         <p class="projeto__estado">in production</p>
         <h4>Invoices across two ERPs</h4>
-        <p>Twice a day, the agent looks for canceled sales in Tiny, opens TOTVS Consinco and cancels the right invoice.</p>
+        <p>Twice a day, finds the canceled sale in Tiny and cancels the right invoice in Consinco.</p>
         <dl class="tecnica">
           <div><dt>guardrail</dt><dd>Checks company, status, customer, amount and deadline.</dd></div>
           <div><dt>stack</dt><dd><span>Computer use</span><span>Scheduled runs</span></dd></div>
@@ -321,7 +321,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <div class="mini mini--papo" aria-hidden="true"><span>Hi, is it good for crochet?</span><span>It is! Want to see the colors?</span></div>
         <p class="projeto__estado">in production</p>
         <h4>Support on three channels</h4>
-        <p>Reads messages from WhatsApp, Mercado Livre and Shopee and replies within the rules of each channel.</p>
+        <p>Reads WhatsApp, Mercado Livre and Shopee and replies within the rules of each channel.</p>
         <dl class="tecnica">
           <div><dt>guardrail</dt><dd>On WhatsApp, complaints and unclear cases go to the team.</dd></div>
           <div><dt>stack</dt><dd><span>Claude</span><span>Rules per channel</span></dd></div>
@@ -331,7 +331,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <div class="mini mini--rota" aria-hidden="true"><span>Tray</span><i></i><span>Gmail</span><i></i><b>due date alert</b></div>
         <p class="projeto__estado">in production</p>
         <h4>Delivery watcher</h4>
-        <p>Opens the orders on Tray, compares the due date with today and emails what is late or almost. The customer left waiting gets an apology.</p>
+        <p>Compares each Tray order's due date with today and emails what is running late.</p>
         <dl class="tecnica">
           <div><dt>guardrail</dt><dd>Skips orders that are done, canceled or unpaid.</dd></div>
           <div><dt>stack</dt><dd><span>MCP</span><span>Gmail</span><span>Scheduled runs</span></dd></div>
@@ -341,7 +341,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <div class="mini mini--nota" aria-hidden="true"><span>NF 1041<i>R$ 98,90</i><b></b></span><span>NF 1042<i>R$ 89,90</i><b></b></span></div>
         <p class="projeto__estado projeto__estado--aberto">on demand</p>
         <h4>The invoice that came out wrong</h4>
-        <p>A wrong amount or quantity blocks the order on the marketplace. The agent checks the customer record, enters the sale again in Consinco and issues the right invoice.</p>
+        <p>A wrong amount blocks the order. The agent enters the sale again in Consinco and issues the right invoice.</p>
         <dl class="tecnica">
           <div><dt>guardrail</dt><dd>Only issues it if the amount matches the order to the cent.</dd></div>
           <div><dt>stack</dt><dd><span>Computer use</span><span>Custom skill</span></dd></div>
@@ -351,7 +351,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <div class="mini mini--estoque" aria-hidden="true"><span><b>store</b><i></i><i></i><i></i></span><em></em><span><b>stockroom</b><i></i><i></i><i></i></span></div>
         <p class="projeto__estado projeto__estado--aberto">on demand</p>
         <h4>Stock back to the stockroom</h4>
-        <p>Once an invoice is canceled, the product has to go back. The agent checks stock, builds the transfer between stores and bills it.</p>
+        <p>Invoice canceled, product goes back: the agent builds the transfer between stores and bills it.</p>
         <dl class="tecnica">
           <div><dt>guardrail</dt><dd>Only touches what was on the canceled invoices.</dd></div>
           <div><dt>stack</dt><dd><span>Computer use</span><span>Custom skill</span></dd></div>
@@ -361,7 +361,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <div class="mini mini--papo mini--cupom" aria-hidden="true"><span>Your cart is still here</span><b>COUPON</b></div>
         <p class="projeto__estado">in production</p>
         <h4>The abandoned cart</h4>
-        <p>Sorts the idle carts, starts with the most valuable and writes the message with a coupon. Customers who have been away get an email with the offers.</p>
+        <p>Sorts the idle carts, starts with the most valuable and writes the message with a coupon.</p>
         <dl class="tecnica">
           <div><dt>guardrail</dt><dd>On WhatsApp, it only sends after I say “go”.</dd></div>
           <div><dt>stack</dt><dd><span>Claude</span><span>WhatsApp</span><span>Gmail</span></dd></div>
@@ -375,7 +375,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <div class="mini mini--barra" aria-hidden="true"><i>product</i><i>fees</i><i>tax</i><i>left</i></div>
         <p class="projeto__estado">in production</p>
         <h4>Margin dashboard</h4>
-        <p>Selling a lot without knowing what is left is common. The dashboard takes out cost, fees and tax for each channel and shows it.</p>
+        <p>Takes out cost, fees and tax for each channel and shows what is left.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>Dashboard</span><span>Data by channel</span></dd></div>
         </dl>
@@ -384,7 +384,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <div class="mini mini--meses" aria-hidden="true"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:46%"></i><i style="--h:64%"></i><i style="--h:58%"></i><i style="--h:76%"></i><i style="--h:70%"></i><i style="--h:92%"></i></div>
         <p class="projeto__estado">in production</p>
         <h4>Sales dashboard</h4>
-        <p>Pulls the monthly closing spreadsheets together and shows, side by side, how much each marketplace and the store sold.</p>
+        <p>Shows, side by side, how much each marketplace and the store sold, month by month.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>Dashboard</span><span>Google Sheets</span><span>Excel</span></dd></div>
         </dl>
@@ -393,7 +393,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <div class="mini mini--compra" aria-hidden="true"><span>Your details</span><span>Address and shipping</span><span>Payment</span><b>Place order</b></div>
         <p class="projeto__estado">made for the store</p>
         <h4>One-screen checkout</h4>
-        <p>Many of the store customers are older and got stuck at checkout. Sign-up, address, shipping and payment now live in one place.</p>
+        <p>Sign-up, address, shipping and payment in one place, for customers who got stuck at checkout.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>JavaScript</span><span>HTML and CSS</span><span>Tray</span></dd></div>
         </dl>
@@ -402,7 +402,7 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <div class="mini mini--print" aria-hidden="true"><img src="../img/radio.webp" width="640" height="376" alt="" loading="lazy" decoding="async"></div>
         <p class="projeto__estado">made for the store</p>
         <h4>The store radio</h4>
-        <p>Plays music, fires jingles and reads the ads on top, lowering the music by itself. Turns on and off with the store hours.</p>
+        <p>Plays music, fires jingles and reads the ads, on the store's hours.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>JavaScript</span><span>Browser speech</span><span>HTML and CSS</span></dd></div>
         </dl>
@@ -424,90 +424,100 @@ setTimeout(function () { if (!(window.MM && window.MM.avisar)) document.document
         <p class="orq__acoes"><a class="botao" href="https://mandelli05.github.io/machadinho/" target="_blank" rel="noopener"><span>Watch it write</span><svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a><a class="elo" href="https://github.com/mandelli05/machadinho" target="_blank" rel="noopener">See the code<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a></p>
       </div>
     </article>
-    <ul class="obras obras--fila" data-revelar="grupo" tabindex="0" aria-label="Open source">
+    <ul class="obras obras--fila obras--enxuta" data-revelar="grupo" tabindex="0" aria-label="Open source">
       <li class="projeto" style="--i:0">
+        <div class="mini mini--terminal" aria-hidden="true"><span>“yes, but do you take cards?”</span><span>not a yes: she reads it back</span><span>“yes”: booked</span><b>false yes on the test: 0 of 82</b></div>
+        <p class="projeto__estado projeto__estado--aberto">live, open source</p>
+        <h4>Secretária eletrônica</h4>
+        <p>A phone voice agent that books appointments. It only writes after reading back and hearing a yes.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>Python</span><span>FastAPI</span><span>WebSocket</span></dd></div>
+        </dl>
+        <a class="elo projeto__elo" href="https://mandelli05.github.io/secretaria-eletronica/" target="_blank" rel="noopener">Call from the browser<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </li>
+      <li class="projeto" style="--i:1">
+        <div class="mini mini--terminal" aria-hidden="true"><span>seller: “yours for R$ 9.90”</span><span>lock: reply blocked</span><span>cashier total: R$ 84.80</span><b>closed without a yes: 0 of 91</b></div>
+        <p class="projeto__estado projeto__estado--aberto">live, open source</p>
+        <h4>Pode embrulhar</h4>
+        <p>The whole purchase happens in the chat. The seller can be an AI; price and total only come from the cashier.</p>
+        <dl class="tecnica">
+          <div><dt>stack</dt><dd><span>Python</span><span>Tool use</span><span>ACP</span></dd></div>
+        </dl>
+        <a class="elo projeto__elo" href="https://mandelli05.github.io/pode-embrulhar/" target="_blank" rel="noopener">Make a pretend purchase<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
+      </li>
+      <li class="projeto" style="--i:2">
         <div class="mini mini--terminal" aria-hidden="true"><span>mudar_preco(barbante)</span><span>before R$ 19.90, after R$ 17.90</span><span>store limit: within</span><b>Authorize? yes</b></div>
         <p class="projeto__estado projeto__estado--aberto">live, open source</p>
         <h4>mcp-tray</h4>
-        <p>MCP server that connects the AI to a Tray store. It reads freely. To change a price, stock or an order, it goes through the store limit, a person's yes and a re-check.</p>
+        <p>MCP server that connects the AI to a Tray store. Reading is free; changing a price takes a person's yes.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>Python</span><span>MCP</span><span>Pydantic</span></dd></div>
         </dl>
         <a class="elo projeto__elo" href="https://mandelli05.github.io/mcp-tray/" target="_blank" rel="noopener">Try it with the demo store<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
-      <li class="projeto" style="--i:1">
+      <li class="projeto" style="--i:3">
         <div class="mini mini--terminal" aria-hidden="true"><span>attempt 1: 1,368 steps</span><span>attempt 366: 40 steps</span><span>shortest possible route: 40</span><b>test: 300 out of 300</b></div>
         <p class="projeto__estado projeto__estado--aberto">live, open source</p>
         <h4>Estoquista</h4>
-        <p>A robot that learns to pick an order by making mistakes. Nobody teaches it the way: each step costs a point and it finds the shortest route on its own, in front of whoever opens the page.</p>
+        <p>A robot that learns to pick an order by making mistakes, until it finds the shortest route on its own.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>JavaScript</span><span>Reinforcement learning</span><span>Q-learning</span></dd></div>
         </dl>
         <a class="elo projeto__elo" href="https://mandelli05.github.io/estoquista/" target="_blank" rel="noopener">Release the robot<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
-      <li class="projeto" style="--i:2">
+      <li class="projeto" style="--i:4">
         <div class="mini mini--terminal" aria-hidden="true"><span>record 8: mudar_preco</span><span>seal 5061be26, chained to 7</span><span>customer e-mail: «e-mail»</span><b>29 of 29 check out</b></div>
         <p class="projeto__estado projeto__estado--aberto">live, open source</p>
         <h4>Caixa-preta</h4>
-        <p>The flight recorder for AI agents. It sits between the AI and the MCP server, records every call, chains each record to the one before and hides passwords, tax IDs and e-mails. If someone edits the recording, it shows.</p>
+        <p>Records every call from the AI to the MCP server and hides passwords, tax IDs and e-mails. Edit the recording and it shows.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>Python</span><span>MCP</span><span>SHA-256</span></dd></div>
         </dl>
         <a class="elo projeto__elo" href="https://mandelli05.github.io/caixa-preta/" target="_blank" rel="noopener">Replay a recorded session<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
-      <li class="projeto" style="--i:3">
+      <li class="projeto" style="--i:5">
         <div class="mini mini--terminal" aria-hidden="true"><span>“two white threads”</span><span>writes down 2 white sewing threads</span><span>test: 83 of 106 phrases</span><b>keyword search: 52 of 106</b></div>
         <p class="projeto__estado projeto__estado--aberto">live, open source</p>
         <h4>Fala que eu anoto</h4>
-        <p>People say their order the way they would at the counter, and the page writes it down on a pad. A 0.9 MB model, trained from scratch and running on the phone, understands the phrase. Made for people who get stuck at checkout.</p>
+        <p>People say their order as they would at the counter and the page writes it down. A 0.9 MB model, trained from scratch, does the listening.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>JAX</span><span>Transformer</span><span>JavaScript</span></dd></div>
         </dl>
         <a class="elo projeto__elo" href="https://mandelli05.github.io/fala-que-eu-anoto/" target="_blank" rel="noopener">Say an order<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
-      <li class="projeto" style="--i:4">
+      <li class="projeto" style="--i:6">
         <div class="mini mini--terminal" aria-hidden="true"><span>step 1 of 8: blank cloth</span><span>step 8 of 8: letter done</span><span>240 thousand parameters, 0.3 MB</span><b>judge read 98.4%</b></div>
         <p class="projeto__estado projeto__estado--aberto">live, open source</p>
         <h4>Abecedário</h4>
-        <p>An AI that invents cross-stitch alphabets. You type a name and it stitches it one stitch at a time, in letters it draws on the spot. It is a diffusion model trained from scratch in 31 minutes.</p>
+        <p>You type a name and the AI cross-stitches it, in letters it draws on the spot.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>JAX</span><span>Diffusion</span><span>JavaScript</span></dd></div>
         </dl>
         <a class="elo projeto__elo" href="https://mandelli05.github.io/abecedario/" target="_blank" rel="noopener">Stitch a name<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
-      <li class="projeto" style="--i:5">
+      <li class="projeto" style="--i:7">
         <div class="mini mini--api" aria-hidden="true"><span><b>POST</b>/tasks<i>201</i></span><span><b>GET</b>/tasks/7<i>200</i></span><span><b>PUT</b>/tasks/7<i>200</i></span><span><b>DELETE</b>/tasks/7<i>200</i></span></div>
         <p class="projeto__estado projeto__estado--aberto">open source</p>
         <h4>Task API</h4>
-        <p>Full CRUD in layers, with dependency injection, data validation, end-to-end tests and Swagger docs.</p>
+        <p>Layered CRUD with data validation, end-to-end tests and Swagger docs.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>Pydantic</span><span>Docker</span></dd></div>
         </dl>
         <a class="elo projeto__elo" href="https://github.com/mandelli05/API-MANDELLI" target="_blank" rel="noopener">See the code<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
-      <li class="projeto" style="--i:6">
+      <li class="projeto" style="--i:8">
         <div class="mini mini--terminal" aria-hidden="true"><span>[1] Enter data</span><span>[2] Performance report</span><span>[3] Update data</span><span>[4] Search by target</span><b>Choose an option: 2</b></div>
         <p class="projeto__estado projeto__estado--aberto">open source</p>
         <h4>Branch performance</h4>
-        <p>Team project at FAESA. Keeps the revenue and customers of each branch by week, builds the report and finds the weeks above target.</p>
+        <p>Team project at FAESA: a revenue report per branch and the weeks that beat the target.</p>
         <dl class="tecnica">
           <div><dt>stack</dt><dd><span>Python</span><span>Terminal</span></dd></div>
         </dl>
         <a class="elo projeto__elo" href="https://github.com/mandelli05/controle-desempenho-filiais" target="_blank" rel="noopener">See the code<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </li>
-      <li class="projeto" style="--i:7">
-        <div class="mini mini--codigo" aria-hidden="true"><span><b>const</b> allowed = Object</span><span>  .values(checks)</span><span>  .every(Boolean);</span></div>
-        <p class="projeto__estado projeto__estado--aberto">open source</p>
-        <h4>This website</h4>
-        <p>It has a 3D office, an agent deciding and prompt tests that run in the browser. No framework at all.</p>
-        <dl class="tecnica">
-          <div><dt>stack</dt><dd><span>JavaScript</span><span>Canvas</span><span>WebGL</span><span>HTML and CSS</span></dd></div>
-        </dl>
-        <a class="elo projeto__elo" href="https://github.com/mandelli05/mandelli05.github.io" target="_blank" rel="noopener">See the code<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
-      </li>
     </ul>
     <p class="tambem" data-revelar><span>EuroRevolution</span>Remote work. I automate applications with AI and build projects, websites and automations for companies in other states.</p>
-    <p class="tambem tambem--junto" data-revelar><span>also built</span>Skills that cut video, remove silence and put the edit together with FFmpeg. And, with a team at FAESA, a Discord bot for an equipment rental company.</p>
+    <p class="tambem tambem--junto" data-revelar><span>also built</span>Skills that cut video, remove silence and put the edit together with FFmpeg. With a team at FAESA, a Discord bot for an equipment rental company. And this website, which is open source too.<a class="elo" href="https://github.com/mandelli05/mandelli05.github.io" target="_blank" rel="noopener">See the site's code<svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a></p>
   </div>
 </section>
 
