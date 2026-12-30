@@ -24,8 +24,6 @@
       texto: 'Todo prompt passa por caso real antes de entrar na rotina. Aqui na página tem uma amostra: dois prompts, seis testes em código e a nota de cada resposta.' },
     { secao: 'projetos', chaves: ['mcp', 'model context protocol', 'gmail', 'integra', 'integrar', 'integracao', 'integracoes'],
       texto: 'MCP é um padrão aberto pra ligar a IA em outros sistemas. Eu uso, por exemplo, pra rotina que confere o prazo dos pedidos mandar o alerta pelo Gmail da loja.' },
-    { secao: 'sobre', chaves: ['eurorevolution', 'euro revolution', 'revolution'],
-      texto: 'É a empresa onde eu sou AI Engineer, trabalhando de longe. Automatizo aplicações com IA e crio projetos, sites e automações para empresas de fora do estado.' },
     { secao: 'orquestra', chaves: ['orquestra', 'orquestracao', 'orquestrar', 'maestro', 'robos', 'doze', 'multiagente', 'multiagentes'],
       texto: 'É uma cena em 3D com os doze agentes que eu cuido. Cada fio é o trabalho de um deles. Quando algo não bate, o fio dá um nó, só aquele agente para e uma pessoa decide. O código está aberto no GitHub.' },
     { secao: 'machadinho', chaves: ['machadinho', 'machado', 'machado de assis', 'gpt do zero', 'treinar', 'treinou', 'treino', 'rede neural', 'neuronio', 'neuronios', 'transformer', 'machine learning', 'deep learning'],
@@ -53,13 +51,13 @@
     { secao: 'sobre', chaves: ['curso', 'cursos', 'faculdade', 'formacao', 'estud*', 'certific*'],
       texto: 'Faço Análise e Desenvolvimento de Sistemas na FAESA e estou sempre estudando IA.' },
     { secao: 'contato', chaves: ['mora', 'cidade', 'onde', 'remoto', 'presencial', 'onde voce mora'],
-      texto: 'Sou do Espírito Santo e já trabalho de longe, na EuroRevolution. Se for presencial, me chama que a gente combina.' },
+      texto: 'Sou do Espírito Santo. Sobre trabalhar de longe ou pessoalmente, me chama que a gente combina.' },
     { secao: 'contato', chaves: ['contato', 'falar', 'whatsapp', 'zap', 'email', 'e-mail', 'telefone', 'numero', 'linkedin', 'contratar', 'atende'],
       texto: 'O mais rápido é o WhatsApp: (27) 99717-9437. Se preferir e-mail, é matheusmandelli05@gmail.com.' },
     { secao: 'servicos', chaves: ['servico', 'servicos', 'voce faz', 'ajuda', 'ajudar', 'oferece'],
       texto: 'Crio agentes de IA que fazem trabalho repetido junto com a equipe, com limite, conferência e gente aprovando. Também desenvolvo a parte de código, com Python e APIs.' },
     { secao: 'sobre', chaves: ['quem', 'historia', 'sobre', 'cargo', 'trabalha', 'empresa', 'central', 'carreira', 'experiencia', 'comecou', 'trajetoria'],
-      texto: 'Comecei como auxiliar de expedição na Central de Aviamentos. Hoje lidero o e-commerce da loja, crio os agentes que trabalham com a equipe e sou AI Engineer na EuroRevolution.' }
+      texto: 'Comecei como auxiliar de expedição na Central de Aviamentos. Hoje lidero o e-commerce da loja e crio os agentes de IA que trabalham com a equipe.' }
   ];
 
   MM.semResposta = 'Essa eu não deixei pronta aqui. Me manda no WhatsApp, (27) 99717-9437, que eu te respondo.';

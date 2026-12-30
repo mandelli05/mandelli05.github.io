@@ -23,8 +23,6 @@
       texto: 'Every prompt goes through real cases before it joins the routine. There is a sample on this page: two prompts, six tests in code and a score for each answer.' },
     { secao: 'projetos', chaves: ['mcp', 'model context protocol', 'gmail', 'integrat*'],
       texto: 'MCP is an open standard to connect AI to other systems. I use it, for example, so the routine that checks order due dates can send the alert through the store Gmail.' },
-    { secao: 'sobre', chaves: ['eurorevolution', 'euro revolution', 'revolution'],
-      texto: 'It is the company where I work as an AI Engineer, remotely. I automate applications with AI and build projects, websites and automations for companies in other states.' },
     { secao: 'orquestra', chaves: ['orchestra', 'orchestration', 'orchestrate', 'conductor', 'robots', 'twelve', 'multi-agent', 'multiagent'],
       texto: 'It is a 3D scene with the twelve agents I look after. Each thread is the work of one of them. When something does not match, the thread ties a knot, only that agent stops and a person decides. The code is open on GitHub.' },
     { secao: 'machadinho', chaves: ['machadinho', 'machado', 'from scratch', 'train', 'trained', 'training', 'neural network', 'neurons', 'transformer', 'machine learning', 'deep learning'],
@@ -52,13 +50,13 @@
     { secao: 'sobre', chaves: ['degree', 'college', 'university', 'study', 'studies', 'education', 'certific*'],
       texto: 'I study Systems Analysis and Development at FAESA and keep studying AI.' },
     { secao: 'contato', chaves: ['live', 'city', 'where', 'remote', 'on-site', 'onsite', 'relocate', 'country'],
-      texto: 'I am in Espírito Santo, Brazil, and already work remotely at EuroRevolution. If it is on-site, message me and we work it out.' },
+      texto: 'I am in Espírito Santo, Brazil. Whether it is remote or on-site, message me and we work it out.' },
     { secao: 'contato', chaves: ['contact', 'talk', 'whatsapp', 'email', 'e-mail', 'phone', 'number', 'linkedin', 'hire'],
       texto: 'WhatsApp is the fastest: +55 27 99717-9437. If you prefer email, it is matheusmandelli05@gmail.com.' },
     { secao: 'servicos', chaves: ['service', 'services', 'what do you do', 'help', 'offer'],
       texto: 'I build AI agents that do repetitive work with the team, with limits, checks and people approving. I also write the code side, with Python and APIs.' },
     { secao: 'sobre', chaves: ['who', 'story', 'about', 'role', 'job', 'company', 'central', 'career', 'experience', 'background'],
-      texto: 'I started as a shipping assistant at Central de Aviamentos. Today I lead the store e-commerce, build the agents that work with the team and am an AI Engineer at EuroRevolution.' }
+      texto: 'I started as a shipping assistant at Central de Aviamentos. Today I lead the store e-commerce and build the AI agents that work with the team.' }
   ];
 
   MM.semResposta = 'I do not have that one ready here. Message me on WhatsApp, +55 27 99717-9437, and I will answer you.';
